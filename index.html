@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#090909">
-<title>NEXUS VPS — لوحة التحكم والاستضافة</title>
+<title>EHAB VPS — لوحة التحكم والاستضافة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@400;600;700;800;900&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -831,8 +831,8 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
       <p class="auth-sub">سجّل حسابك الآن للوصول إلى لوحة التحكم، إنشاء السيرفرات، وإدارة المشاريع في مكان واحد.</p>
 
       <div class="auth-info-box">
-        • المستخدم العادي يحصل على <b>سيرفر مجاني واحد (1 سيرفر)</b> فور التسجيل.<br>
-        • المستخدم المميز <b>PRO</b> يحصل على <b>3 سيرفرات</b> + موارد مضاعفة.<br>
+        • المستخدم العادي يحصل على <b>5 سيرفرات مجانية + 1000 جيجا</b> فور التسجيل.<br>
+        • المستخدم المميز <b>PRO</b> يحصل على <b>5 سيرفرات</b> + موارد مضاعفة (1000 جيجا).<br>
         • لزيادة الحد أو الترقية تواصل على تيليجرام: <b>@Y_20_20</b>
       </div>
 
@@ -956,7 +956,7 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 <aside id="navDrawer" class="drawer">
   <div class="nav-head">
     <div class="nav-head-row">
-      <span style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px">NEXUS <span style="color:var(--accent)">VPS</span></span>
+      <span style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px">EHAB <span style="color:var(--accent)">VPS</span></span>
       <span style="color:var(--accent);font-size:14px">✦</span>
     </div>
     <div class="nav-slogan">نستضيف أحلامك · <span id="drawerUserBadge" class="mono" style="color:var(--text)">guest</span></div>
@@ -991,7 +991,7 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 
   <div class="nav-foot">
     <button class="btn-secondary" onclick="toggleDayNightTheme()">🌓 تبديل السمة الفاتحة / الداكنة</button>
-    <div style="text-align:center;font-size:11px;color:var(--muted)">© 2026 NEXUS VPS</div>
+    <div style="text-align:center;font-size:11px;color:var(--muted)">© 2026 EHAB VPS</div>
   </div>
 </aside>
 
@@ -1295,19 +1295,19 @@ $("#outlineBtn").onclick = () => { updateOutline(); openDrawer("#outline"); };
 $("#outlineClose").onclick = closeAllDrawers;
 $("#outlineRefresh").onclick = () => { updateOutline(); toast("تم تحديث البنية"); };
 
-/* ==================== NEXUS VPS Platform Data ==================== */
-const PLATFORM_KEY = "nexus_vps_platform_v2";
+/* ==================== EHAB VPS Platform Data ==================== */
+const PLATFORM_KEY = "nexus_vps_platform_v2_5srv_1000gb";
 const SUPPORT_TARGET_HIDDEN = atob("c3VwcG9ydEBpcGhvc3QuZGV2");
 
 const RUNTIMES_CATALOG = [
-  { id: "python", icon: "🐍", name: "Python", desc: "البوتات والسكريبتات", main: "main.py", starter: "import time\nprint('NEXUS VPS Python Bot Started!')\nwhile True:\n    time.sleep(60)\n" },
-  { id: "nodejs", icon: "🟨", name: "Node.js", desc: "بوتات وواجهات API", main: "index.js", starter: "console.log('NEXUS VPS Node.js Server Running!');\nsetInterval(() => {}, 60000);\n" },
-  { id: "java", icon: "☕", name: "Java", desc: "بوتات وتطبيقات JVM", main: "Main.java", starter: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("NEXUS VPS Java Ready!");\n  }\n}\n' },
-  { id: "bun", icon: "🥟", name: "Bun", desc: "JS و TS بسرعة عالية", main: "index.ts", starter: 'console.log("NEXUS VPS Bun Runtime Active!");\n' },
-  { id: "rust", icon: "⚙️", name: "Rust / Go / C++", desc: "ملفات تنفيذية مُصرّفة", main: "main.rs", starter: 'fn main() {\n    println!("NEXUS VPS Compiled Binary Running!");\n}\n' },
-  { id: "lua", icon: "🌙", name: "Lua", desc: "بوتات وتطبيقات خفيفة", main: "main.lua", starter: 'print("NEXUS VPS Lua Script Started!")\n' },
-  { id: "deno", icon: "🦕", name: "Deno", desc: "سكريبتات صغيرة آمنة", main: "main.ts", starter: 'console.log("NEXUS VPS Deno Ready!");\n' },
-  { id: "php", icon: "🐘", name: "PHP", desc: "متوافق مع Laravel & Web", main: "index.php", starter: '<?php\necho "NEXUS VPS PHP Server Online!";\n' }
+  { id: "python", icon: "🐍", name: "Python", desc: "البوتات والسكريبتات", main: "main.py", starter: "import time\nprint('EHAB VPS Python Bot Started!')\nwhile True:\n    time.sleep(60)\n" },
+  { id: "nodejs", icon: "🟨", name: "Node.js", desc: "بوتات وواجهات API", main: "index.js", starter: "console.log('EHAB VPS Node.js Server Running!');\nsetInterval(() => {}, 60000);\n" },
+  { id: "java", icon: "☕", name: "Java", desc: "بوتات وتطبيقات JVM", main: "Main.java", starter: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("EHAB VPS Java Ready!");\n  }\n}\n' },
+  { id: "bun", icon: "🥟", name: "Bun", desc: "JS و TS بسرعة عالية", main: "index.ts", starter: 'console.log("EHAB VPS Bun Runtime Active!");\n' },
+  { id: "rust", icon: "⚙️", name: "Rust / Go / C++", desc: "ملفات تنفيذية مُصرّفة", main: "main.rs", starter: 'fn main() {\n    println!("EHAB VPS Compiled Binary Running!");\n}\n' },
+  { id: "lua", icon: "🌙", name: "Lua", desc: "بوتات وتطبيقات خفيفة", main: "main.lua", starter: 'print("EHAB VPS Lua Script Started!")\n' },
+  { id: "deno", icon: "🦕", name: "Deno", desc: "سكريبتات صغيرة آمنة", main: "main.ts", starter: 'console.log("EHAB VPS Deno Ready!");\n' },
+  { id: "php", icon: "🐘", name: "PHP", desc: "متوافق مع Laravel & Web", main: "index.php", starter: '<?php\necho "EHAB VPS PHP Server Online!";\n' }
 ];
 
 const DATABASES_CATALOG = [
@@ -1323,42 +1323,42 @@ const SERVICES_CATALOG = [
     title: "قالب بوت بايثون جاهز",
     desc: "ينشئ مشروع بايثون بملف تشغيل جاهز للتشغيل الفوري بدون رسوم.",
     btn: "تفعيل الخدمة المجانية", runtime: "python", mainFile: "bot.py",
-    code: `# قالب بوت تيليجرام بايثون جاهز - NEXUS VPS\nimport os\nimport time\n\nTOKEN = os.getenv("BOT_TOKEN", "PUT_YOUR_TOKEN_HERE")\n\ndef start_bot():\n    print("🚀 تم تشغيل بوت بايثون بنجاح على NEXUS VPS")\n    while True:\n        time.sleep(30)\n\nif __name__ == "__main__":\n    start_bot()\n`
+    code: `# قالب بوت تيليجرام بايثون جاهز - EHAB VPS\nimport os\nimport time\n\nTOKEN = os.getenv("BOT_TOKEN", "PUT_YOUR_TOKEN_HERE")\n\ndef start_bot():\n    print("🚀 تم تشغيل بوت بايثون بنجاح على EHAB VPS")\n    while True:\n        time.sleep(30)\n\nif __name__ == "__main__":\n    start_bot()\n`
   },
   {
     id: "free-js-srv", badge: "مجاني", free: true, price: 0,
     title: "قالب سيرفر Node.js جاهز",
     desc: "ينشئ مشروع جافا سكريبت بملف تشغيل جاهز للتشغيل الفوري بدون رسوم.",
     btn: "تفعيل الخدمة المجانية", runtime: "nodejs", mainFile: "server.js",
-    code: `// قالب سيرفر Node.js جاهز - NEXUS VPS\nconst http = require("http");\nconst PORT = process.env.PORT || 3000;\n\nhttp.createServer((req, res) => {\n  res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });\n  res.end(JSON.stringify({ status: "online", host: "NEXUS VPS" }));\n}).listen(PORT, () => console.log("Server running on port " + PORT));\n`
+    code: `// قالب سيرفر Node.js جاهز - EHAB VPS\nconst http = require("http");\nconst PORT = process.env.PORT || 3000;\n\nhttp.createServer((req, res) => {\n  res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });\n  res.end(JSON.stringify({ status: "online", host: "EHAB VPS" }));\n}).listen(PORT, () => console.log("Server running on port " + PORT));\n`
   },
   {
     id: "paid-py-host", badge: "مدفوع · €1.50", free: false, price: 1.5,
     title: "استضافة بايثون وبوتات",
     desc: "تشغيل سكريبتات وبوتات بايثون مع تثبيت تلقائي للمكتبات وحفظ السجلات.",
     btn: "طلب الخدمة المدفوعة", runtime: "python", mainFile: "main.py",
-    code: `# استضافة بايثون مُدارة - NEXUS VPS\nprint("Python Managed Hosting Active ✅")\n`
+    code: `# استضافة بايثون مُدارة - EHAB VPS\nprint("Python Managed Hosting Active ✅")\n`
   },
   {
     id: "paid-files-host", badge: "مدفوع · €2.00", free: false, price: 2.0,
     title: "استضافة ملفات وتطبيقات الويب",
     desc: "استضافة ملفات وتطبيقات الويب مع إدارة الملفات والوصول الفوري.",
     btn: "طلب الخدمة المدفوعة", runtime: "nodejs", mainFile: "index.html",
-    code: `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>موقعي على NEXUS VPS</title></head>\n<body><h1>مرحباً بك في استضافة NEXUS VPS 🚀</h1></body>\n</html>\n`
+    code: `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>موقعي على EHAB VPS</title></head>\n<body><h1>مرحباً بك في استضافة EHAB VPS 🚀</h1></body>\n</html>\n`
   },
   {
     id: "paid-web-logs", badge: "مدفوع · €2.50", free: false, price: 2.5,
     title: "استضافة ومواقع ويب متكاملة",
     desc: "تشغيل مشاريع ومواقع ويب مع إدارة الملفات والسجلات والمراقبة المستمرة.",
     btn: "طلب الخدمة المدفوعة", runtime: "php", mainFile: "index.php",
-    code: `<?php\necho "<h1>NEXUS VPS Web Hosting</h1>";\n`
+    code: `<?php\necho "<h1>EHAB VPS Web Hosting</h1>";\n`
   },
   {
     id: "paid-custom-route", badge: "مدفوع · €3.00", free: false, price: 3.0,
     title: "طلب موقع إلكتروني وربط مسار مخصص",
-    desc: "تجهيز مسار موقع إلكتروني وملفاته وضبط الإعدادات الخاصة به على NEXUS VPS.",
+    desc: "تجهيز مسار موقع إلكتروني وملفاته وضبط الإعدادات الخاصة به على EHAB VPS.",
     btn: "طلب الخدمة المدفوعة", runtime: "nodejs", mainFile: "app.js", customRoute: true,
-    code: `// مسار مخصص على NEXUS VPS\nconsole.log("Custom Domain & Route Configured!");\n`
+    code: `// مسار مخصص على EHAB VPS\nconsole.log("Custom Domain & Route Configured!");\n`
   }
 ];
 
@@ -1374,14 +1374,14 @@ function createDefaultPlatform() {
       admin: {
         username: "admin", email: "admin@nexusvps.io", passwordHash: "admin123",
         role: "admin", plan: "pro", banned: false, balance: 25.00,
-        extraSlots: 2, extraBackups: 5, claimsCount: 1, proExpires: "الأحد، 27 ديسمبر 2026",
+        extraSlots: 0, extraBackups: 5, claimsCount: 1, proExpires: "الأحد، 27 ديسمبر 2026",
         createdAt: now, aiProviders: { OpenAI: true, Gemini: true, Claude: false, DeepSeek: true },
         githubConnected: true
       },
       ahmed_mansour: {
         username: "ahmed_mansour", email: "ahmed@nexusvps.io", passwordHash: "user123",
         role: "user", plan: "pro", banned: false, balance: 8.50,
-        extraSlots: 1, extraBackups: 2, claimsCount: 1, proExpires: "الأحد، 27 ديسمبر 2026",
+        extraSlots: 0, extraBackups: 2, claimsCount: 1, proExpires: "الأحد، 27 ديسمبر 2026",
         createdAt: now, aiProviders: { OpenAI: true, Gemini: false, Claude: false, DeepSeek: false },
         githubConnected: false
       },
@@ -1395,29 +1395,69 @@ function createDefaultPlatform() {
     },
     servers: [
       {
-        id: "srv-admin-1", folder: "nx_core_01", name: "nexus-telegram-bot", owner: "admin",
-        runtime: "python", desc: "البوت الرسمي لإدارة السيرفرات والتنبيهات", status: "running",
+        id: "srv-admin-1", folder: "nx_core_01", name: "nexus-telegram-bot-1", owner: "admin",
+        runtime: "python", desc: "البوت الرسمي لإدارة السيرفرات والتنبيهات #1", status: "running",
         bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-01.nexusvps.net",
-        sshUser: "root", ramUsed: 184, ramLimit: 1024, diskUsed: 320, diskLimit: 5120,
-        netIn: "14.2 MB", netOut: "38.9 MB", domain: "bot.nexusvps.app",
+        sshUser: "root", ramUsed: 184, ramLimit: 1024, diskUsed: 320, diskLimit: 1024000,
+        netIn: "14.2 MB", netOut: "38.9 MB", domain: "bot1.nexusvps.app",
         files: {
-          "main.py": "# البوت الرسمي لإدارة NEXUS VPS\nimport time\n\ndef run():\n    print('[NEXUS] Bot connected to Telegram API ✅')\n    while True:\n        time.sleep(60)\n\nif __name__ == '__main__':\n    run()\n",
+          "main.py": "# البوت الرسمي لإدارة EHAB VPS\nimport time\n\ndef run():\n    print('[EHAB] Bot connected to Telegram API ✅')\n    while True:\n        time.sleep(60)\n\nif __name__ == '__main__':\n    run()\n",
           "requirements.txt": "aiogram==3.4.1\naiohttp==3.9.3\npython-dotenv==1.0.1\n",
-          ".env": "BOT_TOKEN=7482910:AAHx_NEXUS_SECRET_KEY\nADMIN_ID=10029384\n"
+          ".env": "BOT_TOKEN=7482910:AAHx_EHAB_SECRET_KEY\nADMIN_ID=10029384\n"
         },
         logs: [
           "[SYSTEM] Booting container nx_core_01 on eu-frankfurt-01...",
           "[INFO] Installing dependencies from requirements.txt...",
           "[OK] Python 3.11.8 environment ready.",
-          "[NEXUS] Bot connected to Telegram API ✅"
+          "[EHAB] Bot connected to Telegram API ✅"
         ],
         backups: [{ id: "bk-101", label: "لقطة تلقائية #1", date: "اليوم 11:20", filesCount: 3, mainFile: "main.py" }]
+      },
+      {
+        id: "srv-admin-2", folder: "nx_core_02", name: "nexus-telegram-bot-2", owner: "admin",
+        runtime: "nodejs", desc: "خادم مهام السيرفرات #2", status: "running",
+        bootSeconds: 6, mainFile: "index.js", node: "eu-frankfurt-01.nexusvps.net",
+        sshUser: "root", ramUsed: 160, ramLimit: 1024, diskUsed: 250, diskLimit: 1024000,
+        netIn: "10.5 MB", netOut: "24.1 MB", domain: "bot2.nexusvps.app",
+        files: { "index.js": "console.log('EHAB Worker #2 Online');\n" },
+        logs: ["[SYSTEM] Container nx_core_02 started.", "[OK] Ready."],
+        backups: []
+      },
+      {
+        id: "srv-admin-3", folder: "nx_core_03", name: "nexus-telegram-bot-3", owner: "admin",
+        runtime: "python", desc: "خادم مهام السيرفرات #3", status: "running",
+        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-01.nexusvps.net",
+        sshUser: "root", ramUsed: 150, ramLimit: 1024, diskUsed: 210, diskLimit: 1024000,
+        netIn: "9.1 MB", netOut: "19.8 MB", domain: "bot3.nexusvps.app",
+        files: { "main.py": "print('EHAB Worker #3 Online')\n" },
+        logs: ["[SYSTEM] Container nx_core_03 started.", "[OK] Ready."],
+        backups: []
+      },
+      {
+        id: "srv-admin-4", folder: "nx_core_04", name: "nexus-telegram-bot-4", owner: "admin",
+        runtime: "python", desc: "خادم مهام السيرفرات #4", status: "running",
+        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-02.nexusvps.net",
+        sshUser: "root", ramUsed: 140, ramLimit: 1024, diskUsed: 180, diskLimit: 1024000,
+        netIn: "8.0 MB", netOut: "17.0 MB", domain: "bot4.nexusvps.app",
+        files: { "main.py": "print('EHAB Worker #4 Online')\n" },
+        logs: ["[SYSTEM] Container nx_core_04 started.", "[OK] Ready."],
+        backups: []
+      },
+      {
+        id: "srv-admin-5", folder: "nx_core_05", name: "nexus-telegram-bot-5", owner: "admin",
+        runtime: "python", desc: "خادم مهام السيرفرات #5", status: "running",
+        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-02.nexusvps.net",
+        sshUser: "root", ramUsed: 130, ramLimit: 1024, diskUsed: 160, diskLimit: 1024000,
+        netIn: "7.4 MB", netOut: "15.2 MB", domain: "bot5.nexusvps.app",
+        files: { "main.py": "print('EHAB Worker #5 Online')\n" },
+        logs: ["[SYSTEM] Container nx_core_05 started.", "[OK] Ready."],
+        backups: []
       },
       {
         id: "srv-ahmed-1", folder: "nx_ahm_01", name: "shop-api-node", owner: "ahmed_mansour",
         runtime: "nodejs", desc: "خادم واجهة برمجة التطبيقات للمتجر", status: "running",
         bootSeconds: 6, mainFile: "index.js", node: "eu-frankfurt-02.nexusvps.net",
-        sshUser: "nx_ahm", ramUsed: 240, ramLimit: 1024, diskUsed: 510, diskLimit: 5120,
+        sshUser: "nx_ahm", ramUsed: 240, ramLimit: 1024, diskUsed: 510, diskLimit: 1024000,
         netIn: "42.1 MB", netOut: "91.4 MB", domain: "api-ahmed.nexusvps.app",
         files: {
           "index.js": "console.log('Shop API Listening on port 8080');\n",
@@ -1461,8 +1501,8 @@ function getCurrentUserObj() {
   return platform.users[platform.currentUser] || null;
 }
 function getUserLimit(user) {
-  if (!user) return 1;
-  return (user.plan === "pro" ? 3 : 1) + (user.extraSlots || 0);
+  if (!user) return 5;
+  return 5 + (user.extraSlots || 0);
 }
 function getUserServers(username) {
   return platform.servers.filter(s => s.owner === username);
@@ -1611,15 +1651,15 @@ $("#registerForm").onsubmit = async e => {
 
     platform.servers.push({
       id: srvId, folder: folderName, name: `${username}-bot`, owner: username,
-      runtime: "python", desc: "سيرفر مجاني تلقائي عند إنشاء الحساب", status: "running",
+      runtime: "python", desc: "سيرفر مجاني تلقائي عند إنشاء الحساب · 1000 جيجا", status: "running",
       bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-01.nexusvps.net",
-      sshUser: folderName, ramUsed: 64, ramLimit: 512, diskUsed: 80, diskLimit: 2048,
+      sshUser: folderName, ramUsed: 64, ramLimit: 1024, diskUsed: 80, diskLimit: 1024000,
       netIn: "1.2 MB", netOut: "2.4 MB", domain: `${username}.nexusvps.app`,
       files: {
-        "main.py": `# مرحباً ${username} في NEXUS VPS\nprint("تم تشغيل سيرفرك المجاني بنجاح ✅")\n`,
+        "main.py": `# مرحباً ${username} في EHAB VPS\nprint("تم تشغيل سيرفرك المجاني بنجاح ✅")\n`,
         "requirements.txt": "requests\n"
       },
-      logs: [`[SYSTEM] Created free server ${folderName} for ${username}.`, "[OK] Server started automatically ✅"],
+      logs: [`[SYSTEM] Created free server ${folderName} for ${username} (1000 GB).`, "[OK] Server started automatically ✅"],
       backups: []
     });
 
@@ -1729,7 +1769,7 @@ function updatePortalChrome() {
   const user = getCurrentUserObj();
   if (!user) return;
   $("#topBalancePill").textContent = `💰 €${Number(user.balance || 0).toFixed(2)}`;
-  $("#drawerUserBadge").textContent = `${user.username} (${user.plan === "pro" ? "PRO" : "مجاني"})`;
+  $("#drawerUserBadge").textContent = `${user.username} (${user.plan === "pro" ? "PRO" : "مجاني · 1000GB"})`;
   $("#drawerSrvCount").textContent = getUserServers(user.username).length;
   const isAdmin = user.role === "admin";
   $("#topAdminBtn").style.display = isAdmin ? "inline-flex" : "none";
@@ -1796,7 +1836,7 @@ function renderHomeSection(user) {
     <div class="sec-banner">
       <div>
         <h2>مرحبًا بعودتك، ${escapeHtml(user.username)} 👋</h2>
-        <p>استضافة مجانية بلا تجديدات · سجّل الدخول مرة كل أسبوعين على الأقل وستبقى خوادمك تعمل باستمرار.</p>
+        <p>استضافة مجانية بلا تجديدات · حتى 5 سيرفرات وسعة 1000 جيجا · سجّل الدخول مرة كل أسبوعين على الأقل وستبقى خوادمك تعمل باستمرار.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-sm acc" onclick="navigatePortal('create-server')">➕ إنشاء خادم جديد</button>
@@ -1815,12 +1855,12 @@ function renderHomeSection(user) {
         <div class="sc-ico">💳</div>
       </div>
       <div class="stat-card">
-        <div><div class="sc-lbl">الخطة الحالية</div><div class="sc-val" style="font-size:16px">${user.plan === "pro" ? "👑 PRO (€4/شهر)" : "🆓 مجانية"}</div></div>
-        <div class="sc-ico">⚡</div>
+        <div><div class="sc-lbl">السعة التخزينية</div><div class="sc-val" style="font-size:16px">1000 جيجا</div></div>
+        <div class="sc-ico">💾</div>
       </div>
       <div class="stat-card">
-        <div><div class="sc-lbl">خانات إضافية</div><div class="sc-val">+${user.extraSlots || 0}</div></div>
-        <div class="sc-ico">🎁</div>
+        <div><div class="sc-lbl">الخطة الحالية</div><div class="sc-val" style="font-size:16px">${user.plan === "pro" ? "👑 PRO (€4/شهر)" : "🆓 مجانية"}</div></div>
+        <div class="sc-ico">⚡</div>
       </div>
     </div>
 
@@ -1837,7 +1877,7 @@ function renderHomeSection(user) {
 
       <div class="card">
         <h3>📊 الاستطلاع الأسبوعي</h3>
-        <p style="margin-bottom:10px">ما هي الميزة التي تفضل إضافتها في التحديث القادم لمنصة NEXUS VPS؟</p>
+        <p style="margin-bottom:10px">ما هي الميزة التي تفضل إضافتها في التحديث القادم لمنصة EHAB VPS؟</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-sm ${platform.pollVote === "docker" ? "ok" : ""}" onclick="votePoll('docker')">🐳 حاويات Docker مخصصة</button>
           <button class="btn-sm ${platform.pollVote === "ssl" ? "ok" : ""}" onclick="votePoll('ssl')">🔒 شهادات SSL تلقائية</button>
@@ -1874,7 +1914,7 @@ function renderDashboardSection(user) {
     <div class="sec-banner">
       <div>
         <h2>📊 لوحة تحكم السيرفرات والموارد</h2>
-        <p>نظرة شاملة على خوادمك، استهلاك الذاكرة والقرص، والوصول السريع للكونسول ومحرر الأكواد.</p>
+        <p>نظرة شاملة على خوادمك، استهلاك الذاكرة والقرص (1000 جيجا)، والوصول السريع للكونسول ومحرر الأكواد.</p>
       </div>
       <button class="btn-sm acc" onclick="navigatePortal('create-server')">➕ إنشاء خادم</button>
     </div>
@@ -1887,7 +1927,7 @@ function renderDashboardSection(user) {
             ${renderStatusBadge(s.status, s.id)}
           </div>
           <p class="mono" style="font-size:11px;margin-bottom:8px">${escapeHtml(s.folder)} · ${escapeHtml(String(s.runtime || "").toUpperCase())}</p>
-          <p style="margin-bottom:10px">🧠 الذاكرة: <b>${s.ramUsed}MB / ${s.ramLimit}MB</b> · 💾 القرص: <b>${s.diskUsed}MB / ${s.diskLimit}MB</b></p>
+          <p style="margin-bottom:10px">🧠 الذاكرة: <b>${s.ramUsed}MB / ${s.ramLimit}MB</b> · 💾 القرص: <b>${s.diskUsed}MB / 1000 جيجا</b></p>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn-sm acc" onclick="selectServerAndGo('${s.id}','console')">إدارة ←</button>
             <button class="btn-sm ok" onclick="controlServer('${s.id}','start')">▶ تشغيل</button>
@@ -1906,7 +1946,7 @@ function renderServersSection(user) {
     <div class="sec-banner">
       <div>
         <h2>🖥️ خوادمك (${list.length} / ${limit})</h2>
-        <p>المواصفات الحالية: ${user.plan === "pro" ? "PRO (1GB RAM · 5GB SSD · بلا إعلانات)" : "المجانية (512MB RAM · 2GB SSD)"} · خانات إضافية: +${user.extraSlots || 0}</p>
+        <p>المواصفات الحالية: ${user.plan === "pro" ? "PRO (1GB RAM · 1000 جيجا · بلا إعلانات)" : "المجانية (1000 جيجا · حتى 5 سيرفرات)"} · خانات إضافية: +${user.extraSlots || 0}</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-sm acc" onclick="navigatePortal('create-server')">➕ إنشاء خادم جديد</button>
@@ -1932,7 +1972,7 @@ function renderServerCardsHtml(list) {
         <h3 style="margin:0">🖥️ ${escapeHtml(s.name)}</h3>
         ${renderStatusBadge(s.status, s.id)}
       </div>
-      <p style="margin-bottom:6px">${escapeHtml(s.desc || "خادم تطبيقات مستمر")}</p>
+      <p style="margin-bottom:6px">${escapeHtml(s.desc || "خادم تطبيقات مستمر · 1000 جيجا")}</p>
       <p class="mono" style="font-size:11px;margin-bottom:10px">📁 ${escapeHtml(s.folder)} · 💿 ${escapeHtml(s.mainFile)} · 📡 ${escapeHtml(s.node)}</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn-sm acc" onclick="selectServerAndGo('${s.id}','console')">📟 الكونسول والملفات</button>
@@ -1961,7 +2001,7 @@ function renderCreateServerSection(user) {
     <div class="sec-banner">
       <div>
         <h2>➕ ماذا ستشغّل؟ إنشاء خادم جديد</h2>
-        <p>اختر اللغة أو قاعدة البيانات التي ستشغّل بها مشروعك. المتاح: <b>${currentCount} / ${limit} سيرفر</b>.</p>
+        <p>اختر اللغة أو قاعدة البيانات التي ستشغّل بها مشروعك (سعة 1000 جيجا). المتاح: <b>${currentCount} / ${limit} سيرفر</b>.</p>
       </div>
       <button class="btn-sm" onclick="navigatePortal('servers')">🖥️ عرض الخوادم</button>
     </div>
@@ -2035,7 +2075,7 @@ async function submitCreateNewServer() {
 
   const mySrvs = getUserServers(user.username);
   const limit = getUserLimit(user);
-  if (mySrvs.length >= limit) { toast(`تم الوصول للحد الأقصى (${limit} سيرفر)`, "err"); return; }
+  if (mySrvs.length >= limit) { toast(`تم الوصول للحد الأقصى (${limit} سيرفرات)`, "err"); return; }
   if (platform.servers.some(s => s.owner === user.username && s.name.toLowerCase() === name.toLowerCase())) {
     toast("السيرفر موجود مسبقاً", "warn"); return;
   }
@@ -2045,14 +2085,14 @@ async function submitCreateNewServer() {
   const folder = "nx_" + Math.random().toString(36).slice(2, 8);
   const newSrv = {
     id, folder, name, owner: user.username, runtime: spec.id,
-    desc: desc || `خادم ${spec.name} على NEXUS VPS`, status: "starting",
+    desc: desc || `خادم ${spec.name} على EHAB VPS · 1000 جيجا`, status: "starting",
     bootSeconds: bootSec, mainFile: spec.main, node: "eu-frankfurt-01.nexusvps.net",
     sshUser: folder, ramUsed: 72, ramLimit: user.plan === "pro" ? 1024 : 512,
-    diskUsed: 95, diskLimit: user.plan === "pro" ? 5120 : 2048,
+    diskUsed: 95, diskLimit: 1024000,
     netIn: "0.8 MB", netOut: "1.4 MB",
     domain: `${name.toLowerCase().replace(/[^a-z0-9-]/g, "-")}.nexusvps.app`,
     files: { [spec.main]: spec.starter, ".env": "APP_ENV=production\nAPI_KEY=change_me\n" },
-    logs: [`[SYSTEM] Provisioning ${spec.name} container (${folder})...`, `[OK] Main file set to ${spec.main}`],
+    logs: [`[SYSTEM] Provisioning ${spec.name} container (${folder}) with 1000 GB storage...`, `[OK] Main file set to ${spec.main}`],
     backups: []
   };
 
@@ -2169,9 +2209,9 @@ function renderConsoleSection(user) {
       </div>
 
       <div class="grid-4" style="margin-bottom:0">
-        <div class="stat-card"><div><div class="sc-lbl">⚙️ الحد</div><div class="sc-val" style="font-size:14px">${user.plan === "pro" ? "PRO 2x" : "Standard"}</div></div><div>⚙️</div></div>
+        <div class="stat-card"><div><div class="sc-lbl">⚙️ الحد</div><div class="sc-val" style="font-size:14px">${user.plan === "pro" ? "PRO 2x" : "5 سيرفرات"}</div></div><div>⚙️</div></div>
         <div class="stat-card"><div><div class="sc-lbl">🧠 الذاكرة</div><div class="sc-val" style="font-size:14px">${srv.ramUsed} / ${srv.ramLimit} MB</div></div><div>🧠</div></div>
-        <div class="stat-card"><div><div class="sc-lbl">💾 القرص والشبكة</div><div class="sc-val" style="font-size:13px">${srv.diskUsed}MB · ↑${escapeHtml(srv.netOut)}</div></div><div>💾</div></div>
+        <div class="stat-card"><div><div class="sc-lbl">💾 القرص والشبكة</div><div class="sc-val" style="font-size:13px">${srv.diskUsed}MB / 1000 جيجا · ↑${escapeHtml(srv.netOut)}</div></div><div>💾</div></div>
         <div class="stat-card" style="cursor:pointer" onclick="openSetMainFileModal('${escapeHtml(srv.id)}')">
           <div><div class="sc-lbl">💿 ملف التشغيل الرئيسي (اضغط للتحديد)</div><div class="sc-val mono" style="font-size:13px;color:var(--accent)">${escapeHtml(srv.mainFile)}</div></div><div>💿</div>
         </div>
@@ -2576,7 +2616,7 @@ function renderServicesSection(user) {
     <div class="sec-banner">
       <div>
         <h2>🛒 الخدمات المجانية والمدفوعة</h2>
-        <p>اختر خدمة مجانية فورية أو خدمة مدفوعة متكاملة مع حماية الرصيد والارتباط المباشر بالخادم.</p>
+        <p>اختر خدمة مجانية فورية أو خدمة مدفوعة متكاملة مع حماية الرصيد والارتباط المباشر بالخادم (سعة 1000 جيجا).</p>
       </div>
       <span class="pill-stat">💰 الرصيد الحالي: €${Number(user.balance || 0).toFixed(2)}</span>
     </div>
@@ -2606,7 +2646,7 @@ async function activateCatalogService(svcId) {
   const mySrvs = getUserServers(user.username);
   const limit = getUserLimit(user);
   if (mySrvs.length >= limit) {
-    toast(`تم الوصول للحد الأقصى (${limit} سيرفر) — أضف خانة من المتجر أو رقِّ باقتك`, "err");
+    toast(`تم الوصول للحد الأقصى (${limit} سيرفرات) — أضف خانة من المتجر أو رقِّ باقتك`, "err");
     return;
   }
 
@@ -2643,7 +2683,7 @@ async function activateCatalogService(svcId) {
     desc: svc.title + (customPath ? ` · المسار: ${customPath}` : ""), status: "starting",
     bootSeconds: 5, mainFile: svc.mainFile, node: "eu-frankfurt-01.nexusvps.net",
     sshUser: folder, ramUsed: 68, ramLimit: user.plan === "pro" ? 1024 : 512,
-    diskUsed: 90, diskLimit: user.plan === "pro" ? 5120 : 2048,
+    diskUsed: 90, diskLimit: 1024000,
     netIn: "0.5 MB", netOut: "1.1 MB", domain: customPath || `${srvName}.nexusvps.app`,
     files: { [svc.mainFile]: svc.code },
     logs: [`[SYSTEM] Activated service: ${svc.title}`, `[OK] Deployed ${svc.mainFile}`],
@@ -2679,8 +2719,8 @@ function renderBillingSection(user) {
         <span class="tag-pill tag-free">الباقة المجانية</span>
         <h3 style="margin-top:8px">€0 / شهر</h3>
         <p style="line-height:1.9;margin:10px 0">
-          • 1 سيرفر مجاني نشط<br>
-          • 512 MB RAM + 2 GB SSD<br>
+          • 5 سيرفرات مجانية نشطة<br>
+          • 1000 جيجا تخزين + 512 MB RAM<br>
           • تجديد الدخول كل أسبوعين
         </p>
         <button class="btn-secondary" disabled>${!isPro ? "✅ باقتك الحالية" : "الباقة الأساسية"}</button>
@@ -2690,7 +2730,7 @@ function renderBillingSection(user) {
         <span class="tag-pill tag-pro">👑 باقة PRO المميزة</span>
         <h3 style="margin-top:8px">€4 / شهر</h3>
         <p style="line-height:1.9;margin:10px 0">
-          • حتى 3 سيرفرات نشطة + موارد مضاعفة 2x<br>
+          • 5 سيرفرات نشطة + 1000 جيجا + موارد مضاعفة 2x<br>
           • مضمونة وبلا إعلانات · عمل مستمر 24/7 دون توقف أثناء الغياب<br>
           ${isPro && user.proExpires ? `• ينتهي الاشتراك في: <b>${escapeHtml(user.proExpires)}</b>` : ""}
         </p>
@@ -2725,7 +2765,7 @@ function renderFriendsSection(user) {
   const inviteLink = `${location.origin}${location.pathname}?ref=${encodeURIComponent(user.username)}`;
   return `
     <div class="sec-banner">
-      <div><h2>👥 الأصدقاء والدعوات</h2><p>ادعُ أصدقاءك إلى NEXUS VPS واحصل على مكافآت وخانات إضافية.</p></div>
+      <div><h2>👥 الأصدقاء والدعوات</h2><p>ادعُ أصدقاءك إلى EHAB VPS واحصل على مكافآت وخانات إضافية.</p></div>
     </div>
     <div class="card">
       <h3>🔗 رابط الدعوة الخاص بك</h3>
@@ -2790,7 +2830,7 @@ function renderWebsitesSection(user) {
 function renderStoreSection(user) {
   return `
     <div class="sec-banner">
-      <div><h2>🛒 متجر الترقيات والموارد</h2><p>وسّع حدود خوادمك ونسخك الاحتياطية فوراً.</p></div>
+      <div><h2>🛒 متجر الترقيات والموارد</h2><p>وسّع حدود خوادمك ونسخك الاحتياطية فوراً (السعة الأساسية: 1000 جيجا · 5 سيرفرات).</p></div>
     </div>
     <div class="grid-2">
       <div class="card">
@@ -2851,13 +2891,13 @@ function syncGithubRepos() {
 function renderProfileSection(user) {
   return `
     <div class="sec-banner">
-      <div><h2>👤 الملف الشخصي</h2><p>بيانات حسابك وصلاحياتك في منصة NEXUS VPS.</p></div>
+      <div><h2>👤 الملف الشخصي</h2><p>بيانات حسابك وصلاحياتك في منصة EHAB VPS.</p></div>
     </div>
     <div class="card">
       <p style="line-height:2">
         • <b>اسم المستخدم:</b> <span class="mono">${escapeHtml(user.username)}</span><br>
         • <b>البريد الإلكتروني:</b> <span class="mono">${escapeHtml(user.email)}</span><br>
-        • <b>الصلاحيات والباقة:</b> ${user.role === "admin" ? "🛡️ مشرف عام (Admin)" : "👤 مستخدم"} · ${user.plan === "pro" ? "👑 PRO" : "🆓 مجانية"}<br>
+        • <b>الصلاحيات والباقة:</b> ${user.role === "admin" ? "🛡️ مشرف عام (Admin)" : "👤 مستخدم"} · ${user.plan === "pro" ? "👑 PRO" : "🆓 مجانية"} · <b>1000 جيجا</b><br>
         • <b>الرصيد:</b> €${Number(user.balance || 0).toFixed(2)}
       </p>
     </div>
@@ -3000,7 +3040,7 @@ function renderAdminSection(user) {
     <div class="sec-banner">
       <div>
         <h2>🛡️ لوحة الأدمن — الإدارة الشاملة</h2>
-        <p>قواعد الحدود: عادي <b>1 سيرفر</b> · مميز PRO <b>3 سيرفرات</b> · يمكن للأدمن حظر/فك حظر المستخدمين والسيرفرات وحذف السيرفرات وتفعيل الباقة المميزة.</p>
+        <p>قواعد الحدود: عادي <b>5 سيرفرات + 1000 جيجا</b> · مميز PRO <b>5 سيرفرات + 1000 جيجا</b> · يمكن للأدمن حظر/فك حظر المستخدمين والسيرفرات وحذف السيرفرات وتفعيل الباقة المميزة.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-sm ok" onclick="toast('تم تحديث البيانات ✅','ok');navigatePortal('admin')">🔄 تحديث البيانات</button>
@@ -4206,9 +4246,9 @@ async function loadInitialWorkspace() {
   }
 
   const demo = {
-    "main.py": "# NEXUS VPS — مشروع بايثون جاهز\nimport time\n\ndef main():\n    print('مرحباً بك في NEXUS VPS!')\n    while True:\n        time.sleep(60)\n\nif __name__ == '__main__':\n    main()\n",
-    "config/settings.json": '{\n  "app_name": "NEXUS Bot",\n  "version": "2.0.0",\n  "debug": false\n}\n',
-    "README.md": "# NEXUS VPS Workspace\n\nمحرر أكواد متكامل داخل المنصة.\n"
+    "main.py": "# EHAB VPS — مشروع بايثون جاهز\nimport time\n\ndef main():\n    print('مرحباً بك في EHAB VPS!')\n    while True:\n        time.sleep(60)\n\nif __name__ == '__main__':\n    main()\n",
+    "config/settings.json": '{\n  "app_name": "EHAB Bot",\n  "version": "2.0.0",\n  "debug": false\n}\n',
+    "README.md": "# EHAB VPS Workspace\n\nمحرر أكواد متكامل داخل المنصة.\n"
   };
 
   Object.entries(demo).forEach(([path, content]) => {
