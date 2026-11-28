@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ehab-host-24-7
+    env: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 app:app
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: KEEPALIVE_INTERVAL
+        value: "600"
+      - key: AUTO_RESTART_SERVERS
+        value: "true"
