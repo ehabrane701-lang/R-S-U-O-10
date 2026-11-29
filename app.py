@@ -1,16 +1,17 @@
 import hashlib
+import io
 import json
 import logging
 import os
 import re
 import secrets
 import shutil
-import socket
 import subprocess
 import sys
 import threading
 import time
 import uuid
+import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta
 from functools import wraps
@@ -394,7 +395,7 @@ _cancelled_users = set()
 _saved_messages = defaultdict(list)
 rate_limit_store = defaultdict(list)
 banned_ips = {}
-API_TOKENS = {}  # token -> {"username": ..., "is_admin": ..., "exp": ...}
+API_TOKENS = {}
 
 DANGEROUS_EXTENSIONS = {
     ".exe", ".bat", ".cmd", ".com", ".msi", ".scr", ".vbs", ".vbe",
@@ -622,7 +623,6 @@ def _verify_password(stored_hash: str, raw_pass: str) -> bool:
             return check_password_hash(stored_hash, raw_pass)
         except Exception:
             return False
-    # دعم التوافق مع SHA-256 القديم إن وجد
     if len(stored_hash) == 64:
         return hashlib.sha256(raw_pass.encode("utf-8")).hexdigest() == stored_hash
     return stored_hash == raw_pass
@@ -1238,6 +1238,28 @@ def _stream_cmd_to_log(cmd: list[str], cwd: str, log_path: str, timeout_sec: int
     return proc.returncode if proc.returncode is not None else 1
 
 
+def _detect_startup_file(sdir: str, rt: str, preferred: str | None) -> str:
+    if preferred:
+        cand = safe_name(preferred)
+        if cand and os.path.isfile(os.path.join(sdir, cand)):
+            return cand
+    if rt in ("javascript", "nodejs"):
+        for cand in ("index.js", "bot.js", "server.js", "app.js", "main.js"):
+            if os.path.isfile(os.path.join(sdir, cand)):
+                return cand
+        for fn in sorted(os.listdir(sdir)):
+            if fn.endswith((".js", ".mjs", ".cjs")):
+                return fn
+        return preferred or "index.js"
+    for cand in ("main.py", "bot.py", "app.py", "run.py", "server.py"):
+        if os.path.isfile(os.path.join(sdir, cand)):
+            return cand
+    for fn in sorted(os.listdir(sdir)):
+        if fn.endswith(".py"):
+            return fn
+    return preferred or "main.py"
+
+
 def run_server_process(srv: dict) -> tuple[bool, str]:
     sid = srv.get("id")
     if not sid:
@@ -1248,8 +1270,7 @@ def run_server_process(srv: dict) -> tuple[bool, str]:
     sdir = srv.get("dir") or get_server_dir(srv.get("owner", "user"), srv.get("folder", sid), srv.get("runtime"))
     os.makedirs(sdir, exist_ok=True)
     rt = normalize_runtime(srv.get("runtime"))
-    default_start = "index.js" if rt in ("javascript", "nodejs") else "main.py"
-    startup = safe_name(srv.get("startup_file") or default_start)
+    startup = _detect_startup_file(sdir, rt, srv.get("startup_file"))
     script_path = os.path.join(sdir, startup)
     if not os.path.isfile(script_path):
         with open(script_path, "w", encoding="utf-8") as f:
@@ -2358,7 +2379,9 @@ def _enrich_server_payload(srv: dict) -> dict:
     sdir = item.get("dir") or get_server_dir(item.get("owner", ""), item.get("folder", ""), item.get("runtime"))
     item["dir"] = sdir
     item["status"] = get_server_runtime_status(item)
-    item["mainFile"] = item.get("startup_file") or ("index.js" if normalize_runtime(item.get("runtime")) in ("javascript", "nodejs") else "main.py")
+    item["mainFile"] = item.get("startup_file") or (
+        "index.js" if normalize_runtime(item.get("runtime")) in ("javascript", "nodejs") else "main.py"
+    )
     item["files"] = _read_server_files_map(sdir)
     item["logs"] = _read_server_logs_list(sdir)
     item.setdefault("ramUsed", 64)
@@ -2483,7 +2506,6 @@ def api_register():
         os.makedirs(user_dir, exist_ok=True)
         os.makedirs(os.path.join(user_dir, "SERVERS"), exist_ok=True)
 
-        # إنشاء سيرفر مجاني افتراضي للمستخدم الجديد
         create_user_server(
             username,
             f"{username}-bot",
@@ -2831,6 +2853,15 @@ def api_server_command(srv_id):
         elif cmd_str == "pip list":
             res = subprocess.run([sys.executable, "-m", "pip", "list"], cwd=sdir, capture_output=True, text=True, timeout=30)
             out = (res.stdout or "") + (res.stderr or "")
+        elif cmd_str.startswith("npm install"):
+            npm_bin = shutil.which("npm")
+            if not npm_bin:
+                out = "[ERR] npm is not installed.\n"
+            else:
+                pkg_part = cmd_str[len("npm install") :].strip()
+                args = [npm_bin, "install", "--no-audit", "--no-fund"] + (pkg_part.split() if pkg_part else [])
+                res = subprocess.run(args, cwd=sdir, capture_output=True, text=True, timeout=180)
+                out = (res.stdout or "") + (res.stderr or "")
         elif cmd_str in ("ls", "dir", "ls -la"):
             out = "\n".join(sorted(os.listdir(sdir)))
         elif cmd_str == "clear":
@@ -2846,6 +2877,45 @@ def api_server_command(srv_id):
         err_out = f"[ERR] {e}"
         _append_server_log(log_path, err_out + "\n")
         return jsonify({"success": True, "output": err_out})
+
+
+@app.route("/api/servers/<srv_id>/logs/stream", methods=["GET"])
+@login_required
+def api_server_logs_stream(srv_id):
+    srv = get_server_by_id(srv_id)
+    if not srv:
+        return jsonify({"success": False, "detail": "Server not found"}), 404
+    if not _can_access_server(srv):
+        return jsonify({"success": False, "detail": "Forbidden"}), 403
+
+    sdir = srv.get("dir") or get_server_dir(srv.get("owner", ""), srv.get("folder", ""), srv.get("runtime"))
+    log_path = os.path.join(sdir, "server.log")
+
+    @stream_with_context
+    def generate():
+        last_pos = 0
+        if os.path.isfile(log_path):
+            with open(log_path, "r", encoding="utf-8", errors="replace") as f:
+                existing = f.read().splitlines()[-80:]
+                for ln in existing:
+                    yield f"data: {json.dumps({'line': ln, 'status': get_server_runtime_status(srv)})}\n\n"
+                last_pos = f.tell()
+
+        idle_ticks = 0
+        while idle_ticks < 120:
+            if os.path.isfile(log_path):
+                with open(log_path, "r", encoding="utf-8", errors="replace") as f:
+                    f.seek(last_pos)
+                    chunk = f.read()
+                    last_pos = f.tell()
+                    if chunk:
+                        idle_ticks = 0
+                        for ln in chunk.splitlines():
+                            yield f"data: {json.dumps({'line': ln, 'status': get_server_runtime_status(srv)})}\n\n"
+            idle_ticks += 1
+            time.sleep(0.6)
+
+    return Response(generate(), mimetype="text/event-stream")
 
 
 @app.route("/api/servers/<srv_id>/files", methods=["POST"])
@@ -2915,6 +2985,32 @@ def api_server_delete_file(srv_id):
         return jsonify({"success": True})
     except Exception as e:
         return jsonify({"success": False, "detail": str(e)}), 400
+
+
+@app.route("/api/servers/<srv_id>/download", methods=["GET"])
+@login_required
+def api_server_download_zip(srv_id):
+    srv = get_server_by_id(srv_id)
+    if not srv:
+        return jsonify({"success": False, "detail": "Server not found"}), 404
+    if not _can_access_server(srv):
+        return jsonify({"success": False, "detail": "Forbidden"}), 403
+
+    sdir = srv["dir"]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for root_dir, _, files in os.walk(sdir):
+            for fn in files:
+                fp = os.path.join(root_dir, fn)
+                rel = os.path.relpath(fp, sdir)
+                zf.write(fp, rel)
+    buf.seek(0)
+    return send_file(
+        buf,
+        mimetype="application/zip",
+        as_attachment=True,
+        download_name=f"{srv.get('folder', srv_id)}.zip",
+    )
 
 
 @app.route("/api/servers/<srv_id>/backup", methods=["POST"])
@@ -3053,3 +3149,78 @@ def api_support_ticket():
     log_security(f"SUPPORT_TICKET_CREATED id={ticket['id']} user={owner}")
     return jsonify({"success": True, "ticket": ticket}), 201
 
+
+# ==============================================================================
+# 10. تشغيل البوت والسيرفر بشكل موحد ومستقر 24/7
+# ==============================================================================
+def _prepare_bot_before_polling():
+    try:
+        bot.remove_webhook()
+    except Exception:
+        pass
+    try:
+        requests.post(
+            f"{API_URL}deleteWebhook",
+            json={"drop_pending_updates": False},
+            timeout=15,
+        )
+    except Exception:
+        pass
+    register_bot_commands()
+
+
+def _bot_polling_loop():
+    _prepare_bot_before_polling()
+    while True:
+        try:
+            logger.info("🤖 Telegram Bot Polling is active...")
+            bot.infinity_polling(
+                timeout=25,
+                long_polling_timeout=15,
+                skip_pending=False,
+            )
+        except Exception as e:
+            err_str = str(e)
+            if "409" in err_str or "Conflict" in err_str:
+                logger.warning("409 Conflict detected on getUpdates; resetting webhook and waiting 6s...")
+                _prepare_bot_before_polling()
+                time.sleep(6)
+            else:
+                logger.error(f"Bot polling error: {e}")
+                time.sleep(4)
+
+
+def _auto_restart_loop():
+    while AUTO_RESTART_SERVERS:
+        time.sleep(30)
+        try:
+            sdb = read_json(SERVERS_DB)
+            for sid, srv in sdb.items():
+                if not isinstance(srv, dict) or srv.get("banned"):
+                    continue
+                if str(srv.get("status", "")).lower() == "running":
+                    srv_copy = dict(srv)
+                    srv_copy["id"] = sid
+                    if get_server_runtime_status(srv_copy) != "running":
+                        logger.info(f"Auto-restarting server {sid}...")
+                        run_server_process(srv_copy)
+        except Exception as e:
+            logger.debug(f"Auto-restart check skipped: {e}")
+
+
+def start_background_services():
+    global _BOT_STARTED_FLAG
+    with _boot_guard_lock:
+        if _BOT_STARTED_FLAG:
+            return
+        _BOT_STARTED_FLAG = True
+    init_db()
+    threading.Thread(target=_bot_polling_loop, daemon=True, name="TelegramBotPolling").start()
+    threading.Thread(target=_auto_restart_loop, daemon=True, name="AutoRestartWatcher").start()
+
+
+start_background_services()
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "10000"))
+    app.run(host="0.0.0.0", port=port, threaded=True)
