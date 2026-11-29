@@ -35,7 +35,7 @@ html,body{
   overflow:hidden;position:fixed;
   overscroll-behavior:none;
   background:var(--bg);color:var(--text);
-  font-family: Cairo ,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   font-size:14px;
   -webkit-text-size-adjust:100%;
 }
@@ -43,9 +43,8 @@ html,body{
 body{touch-action:manipulation}
 button,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}
 button{cursor:pointer;border:0;background:none}
-.mono{font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;direction:ltr}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;direction:ltr}
 
-/* ===== View Containers ===== */
 .page-screen{
   position:fixed;inset:0;
   padding-top:var(--safe-top);
@@ -58,7 +57,6 @@ button{cursor:pointer;border:0;background:none}
 }
 .page-screen.active{display:flex}
 
-/* ===== Auth Screens ===== */
 .auth-wrap{
   flex:1;overflow-y:auto;display:flex;align-items:center;justify-content:center;
   padding:20px 16px;
@@ -76,12 +74,8 @@ button{cursor:pointer;border:0;background:none}
   padding:24px 20px;
   box-shadow:0 24px 60px var(--shadow);
 }
-.auth-brand{
-  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
-}
-.auth-logo{
-  font-family: Orbitron ,sans-serif;font-weight:900;font-size:20px;letter-spacing:2px;
-}
+.auth-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.auth-logo{font-family:"Orbitron",sans-serif;font-weight:900;font-size:20px;letter-spacing:2px}
 .auth-logo span{color:var(--accent)}
 .auth-badge{
   font-size:11px;padding:4px 10px;border-radius:99px;
@@ -94,17 +88,14 @@ button{cursor:pointer;border:0;background:none}
   padding:10px 12px;margin-bottom:16px;font-size:12px;line-height:1.6;
 }
 .auth-info-box b{color:var(--accent)}
-.auth-err{
-  display:none;background:rgba(239,68,68,.14);border:1px solid var(--danger);
-  color:#fca5a5;padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:12.5px;font-weight:600;
+.auth-err,.auth-ok{
+  display:none;padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:12.5px;font-weight:700;
 }
+.auth-err{background:rgba(239,68,68,.14);border:1px solid var(--danger);color:#fca5a5}
 body.light-mode .auth-err{color:#b91c1c}
-.auth-err.show{display:block}
-.auth-ok{
-  display:none;background:rgba(74,222,128,.14);border:1px solid var(--ok);
-  color:var(--ok);padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:12.5px;font-weight:700;
-}
-.auth-ok.show{display:block}
+.auth-ok{background:rgba(74,222,128,.14);border:1px solid var(--ok);color:var(--ok)}
+.auth-err.show,.auth-ok.show{display:block}
+
 .btn-primary{
   width:100%;padding:12px 16px;border-radius:11px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
@@ -137,7 +128,6 @@ body.light-mode .auth-err{color:#b91c1c}
 }
 .auth-foot a{color:var(--accent);text-decoration:none;font-weight:700}
 
-/* ===== Portal Layout ===== */
 .portal-top{
   height:52px;flex:none;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -146,10 +136,8 @@ body.light-mode .auth-err{color:#b91c1c}
   border-bottom:2px solid var(--accent);
   z-index:25;
 }
-.portal-brand{
-  display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;flex:none;
-}
-.portal-brand .logo-txt{font-family: Orbitron ,sans-serif;letter-spacing:1px}
+.portal-brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;flex:none}
+.portal-brand .logo-txt{font-family:"Orbitron",sans-serif;letter-spacing:1px}
 .portal-brand .logo-txt span{color:var(--accent)}
 .portal-top-actions{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .portal-top-actions::-webkit-scrollbar{display:none}
@@ -157,9 +145,7 @@ body.light-mode .auth-err{color:#b91c1c}
   padding:5px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--border);
   font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
 }
-.portal-body{
-  flex:1;min-height:0;display:flex;overflow:hidden;position:relative;
-}
+.portal-body{flex:1;min-height:0;display:flex;overflow:hidden;position:relative}
 .quick-rail{
   width:64px;flex:none;background:var(--panel);border-left:1px solid var(--border);
   display:flex;flex-direction:column;align-items:center;padding:8px 4px;gap:6px;
@@ -175,10 +161,7 @@ body.light-mode .auth-err{color:#b91c1c}
 .rail-btn:hover,.rail-btn.active{background:var(--hover);color:var(--text);border-color:var(--border)}
 .rail-btn.active{border-right:3px solid var(--accent);color:var(--accent)}
 
-.portal-main{
-  flex:1;min-width:0;overflow-y:auto;padding:16px;
-  -webkit-overflow-scrolling:touch;
-}
+.portal-main{flex:1;min-width:0;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
 .portal-container{max-width:1160px;margin:0 auto;padding-bottom:36px}
 
 #navDrawer{
@@ -189,17 +172,11 @@ body.light-mode .auth-err{color:#b91c1c}
   z-index:75;
 }
 #navDrawer.open{transform:translateX(0)}
-.nav-head{
-  padding:14px 16px;background:linear-gradient(135deg,var(--panel2),var(--panel));
-  border-bottom:1px solid var(--border);
-}
+.nav-head{padding:14px 16px;background:linear-gradient(135deg,var(--panel2),var(--panel));border-bottom:1px solid var(--border)}
 .nav-head-row{display:flex;align-items:center;justify-content:space-between}
 .nav-slogan{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
 .nav-scroll{flex:1;overflow-y:auto;padding:8px 10px}
-.nav-sec-title{
-  font-size:10.5px;font-weight:800;color:var(--accent);
-  padding:10px 8px 4px;letter-spacing:.5px;
-}
+.nav-sec-title{font-size:10.5px;font-weight:800;color:var(--accent);padding:10px 8px 4px;letter-spacing:.5px}
 .nav-item{
   width:100%;display:flex;align-items:center;gap:10px;
   padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;
@@ -217,7 +194,6 @@ body.light-mode .auth-err{color:#b91c1c}
   display:flex;flex-direction:column;gap:8px;
 }
 
-/* ===== Cards, Grids, Tables & Badges ===== */
 .sec-banner{
   background:linear-gradient(135deg,var(--panel),var(--panel2));
   border:1px solid var(--border);border-right:4px solid var(--accent);
@@ -241,12 +217,9 @@ body.light-mode .auth-err{color:#b91c1c}
   display:flex;align-items:center;justify-content:space-between;
 }
 .stat-card .sc-lbl{font-size:12px;color:var(--muted);font-weight:700}
-.stat-card .sc-val{font-size:22px;font-weight:900;margin-top:4px;font-family: Orbitron ,sans-serif}
+.stat-card .sc-val{font-size:22px;font-weight:900;margin-top:4px;font-family:"Orbitron",sans-serif}
 .stat-card .sc-ico{font-size:26px;opacity:.85}
-.tag-pill{
-  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;
-  font-size:11px;font-weight:800;
-}
+.tag-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
 .tag-free{background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.35)}
 .tag-paid{background:rgba(250,204,21,.14);color:var(--warn);border:1px solid rgba(250,204,21,.35)}
 .tag-run{background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.35)}
@@ -257,44 +230,24 @@ body.light-mode .auth-err{color:#b91c1c}
 
 .countdown-banner{
   background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(74,222,128,.12));
-  border:1px solid var(--info);
-  border-radius:12px;
-  padding:12px 14px;
-  margin-bottom:14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
+  border:1px solid var(--info);border-radius:12px;padding:12px 14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .countdown-num{
-  font-family: Orbitron ,sans-serif;
-  font-size:20px;
-  font-weight:900;
-  color:var(--info);
-  background:rgba(0,0,0,.35);
-  padding:4px 12px;
-  border-radius:8px;
+  font-family:"Orbitron",sans-serif;font-size:20px;font-weight:900;color:var(--info);
+  background:rgba(0,0,0,.35);padding:4px 12px;border-radius:8px;
 }
 
-.table-wrap{
-  width:100%;overflow-x:auto;background:var(--panel);
-  border:1px solid var(--border);border-radius:13px;margin-bottom:16px;
-}
+.table-wrap{width:100%;overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:13px;margin-bottom:16px}
 table.nx-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
-table.nx-table th{
-  text-align:right;padding:11px 12px;background:var(--panel2);
-  color:var(--muted);font-weight:800;border-bottom:1px solid var(--border);
-}
-table.nx-table td{
-  padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle;
-}
+table.nx-table th{text-align:right;padding:11px 12px;background:var(--panel2);color:var(--muted);font-weight:800;border-bottom:1px solid var(--border)}
+table.nx-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
 table.nx-table tr:last-child td{border-bottom:0}
 table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 
 .console-box{
   background:#05070a;color:#4ade80;border:1px solid #1e293b;border-radius:12px;
-  padding:12px;font-family: JetBrains Mono ,monospace;font-size:12px;
+  padding:12px;font-family:"JetBrains Mono",monospace;font-size:12px;
   height:270px;overflow-y:auto;direction:ltr;text-align:left;line-height:1.65;
   white-space:pre-wrap;word-break:break-word;
 }
@@ -313,60 +266,39 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 .choice-card .cc-name{font-weight:800;font-size:13.5px}
 .choice-card .cc-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 
-/* ===== Monaco Editor Layout ===== */
 #app{
   height:100%;
   padding-top:var(--safe-top);
   padding-bottom:var(--safe-bottom);
   padding-left:var(--safe-left);
   padding-right:var(--safe-right);
-  display:flex;flex-direction:column;
-  overflow:hidden;
+  display:flex;flex-direction:column;overflow:hidden;
 }
 #topbar{
-  height:var(--topbar);flex:none;
-  display:flex;align-items:center;gap:6px;
-  padding:6px 8px;
-  background:var(--panel);
-  border-bottom:2px solid var(--accent);
-  z-index:10;
+  height:var(--topbar);flex:none;display:flex;align-items:center;gap:6px;
+  padding:6px 8px;background:var(--panel);border-bottom:2px solid var(--accent);z-index:10;
 }
 .icon{
-  width:38px;height:36px;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid var(--border);border-radius:9px;
-  background:transparent;color:var(--text);
-  font-size:17px;transition:.12s;
-  flex:none;
+  width:38px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text);
+  font-size:17px;transition:.12s;flex:none;
 }
 .icon:active{background:var(--accent);color:#fff;transform:scale(.94)}
 .icon.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0}
-#title{
-  flex:1;min-width:0;text-align:center;
-  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-  font-size:12px;color:var(--muted);
-}
-#title b{
-  color:var(--text);font-size:13px;display:block;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
+#title{flex:1;min-width:0;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:var(--muted)}
+#title b{color:var(--text);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dirty{color:var(--accent);font-size:16px}
 
 #tabs{
-  height:var(--tabs);flex:none;
-  display:flex;align-items:stretch;
-  overflow-x:auto;overflow-y:hidden;
-  background:var(--panel2);
-  border-bottom:1px solid var(--border);
-  direction:ltr;scroll-behavior:smooth;
-  -webkit-overflow-scrolling:touch;
+  height:var(--tabs);flex:none;display:flex;align-items:stretch;
+  overflow-x:auto;overflow-y:hidden;background:var(--panel2);
+  border-bottom:1px solid var(--border);direction:ltr;scroll-behavior:smooth;
 }
 #tabs::-webkit-scrollbar{height:0}
 .tab{
-  flex:none;display:flex;align-items:center;gap:7px;
-  padding:0 11px;border-right:1px solid var(--border);
-  font-size:12px;color:var(--muted);background:var(--panel2);
-  transition:.15s;max-width:190px;cursor:pointer;
+  flex:none;display:flex;align-items:center;gap:7px;padding:0 11px;
+  border-right:1px solid var(--border);font-size:12px;color:var(--muted);
+  background:var(--panel2);transition:.15s;max-width:190px;cursor:pointer;
   user-select:none;white-space:nowrap;
 }
 .tab.active{color:var(--text);background:var(--bg);box-shadow:inset 0 -2px var(--accent)}
@@ -379,12 +311,9 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 #editor{flex:1;min-width:0;min-height:0;direction:ltr;position:relative}
 
 #status{
-  height:var(--status);flex:none;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 8px;font-size:10px;color:var(--muted);
-  background:var(--panel2);direction:ltr;
-  font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;
-  overflow:hidden;white-space:nowrap;
+  height:var(--status);flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px;font-size:10px;color:var(--muted);background:var(--panel2);direction:ltr;
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;overflow:hidden;white-space:nowrap;
   border-top:1px solid var(--border);
 }
 #status .grp{display:flex;gap:6px;align-items:center;min-width:0}
@@ -393,106 +322,64 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 #status .sep{color:var(--border)}
 
 #overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);
-  z-index:55;display:none;
-  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-  opacity:0;transition:opacity .22s;
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;display:none;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s;
 }
 #overlay.show{display:block;opacity:1}
 
 .drawer{
-  position:fixed;top:0;bottom:0;
-  width:min(300px,86vw);
-  background:var(--panel);
-  z-index:60;
-  display:flex;flex-direction:column;
-  transition:transform .26s cubic-bezier(.4,0,.2,1);
-  padding-top:var(--safe-top);
-  padding-bottom:var(--safe-bottom);
-  will-change:transform;
+  position:fixed;top:0;bottom:0;width:min(300px,86vw);background:var(--panel);
+  z-index:60;display:flex;flex-direction:column;transition:transform .26s cubic-bezier(.4,0,.2,1);
+  padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);will-change:transform;
 }
-#explorer{
-  right:0;
-  border-left:2px solid var(--accent);
-  transform:translateX(100%);
-  box-shadow:-12px 0 35px var(--shadow);
-}
+#explorer{right:0;border-left:2px solid var(--accent);transform:translateX(100%);box-shadow:-12px 0 35px var(--shadow)}
 #explorer.open{transform:translateX(0)}
-
-#outline{
-  left:0;
-  border-right:2px solid var(--accent);
-  transform:translateX(-100%);
-  box-shadow:12px 0 35px var(--shadow);
-}
+#outline{left:0;border-right:2px solid var(--accent);transform:translateX(-100%);box-shadow:12px 0 35px var(--shadow)}
 #outline.open{transform:translateX(0)}
 
 .drawerHead{
-  height:46px;flex:none;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 12px;
-  border-bottom:1px solid var(--border);
-  font-size:11px;letter-spacing:1.5px;color:var(--muted);
-  text-transform:uppercase;font-weight:800;
+  height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:1.5px;
+  color:var(--muted);text-transform:uppercase;font-weight:800;
 }
 .drawerHead .title{color:var(--text);font-size:12px;letter-spacing:.5px}
 .drawerHead .actions{display:flex;gap:4px}
 .drawerHead .actions button{
-  width:28px;height:28px;border-radius:7px;
-  border:1px solid var(--border);color:var(--muted);
-  font-size:13px;display:inline-flex;align-items:center;justify-content:center;
-  transition:.12s;
+  width:28px;height:28px;border-radius:7px;border:1px solid var(--border);
+  color:var(--muted);font-size:13px;display:inline-flex;align-items:center;justify-content:center;
 }
 .drawerHead .actions button:active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 #tree{flex:1;overflow-y:auto;padding:6px 0;-webkit-overflow-scrolling:touch}
 .treeItem{
-  display:flex;align-items:center;gap:6px;
-  padding:8px 10px;
-  font-size:13px;color:var(--text);
-  cursor:pointer;user-select:none;white-space:nowrap;
-  direction:rtl;
-  transition:.1s;
-  min-height:36px;
+  display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:13px;
+  color:var(--text);cursor:pointer;user-select:none;white-space:nowrap;direction:rtl;min-height:36px;
 }
 .treeItem:active{background:var(--hover)}
 .treeItem.active{background:var(--hover);border-right:3px solid var(--accent);padding-right:7px}
 .treeItem .ico{font-size:14px;width:18px;text-align:center;flex:none}
 .treeItem .nm{
-  flex:1;overflow:hidden;text-overflow:ellipsis;
-  direction:ltr;text-align:left;
-  font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;font-size:12.5px;
+  flex:1;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left;
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12.5px;
 }
 .treeItem .caret{font-size:9px;width:12px;text-align:center;color:var(--muted);flex:none}
 .treeChildren{padding-inline-start:14px}
 
-.drawerFooter{
-  flex:none;display:flex;flex-direction:column;gap:8px;
-  padding:10px 12px;border-top:1px solid var(--border);
-  background:var(--panel2);
-}
+.drawerFooter{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--panel2)}
 .linkBtn{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;padding:11px 12px;border-radius:10px;
-  border:1px solid var(--border);background:var(--bg);color:var(--text);
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;
+  border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);
   font-size:13px;font-weight:700;text-decoration:none;
-  transition:.12s;
 }
-.linkBtn:active{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(.98)}
 .linkBtn .lb-sub{font-size:11px;color:var(--muted);font-weight:500;direction:ltr}
-.linkBtn:active .lb-sub{color:#fff}
 
 #outlineList{flex:1;overflow-y:auto;padding:6px 0;-webkit-overflow-scrolling:touch}
 .outItem{
-  padding:8px 12px;font-size:12px;color:var(--text);
-  cursor:pointer;font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  direction:ltr;text-align:left;
-  border-right:2px solid transparent;
-  min-height:34px;display:flex;align-items:center;gap:6px;
-  transition:.1s;
+  padding:8px 12px;font-size:12px;color:var(--text);cursor:pointer;
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left;
+  border-right:2px solid transparent;min-height:34px;display:flex;align-items:center;gap:6px;
 }
-.outItem:active{background:var(--hover);border-right-color:var(--accent)}
 .outItem .oico{color:var(--accent);font-size:11px;flex:none}
 .outItem.level1{font-weight:600}
 .outItem.level2{padding-left:24px}
@@ -500,167 +387,96 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 .outlineEmpty{padding:24px 16px;text-align:center;color:var(--muted);font-size:12px}
 
 .modal{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.75);
-  display:none;align-items:center;justify-content:center;
-  padding:18px;
-  padding-top:calc(18px + var(--safe-top));
-  padding-bottom:calc(18px + var(--safe-bottom));
+  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);
+  display:none;align-items:center;justify-content:center;padding:18px;
+  padding-top:calc(18px + var(--safe-top));padding-bottom:calc(18px + var(--safe-bottom));
 }
 .modal.show{display:flex;animation:fadeIn .16s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .box{
-  width:100%;max-width:460px;
-  background:var(--panel);
-  border:2px solid var(--accent);
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:0 20px 60px #000;
-  max-height:86dvh;
-  display:flex;flex-direction:column;
-  animation:popIn .2s cubic-bezier(.2,.9,.3,1.1);
+  width:100%;max-width:460px;background:var(--panel);border:2px solid var(--accent);
+  border-radius:15px;overflow:hidden;box-shadow:0 20px 60px #000;max-height:86dvh;
+  display:flex;flex-direction:column;animation:popIn .2s cubic-bezier(.2,.9,.3,1.1);
 }
 @keyframes popIn{from{transform:scale(.94);opacity:.6}to{transform:scale(1);opacity:1}}
 .boxHead{
-  padding:14px 16px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;font-weight:800;font-size:14px;
-  display:flex;align-items:center;gap:8px;
+  padding:14px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;
 }
 .boxBody{padding:16px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
-.boxActions{
-  display:flex;gap:8px;padding:0 16px 16px;
-  flex-direction:row;flex:none;
-}
-.boxActions button{
-  flex:1;padding:12px;border-radius:9px;
-  border:1px solid var(--border);background:var(--bg);color:var(--text);
-  font-weight:600;font-size:14px;
-}
+.boxActions{display:flex;gap:8px;padding:0 16px 16px;flex-direction:row;flex:none}
+.boxActions button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:600;font-size:14px}
 .boxActions .ok{background:var(--accent);border:0;color:#fff}
 .boxActions .danger{background:var(--danger);border:0;color:#fff}
 
 .input,.select,.textarea{
-  width:100%;padding:11px 12px;
-  background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:9px;outline:none;
-  font-size:14px;
+  width:100%;padding:11px 12px;background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:9px;outline:none;font-size:14px;
 }
 .select{-webkit-appearance:none;appearance:none;padding-left:32px}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}
 .label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:700}
 .row{margin-bottom:12px}
-.hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
 
 #cmdCenter{
-  position:fixed;z-index:150;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%) scale(.96);
-  width:min(560px,94vw);
-  max-height:80dvh;
-  background:var(--panel);
-  border:1px solid var(--accent);
-  border-radius:14px;
-  box-shadow:0 20px 70px rgba(0,0,0,.85);
-  display:none;flex-direction:column;
-  overflow:hidden;opacity:0;
-  transition:.18s;
+  position:fixed;z-index:150;top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(.96);width:min(560px,94vw);max-height:80dvh;
+  background:var(--panel);border:1px solid var(--accent);border-radius:14px;
+  box-shadow:0 20px 70px rgba(0,0,0,.85);display:none;flex-direction:column;
+  overflow:hidden;opacity:0;transition:.18s;
 }
 #cmdCenter.show{display:flex;opacity:1;transform:translate(-50%,-50%) scale(1)}
 .cmdHead{
-  padding:12px 16px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;font-weight:800;letter-spacing:2px;
-  font-size:12px;text-align:center;
-  font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;
+  padding:12px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:800;letter-spacing:2px;font-size:12px;text-align:center;
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 .cmdSearch{
-  width:100%;padding:14px 16px;border:0;
-  border-bottom:1px solid var(--border);
-  background:var(--bg);color:var(--text);outline:none;
-  font-size:14px;direction:rtl;
+  width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--border);
+  background:var(--bg);color:var(--text);outline:none;font-size:14px;direction:rtl;
 }
 .cmdList{overflow-y:auto;max-height:60dvh;-webkit-overflow-scrolling:touch}
 .cmdItem{
-  display:flex;align-items:center;gap:10px;
-  padding:12px 16px;font-size:13px;
-  border-bottom:1px solid var(--border);
-  cursor:pointer;transition:.1s;
-  min-height:46px;
+  display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:13px;
+  border-bottom:1px solid var(--border);cursor:pointer;min-height:46px;
 }
 .cmdItem:active,.cmdItem.sel{background:var(--hover);border-right:3px solid var(--accent);padding-right:13px}
 .cmdItem .key{
-  margin-inline-start:auto;
-  font-size:10px;color:var(--muted);
-  font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;
-  background:var(--bg);border:1px solid var(--border);
-  padding:2px 6px;border-radius:4px;
+  margin-inline-start:auto;font-size:10px;color:var(--muted);
+  font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;background:var(--bg);
+  border:1px solid var(--border);padding:2px 6px;border-radius:4px;
 }
 .cmdItem .num{
-  width:20px;height:20px;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:4px;font-size:10px;color:var(--accent);
-  font-family:monospace;flex:none;
+  width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--border);border-radius:4px;
+  font-size:10px;color:var(--accent);font-family:monospace;flex:none;
 }
 .cmdEmpty{padding:32px;text-align:center;color:var(--muted);font-size:12px}
-.cmdGroup{
-  padding:6px 16px;font-size:10px;color:var(--accent);
-  font-weight:800;letter-spacing:1.5px;
-  background:var(--panel2);
-  border-bottom:1px solid var(--border);
-}
+.cmdGroup{padding:6px 16px;font-size:10px;color:var(--accent);font-weight:800;letter-spacing:1.5px;background:var(--panel2);border-bottom:1px solid var(--border)}
 
 #sheet{
-  position:fixed;left:0;right:0;bottom:0;
-  z-index:120;
-  background:var(--panel);
-  border-top:2px solid var(--accent);
-  border-radius:18px 18px 0 0;
-  transform:translateY(100%);
-  transition:transform .28s cubic-bezier(.4,0,.2,1);
-  max-height:75dvh;
-  display:flex;flex-direction:column;
-  box-shadow:0 -12px 40px rgba(0,0,0,.6);
-  padding-bottom:var(--safe-bottom);
-  will-change:transform;
+  position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--panel);
+  border-top:2px solid var(--accent);border-radius:18px 18px 0 0;
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  max-height:75dvh;display:flex;flex-direction:column;
+  box-shadow:0 -12px 40px rgba(0,0,0,.6);padding-bottom:var(--safe-bottom);
 }
 #sheet.show{transform:translateY(0)}
-.sheetHead{
-  height:46px;flex:none;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;
-  border-bottom:1px solid var(--border);
-  font-weight:700;font-size:13px;
-  position:relative;
-}
-.sheetHead::before{
-  content:"";position:absolute;top:6px;left:50%;
-  transform:translateX(-50%);
-  width:40px;height:4px;background:var(--border);border-radius:4px;
-}
+.sheetHead{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px;position:relative}
+.sheetHead::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:40px;height:4px;background:var(--border);border-radius:4px}
 .sheetBody{overflow-y:auto;padding:6px 0 24px;flex:1;-webkit-overflow-scrolling:touch}
-.sheetItem{
-  display:flex;align-items:center;gap:12px;
-  padding:14px 18px;font-size:14px;cursor:pointer;
-  border-bottom:1px solid var(--border);
-  min-height:50px;
-}
+.sheetItem{display:flex;align-items:center;gap:12px;padding:14px 18px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--border);min-height:50px}
 .sheetItem:active{background:var(--hover)}
 .sheetItem.danger{color:var(--danger)}
 .sheetItem .ico{font-size:17px;width:22px;text-align:center;flex:none}
 
 #toast{
-  position:fixed;z-index:250;
-  bottom:calc(28px + var(--safe-bottom));
-  left:50%;transform:translate(-50%,20px);
-  opacity:0;pointer-events:none;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;padding:10px 20px;border-radius:22px;
-  font-size:12.5px;font-weight:700;transition:.24s;
-  white-space:nowrap;max-width:92vw;
-  overflow:hidden;text-overflow:ellipsis;
-  box-shadow:0 6px 24px rgba(0,0,0,.45);
+  position:fixed;z-index:250;bottom:calc(28px + var(--safe-bottom));left:50%;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+  padding:10px 20px;border-radius:22px;font-size:12.5px;font-weight:700;
+  transition:.24s;white-space:nowrap;max-width:92vw;overflow:hidden;
+  text-overflow:ellipsis;box-shadow:0 6px 24px rgba(0,0,0,.45);
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast.ok{background:linear-gradient(135deg,#16a34a,#15803d)}
@@ -668,134 +484,63 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 #toast.err{background:linear-gradient(135deg,#dc2626,#991b1b)}
 
 #findBar{
-  position:fixed;z-index:32;
-  top:calc(var(--safe-top) + var(--topbar) + var(--tabs) + 8px);
-  right:calc(8px + var(--safe-right));
-  left:calc(8px + var(--safe-left));
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:10px;
-  box-shadow:0 8px 30px rgba(0,0,0,.5);
-  padding:8px;
-  display:none;flex-direction:column;gap:6px;
+  position:fixed;z-index:32;top:calc(var(--safe-top) + var(--topbar) + var(--tabs) + 8px);
+  right:calc(8px + var(--safe-right));left:calc(8px + var(--safe-left));
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);padding:8px;display:none;flex-direction:column;gap:6px;
 }
 #findBar.show{display:flex}
 #findBar .fr-row{display:flex;align-items:center;gap:5px}
-#findBar input{
-  flex:1;padding:8px 10px;
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:7px;outline:none;font-size:13px;color:var(--text);
-  min-width:60px;
-}
+#findBar input{flex:1;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;outline:none;font-size:13px;color:var(--text);min-width:60px}
 #findBar input:focus{border-color:var(--accent)}
-#findBar button{
-  padding:8px 10px;
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:7px;color:var(--text);font-size:12px;cursor:pointer;
-  flex:none;min-width:34px;
-}
+#findBar button{padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:12px;cursor:pointer;flex:none;min-width:34px}
 #findBar button:active{background:var(--accent);color:#fff}
 #findBar .fr-info{font-size:11px;color:var(--muted);padding:0 6px;min-width:50px;text-align:center;font-family:monospace}
 #findBar button.active{background:var(--accent);color:#fff}
 
 .searchResults{max-height:46dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.srFile{
-  padding:8px 12px 4px;
-  font-size:11px;color:var(--accent);font-weight:700;
-  background:var(--panel2);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  direction:ltr;text-align:left;
-  font-family: JetBrains Mono ,ui-monospace,monospace;
-}
-.srItem{
-  padding:9px 12px;font-size:12px;
-  border-bottom:1px solid var(--border);
-  cursor:pointer;
-  font-family: JetBrains Mono ,ui-monospace,Consolas,monospace;
-  direction:ltr;text-align:left;
-  display:flex;gap:8px;align-items:flex-start;
-}
+.srFile{padding:8px 12px 4px;font-size:11px;color:var(--accent);font-weight:700;background:var(--panel2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);direction:ltr;text-align:left;font-family:"JetBrains Mono",ui-monospace,monospace}
+.srItem{padding:9px 12px;font-size:12px;border-bottom:1px solid var(--border);cursor:pointer;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;direction:ltr;text-align:left;display:flex;gap:8px;align-items:flex-start}
 .srItem:active{background:var(--hover)}
 .srLine{color:var(--muted);font-size:11px;min-width:30px;text-align:right;flex:none}
 .srText{color:var(--text);word-break:break-all;flex:1;line-height:1.4}
 .srText mark{background:var(--accent);color:#fff;padding:0 2px;border-radius:2px}
 
-/* ===== Loader ===== */
 #loader{
-  position:fixed;inset:0;z-index:300;
-  overflow:hidden;background:#030507;
-  font-family:Orbitron,Arial,sans-serif;color:#fff;
-  transition:opacity .5s ease;
+  position:fixed;inset:0;z-index:300;overflow:hidden;background:#030507;
+  font-family:"Orbitron",Arial,sans-serif;color:#fff;transition:opacity .5s ease;
 }
 #loader.hidden{opacity:0;pointer-events:none}
 #loader:before{
   content:"";position:fixed;inset:0;
-  background:
-    radial-gradient(circle at 50% 48%,rgba(0,195,255,.12),transparent 27%),
-    radial-gradient(circle at 20% 20%,rgba(83,0,255,.08),transparent 30%),
-    radial-gradient(circle at 85% 80%,rgba(0,120,255,.06),transparent 32%);
+  background:radial-gradient(circle at 50% 48%,rgba(0,195,255,.12),transparent 27%),radial-gradient(circle at 20% 20%,rgba(83,0,255,.08),transparent 30%);
 }
 #loader .grid{
   position:fixed;inset:-30%;opacity:.18;
-  background-image:
-    linear-gradient(rgba(0,190,255,.18) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,190,255,.18) 1px,transparent 1px);
-  background-size:55px 55px;
-  transform:perspective(500px) rotateX(65deg) translateY(28%);
-  animation:gridMove 8s linear infinite;
+  background-image:linear-gradient(rgba(0,190,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(0,190,255,.18) 1px,transparent 1px);
+  background-size:55px 55px;transform:perspective(500px) rotateX(65deg) translateY(28%);animation:gridMove 8s linear infinite;
 }
 @keyframes gridMove{to{transform:perspective(500px) rotateX(65deg) translateY(34%)}}
-#loader .wrap{
-  position:relative;width:100%;height:100%;
-  display:flex;align-items:center;justify-content:center;
-}
-#loader .hud{
-  position:absolute;width:min(84vw,440px);height:min(84vw,440px);
-  border-radius:50%;border:1px solid rgba(0,220,255,.13);
-}
-#loader .hud:before,#loader .hud:after{content:"";position:absolute;border-radius:50%}
-#loader .hud:before{inset:18px;border:1px dashed rgba(0,220,255,.2);animation:spin 18s linear infinite}
-#loader .hud:after{inset:48px;border:1px solid rgba(255,255,255,.06)}
+#loader .wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#loader .hud{position:absolute;width:min(84vw,440px);height:min(84vw,440px);border-radius:50%;border:1px solid rgba(0,220,255,.13)}
+#loader .hud:before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(0,220,255,.2);animation:spin 18s linear infinite}
 #loader .arc{
-  position:absolute;width:min(84vw,440px);height:min(84vw,440px);
-  border-radius:50%;border:5px solid transparent;
-  border-top-color:#00d9ff;border-right-color:#1f8bff;
-  filter:drop-shadow(0 0 12px #00d0ff);
-  animation:spin 2.2s linear infinite;
+  position:absolute;width:min(84vw,440px);height:min(84vw,440px);border-radius:50%;
+  border:5px solid transparent;border-top-color:#00d9ff;border-right-color:#1f8bff;
+  filter:drop-shadow(0 0 12px #00d0ff);animation:spin 2.2s linear infinite;
 }
 #loader .arc2{
-  position:absolute;width:min(66vw,350px);height:min(66vw,350px);
-  border-radius:50%;border:2px solid transparent;
-  border-bottom-color:#ff2d55;border-left-color:#ff8a00;
-  filter:drop-shadow(0 0 10px rgba(255,45,85,.7));
-  animation:spinRev 3s linear infinite;
+  position:absolute;width:min(66vw,350px);height:min(66vw,350px);border-radius:50%;
+  border:2px solid transparent;border-bottom-color:#ff2d55;border-left-color:#ff8a00;
+  filter:drop-shadow(0 0 10px rgba(255,45,85,.7));animation:spinRev 3s linear infinite;
 }
 #loader .center{text-align:center;z-index:2}
-#loader .logo{
-  font-size:clamp(30px,8vw,64px);font-weight:900;
-  letter-spacing:10px;text-indent:10px;
-  text-shadow:0 0 16px rgba(0,217,255,.5);
-}
+#loader .logo{font-size:clamp(30px,8vw,64px);font-weight:900;letter-spacing:10px;text-indent:10px;text-shadow:0 0 16px rgba(0,217,255,.5)}
 #loader .logo span{color:#00d9ff}
-#loader .line{
-  width:210px;height:2px;margin:14px auto 12px;
-  background:linear-gradient(90deg,transparent,#00d9ff,transparent);
-}
-#loader .sub{
-  font-size:10px;letter-spacing:4px;text-indent:4px;
-  color:rgba(255,255,255,.65);
-}
-#loader .bar{
-  width:210px;height:3px;background:rgba(255,255,255,.1);
-  margin:14px auto 0;overflow:hidden;border-radius:9px;
-}
-#loader .bar i{
-  display:block;height:100%;width:0;
-  background:linear-gradient(90deg,#00d9ff,#0077ff,#ff2d55);
-  box-shadow:0 0 10px #00d9ff;
-  transition:width .18s ease-out;
-}
+#loader .line{width:210px;height:2px;margin:14px auto 12px;background:linear-gradient(90deg,transparent,#00d9ff,transparent)}
+#loader .sub{font-size:10px;letter-spacing:4px;text-indent:4px;color:rgba(255,255,255,.65)}
+#loader .bar{width:210px;height:3px;background:rgba(255,255,255,.1);margin:14px auto 0;overflow:hidden;border-radius:9px}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00d9ff,#0077ff,#ff2d55);box-shadow:0 0 10px #00d9ff;transition:width .18s ease-out}
 #loader .pct{font-size:10px;letter-spacing:2px;color:#00d9ff;margin-top:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinRev{to{transform:rotate(-360deg)}}
@@ -956,7 +701,7 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 <aside id="navDrawer" class="drawer">
   <div class="nav-head">
     <div class="nav-head-row">
-      <span style="font-family: Orbitron ,sans-serif;font-weight:900;font-size:15px">EHAB <span style="color:var(--accent)">VPS</span></span>
+      <span style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px">EHAB <span style="color:var(--accent)">VPS</span></span>
       <span style="color:var(--accent);font-size:14px">✦</span>
     </div>
     <div class="nav-slogan">نستضيف أحلامك · <span id="drawerUserBadge" class="mono" style="color:var(--text)">guest</span></div>
@@ -1031,7 +776,6 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
   </div>
 </section>
 
-<!-- Find & Replace Bar -->
 <div id="findBar">
   <div class="fr-row">
     <input id="findInput" placeholder="بحث..." autocomplete="off" spellcheck="false">
@@ -1051,7 +795,6 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 
 <div id="overlay"></div>
 
-<!-- Explorer Drawer -->
 <aside id="explorer" class="drawer">
   <div class="drawerHead">
     <span class="title">📁 المستكشف</span>
@@ -1073,7 +816,6 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
   </div>
 </aside>
 
-<!-- Outline Drawer -->
 <aside id="outline" class="drawer">
   <div class="drawerHead">
     <span class="title">🧭 بنية الكود</span>
@@ -1085,14 +827,12 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
   <div id="outlineList"></div>
 </aside>
 
-<!-- Command Center -->
 <div id="cmdCenter">
   <div class="cmdHead">COMMAND CENTER</div>
   <input class="cmdSearch" id="cmdInput" placeholder="اكتب للبحث عن أمر أو ملف..." autocomplete="off">
   <div class="cmdList" id="cmdList"></div>
 </div>
 
-<!-- Bottom Sheet -->
 <div id="sheet">
   <div class="sheetHead">
     <span id="sheetTitle">خيارات</span>
@@ -1101,7 +841,6 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
   <div class="sheetBody" id="sheetBody"></div>
 </div>
 
-<!-- Modal -->
 <div class="modal" id="modal">
   <div class="box">
     <div class="boxHead" id="modalTitle"></div>
@@ -1117,7 +856,6 @@ table.nx-table tr:hover td{background:rgba(255,255,255,.02)}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-/* ==================== Telegram WebApp ==================== */
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   try {
@@ -1136,7 +874,6 @@ const haptic = (type = "light") => {
   } catch (e) {}
 };
 
-/* ==================== Toast & Helpers ==================== */
 let toastTimer;
 const toast = (m, type = "") => {
   const el = $("#toast");
@@ -1147,8 +884,8 @@ const toast = (m, type = "") => {
 };
 
 function escapeHtml(s) {
-  return String(s ?? "").replace(/[&<>" ]/g, m => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", " ": "&#39;"
+  return String(s ?? "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
   }[m]));
 }
 
@@ -1162,7 +899,6 @@ function copyTextSafe(text, msg = "تم النسخ إلى الحافظة ✅") {
     .catch(() => toast("تعذر النسخ", "err"));
 }
 
-/* ==================== API Helper ==================== */
 let authToken = localStorage.getItem("nexus_auth_token") || "";
 
 async function apiRequest(path, method = "GET", body = null) {
@@ -1178,8 +914,6 @@ async function apiRequest(path, method = "GET", body = null) {
   return data;
 }
 
-
-/* ==================== Modal & Sheet ==================== */
 function openModal({ title, html, actions }) {
   $("#modalTitle").innerHTML = title;
   $("#modalBody").innerHTML = html;
@@ -1196,9 +930,7 @@ function openModal({ title, html, actions }) {
   const firstInput = $("#modalBody").querySelector("input,textarea,select");
   if (firstInput) setTimeout(() => firstInput.focus(), 100);
 }
-function closeModal() {
-  $("#modal").classList.remove("show");
-}
+function closeModal() { $("#modal").classList.remove("show"); }
 $("#modal").onclick = e => { if (e.target === $("#modal")) closeModal(); };
 
 function askInput({ title, label, value = "", placeholder = "", okText = "تأكيد" }) {
@@ -1268,7 +1000,6 @@ function closeSheet() {
 }
 $("#sheetClose").onclick = closeSheet;
 
-/* ==================== Drawers & Overlay ==================== */
 function closeAllDrawers() {
   $("#explorer").classList.remove("open");
   $("#outline").classList.remove("open");
@@ -1296,7 +1027,6 @@ $("#outlineBtn").onclick = () => { updateOutline(); openDrawer("#outline"); };
 $("#outlineClose").onclick = closeAllDrawers;
 $("#outlineRefresh").onclick = () => { updateOutline(); toast("تم تحديث البنية"); };
 
-/* ==================== EHAB VPS Platform Data ==================== */
 const PLATFORM_KEY = "nexus_vps_platform_v2_5srv_1000gb";
 const SUPPORT_TARGET_HIDDEN = atob("c3VwcG9ydEBpcGhvc3QuZGV2");
 
@@ -1324,42 +1054,42 @@ const SERVICES_CATALOG = [
     title: "قالب بوت بايثون جاهز",
     desc: "ينشئ مشروع بايثون بملف تشغيل جاهز للتشغيل الفوري بدون رسوم.",
     btn: "تفعيل الخدمة المجانية", runtime: "python", mainFile: "bot.py",
-    code: `# قالب بوت تيليجرام بايثون جاهز - EHAB VPS\nimport os\nimport time\n\nTOKEN = os.getenv("BOT_TOKEN", "PUT_YOUR_TOKEN_HERE")\n\ndef start_bot():\n    print("🚀 تم تشغيل بوت بايثون بنجاح على EHAB VPS")\n    while True:\n        time.sleep(30)\n\nif __name__ == "__main__":\n    start_bot()\n`
+    code: "# قالب بوت تيليجرام بايثون جاهز - EHAB VPS\nimport os\nimport time\n\nTOKEN = os.getenv('BOT_TOKEN', 'PUT_YOUR_TOKEN_HERE')\n\ndef start_bot():\n    print('🚀 تم تشغيل بوت بايثون بنجاح على EHAB VPS')\n    while True:\n        time.sleep(30)\n\nif __name__ == '__main__':\n    start_bot()\n"
   },
   {
     id: "free-js-srv", badge: "مجاني", free: true, price: 0,
     title: "قالب سيرفر Node.js جاهز",
     desc: "ينشئ مشروع جافا سكريبت بملف تشغيل جاهز للتشغيل الفوري بدون رسوم.",
     btn: "تفعيل الخدمة المجانية", runtime: "nodejs", mainFile: "server.js",
-    code: `// قالب سيرفر Node.js جاهز - EHAB VPS\nconst http = require("http");\nconst PORT = process.env.PORT || 3000;\n\nhttp.createServer((req, res) => {\n  res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });\n  res.end(JSON.stringify({ status: "online", host: "EHAB VPS" }));\n}).listen(PORT, () => console.log("Server running on port " + PORT));\n`
+    code: "// قالب سيرفر Node.js جاهز - EHAB VPS\nconst http = require('http');\nconst PORT = process.env.PORT || 3000;\n\nhttp.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });\n  res.end(JSON.stringify({ status: 'online', host: 'EHAB VPS' }));\n}).listen(PORT, () => console.log('Server running on port ' + PORT));\n"
   },
   {
     id: "paid-py-host", badge: "مدفوع · €1.50", free: false, price: 1.5,
     title: "استضافة بايثون وبوتات",
     desc: "تشغيل سكريبتات وبوتات بايثون مع تثبيت تلقائي للمكتبات وحفظ السجلات.",
     btn: "طلب الخدمة المدفوعة", runtime: "python", mainFile: "main.py",
-    code: `# استضافة بايثون مُدارة - EHAB VPS\nprint("Python Managed Hosting Active ✅")\n`
+    code: "# استضافة بايثون مُدارة - EHAB VPS\nprint('Python Managed Hosting Active ✅')\n"
   },
   {
     id: "paid-files-host", badge: "مدفوع · €2.00", free: false, price: 2.0,
     title: "استضافة ملفات وتطبيقات الويب",
     desc: "استضافة ملفات وتطبيقات الويب مع إدارة الملفات والوصول الفوري.",
     btn: "طلب الخدمة المدفوعة", runtime: "nodejs", mainFile: "index.html",
-    code: `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>موقعي على EHAB VPS</title></head>\n<body><h1>مرحباً بك في استضافة EHAB VPS 🚀</h1></body>\n</html>\n`
+    code: "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head><meta charset=\"UTF-8\"><title>موقعي على EHAB VPS</title></head>\n<body><h1>مرحباً بك في استضافة EHAB VPS 🚀</h1></body>\n</html>\n"
   },
   {
     id: "paid-web-logs", badge: "مدفوع · €2.50", free: false, price: 2.5,
     title: "استضافة ومواقع ويب متكاملة",
     desc: "تشغيل مشاريع ومواقع ويب مع إدارة الملفات والسجلات والمراقبة المستمرة.",
     btn: "طلب الخدمة المدفوعة", runtime: "php", mainFile: "index.php",
-    code: `<?php\necho "<h1>EHAB VPS Web Hosting</h1>";\n`
+    code: "<?php\necho '<h1>EHAB VPS Web Hosting</h1>';\n"
   },
   {
     id: "paid-custom-route", badge: "مدفوع · €3.00", free: false, price: 3.0,
     title: "طلب موقع إلكتروني وربط مسار مخصص",
     desc: "تجهيز مسار موقع إلكتروني وملفاته وضبط الإعدادات الخاصة به على EHAB VPS.",
     btn: "طلب الخدمة المدفوعة", runtime: "nodejs", mainFile: "app.js", customRoute: true,
-    code: `// مسار مخصص على EHAB VPS\nconsole.log("Custom Domain & Route Configured!");\n`
+    code: "// مسار مخصص على EHAB VPS\nconsole.log('Custom Domain & Route Configured!');\n"
   }
 ];
 
@@ -1422,36 +1152,6 @@ function createDefaultPlatform() {
         netIn: "10.5 MB", netOut: "24.1 MB", domain: "bot2.nexusvps.app",
         files: { "index.js": "console.log('EHAB Worker #2 Online');\n" },
         logs: ["[SYSTEM] Container nx_core_02 started.", "[OK] Ready."],
-        backups: []
-      },
-      {
-        id: "srv-admin-3", folder: "nx_core_03", name: "nexus-telegram-bot-3", owner: "admin",
-        runtime: "python", desc: "خادم مهام السيرفرات #3", status: "running",
-        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-01.nexusvps.net",
-        sshUser: "root", ramUsed: 150, ramLimit: 1024, diskUsed: 210, diskLimit: 1024000,
-        netIn: "9.1 MB", netOut: "19.8 MB", domain: "bot3.nexusvps.app",
-        files: { "main.py": "print('EHAB Worker #3 Online')\n" },
-        logs: ["[SYSTEM] Container nx_core_03 started.", "[OK] Ready."],
-        backups: []
-      },
-      {
-        id: "srv-admin-4", folder: "nx_core_04", name: "nexus-telegram-bot-4", owner: "admin",
-        runtime: "python", desc: "خادم مهام السيرفرات #4", status: "running",
-        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-02.nexusvps.net",
-        sshUser: "root", ramUsed: 140, ramLimit: 1024, diskUsed: 180, diskLimit: 1024000,
-        netIn: "8.0 MB", netOut: "17.0 MB", domain: "bot4.nexusvps.app",
-        files: { "main.py": "print('EHAB Worker #4 Online')\n" },
-        logs: ["[SYSTEM] Container nx_core_04 started.", "[OK] Ready."],
-        backups: []
-      },
-      {
-        id: "srv-admin-5", folder: "nx_core_05", name: "nexus-telegram-bot-5", owner: "admin",
-        runtime: "python", desc: "خادم مهام السيرفرات #5", status: "running",
-        bootSeconds: 6, mainFile: "main.py", node: "eu-frankfurt-02.nexusvps.net",
-        sshUser: "root", ramUsed: 130, ramLimit: 1024, diskUsed: 160, diskLimit: 1024000,
-        netIn: "7.4 MB", netOut: "15.2 MB", domain: "bot5.nexusvps.app",
-        files: { "main.py": "print('EHAB Worker #5 Online')\n" },
-        logs: ["[SYSTEM] Container nx_core_05 started.", "[OK] Ready."],
         backups: []
       },
       {
@@ -1520,7 +1220,6 @@ function getActiveServer() {
   return srv || null;
 }
 
-/* ==================== Real-Time Stream & Bot Runner ==================== */
 const activeBootCountdowns = {};
 const activeLogStreams = {};
 
@@ -1539,7 +1238,7 @@ function appendLiveLogLine(srvId, line) {
       ? "console-line-err"
       : line.startsWith("$")
         ? "console-line-cmd"
-        : (line.includes("[SYSTEM]") || line.includes("[PIP]") || line.includes("[BOT]") || line.includes("[OK]"))
+        : (line.includes("[SYSTEM]") || line.includes("[PIP]") || line.includes("[BOT]") || line.includes("[OK]") || line.includes("[EXEC]") || line.includes("[ONLINE]"))
           ? "console-line-sys"
           : "";
     if (cls) div.className = cls;
@@ -1559,13 +1258,25 @@ function attachRealLogStream(srvId) {
     const tokenParam = authToken ? `?token=${encodeURIComponent(authToken)}` : "";
     const es = new EventSource(`/api/servers/${encodeURIComponent(srvId)}/logs/stream${tokenParam}`);
     activeLogStreams[srvId] = es;
+    let clearedInit = false;
+
     es.onmessage = ev => {
       try {
         const payload = JSON.parse(ev.data);
-        if (payload && payload.line) appendLiveLogLine(srvId, payload.line);
+        if (payload && payload.line) {
+          const box = $("#srvConsoleBox");
+          if (!clearedInit && box && box.textContent.trim() === "Initializing..." && payload.line !== "Initializing...") {
+            box.innerHTML = "";
+            clearedInit = true;
+          }
+          appendLiveLogLine(srvId, payload.line);
+        }
         if (payload && payload.status) {
           const srv = platform.servers.find(s => s.id === srvId);
-          if (srv) { srv.status = payload.status; savePlatform(); }
+          if (srv && srv.status !== payload.status) {
+            srv.status = payload.status;
+            savePlatform();
+          }
         }
       } catch (_) {
         if (ev.data) appendLiveLogLine(srvId, ev.data);
@@ -1590,8 +1301,11 @@ function startBotCountdown(srvId, seconds = 6) {
 
   const total = Math.max(3, parseInt(seconds || srv.bootSeconds || 6, 10));
   srv.status = "starting";
-  appendLiveLogLine(srvId, `[SYSTEM] ${new Date().toLocaleTimeString()} — بدء تشغيل السيرفر والوصول إلى خادم البوت (${srv.name})...`);
+  srv.logs = ["Initializing..."];
   savePlatform();
+
+  const box = $("#srvConsoleBox");
+  if (box) box.innerHTML = `<div class="console-line-sys">Initializing...</div>`;
 
   attachRealLogStream(srvId);
 
@@ -1608,7 +1322,7 @@ function startBotCountdown(srvId, seconds = 6) {
       delete activeBootCountdowns[srvId];
       srv.status = "running";
       savePlatform();
-      if (platform.activeSection === "console" || platform.activeSection === "servers" || platform.activeSection === "dashboard") {
+      if (["console", "servers", "dashboard"].includes(platform.activeSection)) {
         navigatePortal(platform.activeSection);
       }
     }
@@ -1626,14 +1340,14 @@ function startBotCountdown(srvId, seconds = 6) {
   updateCountdownUI(srvId);
 
   let stepIdx = 0;
-  appendLiveLogLine(srvId, steps[stepIdx++]);
-
   activeBootCountdowns[srvId].timerId = setInterval(() => {
     const stateObj = activeBootCountdowns[srvId];
     if (!stateObj) return;
     stateObj.remaining -= 1;
 
-    if (stepIdx < steps.length - 1 && stateObj.remaining > 0) {
+    if (stepIdx < steps.length && stateObj.remaining >= 0) {
+      const currentBox = $("#srvConsoleBox");
+      if (currentBox && currentBox.textContent.trim() === "Initializing...") currentBox.innerHTML = "";
       appendLiveLogLine(srvId, steps[stepIdx++]);
     }
 
@@ -1644,15 +1358,14 @@ function startBotCountdown(srvId, seconds = 6) {
       delete activeBootCountdowns[srvId];
       srv.status = "running";
       srv.ramUsed = Math.max(128, srv.ramUsed || 128);
-      appendLiveLogLine(srvId, steps[steps.length - 1]);
       savePlatform();
       toast(`✅ تم تشغيل البوت (${srv.name}) بنجاح وهو الآن قيد التشغيل!`, "ok");
       haptic("success");
-      if (platform.activeSection === "console" || platform.activeSection === "servers" || platform.activeSection === "dashboard") {
+      if (["console", "servers", "dashboard"].includes(platform.activeSection)) {
         navigatePortal(platform.activeSection);
       }
     }
-  }, Math.max(800, Math.floor((total * 1000) / Math.max(1, steps.length))));
+  }, Math.max(700, Math.floor((total * 1000) / Math.max(1, steps.length))));
 }
 
 function updateCountdownUI(srvId) {
@@ -1663,7 +1376,6 @@ function updateCountdownUI(srvId) {
   if (numEl) numEl.textContent = `${cdObj.remaining}s`;
 }
 
-/* ==================== Screen Switching & Auth ==================== */
 function showPageScreen(screenId) {
   $$(".page-screen").forEach(el => el.classList.remove("active"));
   const target = $(screenId);
@@ -1739,7 +1451,7 @@ $("#registerForm").onsubmit = async e => {
       sshUser: folderName, ramUsed: 64, ramLimit: 1024, diskUsed: 80, diskLimit: 1024000,
       netIn: "1.2 MB", netOut: "2.4 MB", domain: `${username}.nexusvps.app`,
       files: {
-        "main.py": `# مرحباً ${username} في EHAB VPS\nprint("تم تشغيل سيرفرك المجاني بنجاح ✅")\n`,
+        "main.py": `# مرحباً ${username} في EHAB VPS\nprint('تم تشغيل سيرفرك المجاني بنجاح ✅')\n`,
         "requirements.txt": "requests\n"
       },
       logs: [`[SYSTEM] Created free server ${folderName} for ${username} (1000 GB).`, "[OK] Server started automatically ✅"],
@@ -1827,7 +1539,6 @@ function logoutUser() {
   showPageScreen("#viewLogin");
 }
 
-/* ==================== Portal Navigation ==================== */
 function toggleDayNightTheme() {
   platform.dayMode = !platform.dayMode;
   document.body.classList.toggle("light-mode", platform.dayMode);
@@ -1911,7 +1622,6 @@ function navigatePortal(section) {
   }
 }
 
-/* ==================== Section Renderers ==================== */
 function renderHomeSection(user) {
   const mySrvs = getUserServers(user.username);
   const limit = getUserLimit(user);
@@ -1966,19 +1676,6 @@ function renderHomeSection(user) {
           <button class="btn-sm ${platform.pollVote === "ssl" ? "ok" : ""}" onclick="votePoll('ssl')">🔒 شهادات SSL تلقائية</button>
           <button class="btn-sm ${platform.pollVote === "gpu" ? "ok" : ""}" onclick="votePoll('gpu')">🤖 خوادم ذكاء اصطناعي</button>
         </div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3>★ قيّمنا على Trustpilot</h3>
-        <p style="margin-bottom:10px">ساعد الآخرين على اكتشاف المنصة ودعم المجتمع للحصول على خوادم مجانية مستمرة.</p>
-        <button class="btn-sm warn" onclick="toast('شكراً لدعمك! تم فتح صفحة تقييم Trustpilot للمجتمع ⭐', 'ok')">⭐ تقييم المنصة الآن</button>
-      </div>
-      <div class="card">
-        <h3>🛡️ شريك الاستضافة المجانية</h3>
-        <p style="margin-bottom:10px">يساعد دعم الشركاء في إبقاء الخوادم المجانية متاحة للجميع بدون توقف.</p>
-        <button class="btn-sm ok" onclick="toast('تم فتح عرض الشريك الترويجي بنجاح ✅', 'ok')">🌐 استكشاف عرض الشريك</button>
       </div>
     </div>
   `;
@@ -2229,7 +1926,6 @@ function openQuickNewServerModal() {
   });
 }
 
-/* ==================== Console & Files ==================== */
 let currentSrvSubPath = "";
 
 function selectServerAndGo(srvId, section) {
@@ -2259,13 +1955,13 @@ function renderConsoleSection(user) {
     <div class="sec-banner">
       <div>
         <h2>📟 الكونسول وإدارة الملفات — ${escapeHtml(srv.name)}</h2>
-        <p class="mono" style="font-size:11.5px">المجلد: ${escapeHtml(srv.folder)} · العقدة: ${escapeHtml(srv.node)}</p>
+        <p class="mono" style="font-size:11.5px">المجلد: ${escapeHtml(srv.folder)} · المالك: ${escapeHtml(srv.owner)} · العقدة: ${escapeHtml(srv.node)}</p>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         <select class="select" style="width:auto;min-width:170px;padding:7px 12px" onchange="selectServerAndGo(this.value, 'console')">
           ${mySrvs.map(x => `<option value="${escapeHtml(x.id)}" ${x.id === srv.id ? "selected" : ""}>🖥️ ${escapeHtml(x.name)}</option>`).join("")}
         </select>
-        <button class="btn-sm acc" onclick="selectServerAndOpenEditor('${escapeHtml(srv.id)}')">✏️ فتح في محرر الأكواد</button>
+        <button class="btn-sm acc" onclick="selectServerAndOpenEditor('${escapeHtml(srv.id)}')">✏️ مدير الملفات والمحرر</button>
         <button class="btn-sm danger" onclick="confirmDeleteServer('${escapeHtml(srv.id)}')">🗑️ حذف السيرفر</button>
       </div>
     </div>
@@ -2314,13 +2010,13 @@ function renderConsoleSection(user) {
           ? "console-line-err"
           : l.startsWith("$")
             ? "console-line-cmd"
-            : (l.includes("[SYSTEM]") || l.includes("[PIP]") || l.includes("[BOT]") || l.includes("[OK]"))
+            : (l.includes("[SYSTEM]") || l.includes("[PIP]") || l.includes("[BOT]") || l.includes("[OK]") || l.includes("[EXEC]") || l.includes("[ONLINE]"))
               ? "console-line-sys"
               : "";
         return `<div class="${cls}">${escapeHtml(l)}</div>`;
       }).join("")}</div>
       <div style="display:flex;gap:8px;margin-top:8px">
-        <input class="input mono" id="consoleCmdInput" placeholder="أدخل أمرًا لإرساله إلى الخادم مباشرة (مثال: pip install -r requirements.txt أو pip list)..." onkeydown="if(event.key==='Enter')sendServerCommand('${escapeHtml(srv.id)}')">
+        <input class="input mono" id="consoleCmdInput" placeholder="أدخل أمرًا لإرساله إلى الخادم مباشرة (مثال: pip install -r requirements.txt أو pip list أو ls)..." onkeydown="if(event.key==='Enter')sendServerCommand('${escapeHtml(srv.id)}')">
         <button class="btn-sm acc" onclick="sendServerCommand('${escapeHtml(srv.id)}')">إرسال</button>
       </div>
     </div>
@@ -2469,11 +2165,13 @@ async function sendServerCommand(srvId) {
   const cmd = inp.value.trim();
   if (!cmd) return;
   inp.value = "";
-  appendLiveLogLine(srvId, `$ ${cmd}`);
 
   try {
     const res = await apiRequest(`/api/servers/${encodeURIComponent(srvId)}/command`, "POST", { command: cmd });
     if (res && res.output) {
+      const box = $("#srvConsoleBox");
+      if (box && box.textContent.trim() === "Initializing...") box.innerHTML = "";
+      appendLiveLogLine(srvId, `$ ${cmd}`);
       String(res.output).split("\n").forEach(line => {
         if (line.trim() !== "") appendLiveLogLine(srvId, line);
       });
@@ -2481,6 +2179,7 @@ async function sendServerCommand(srvId) {
     }
   } catch (_) {}
 
+  appendLiveLogLine(srvId, `$ ${cmd}`);
   if (cmd === "ls" || cmd === "ls -la") {
     appendLiveLogLine(srvId, Object.keys(srv.files).join("   "));
   } else if (cmd.startsWith("pip install")) {
@@ -2709,6 +2408,10 @@ async function confirmDeleteServer(srvId) {
     delete activeLogStreams[srvId];
   }
   platform.servers = platform.servers.filter(s => s.id !== srvId);
+  if (platform.selectedServerId === srvId) {
+    const remaining = user.role === "admin" ? platform.servers : getUserServers(user.username);
+    platform.selectedServerId = remaining[0]?.id || null;
+  }
   savePlatform();
   apiRequest(`/api/servers/${encodeURIComponent(srvId)}?owner=${encodeURIComponent(user.username)}`, "DELETE").catch(() => {});
   toast(`تم حذف السيرفر ${srv.name} ✅`, "ok");
@@ -2716,7 +2419,6 @@ async function confirmDeleteServer(srvId) {
   navigatePortal(platform.activeSection === "admin" ? "admin" : "servers");
 }
 
-/* ==================== Services & Billing ==================== */
 function renderServicesSection(user) {
   return `
     <div class="sec-banner">
@@ -2866,7 +2568,6 @@ function upgradeToPro() {
   navigatePortal("billing");
 }
 
-/* ==================== Friends, Claims, Websites, Store, GitHub ==================== */
 function renderFriendsSection(user) {
   const inviteLink = `${location.origin}${location.pathname}?ref=${encodeURIComponent(user.username)}`;
   return `
@@ -2993,18 +2694,18 @@ function syncGithubRepos() {
   navigatePortal("github");
 }
 
-/* ==================== Profile, Settings, AI, Invoices, Support, Admin ==================== */
 function renderProfileSection(user) {
   return `
     <div class="sec-banner">
       <div><h2>👤 الملف الشخصي</h2><p>بيانات حسابك وصلاحياتك في منصة EHAB VPS.</p></div>
     </div>
     <div class="card">
-      <p style="line-height:2">
+      <p style="line-height:2.1">
         • <b>اسم المستخدم:</b> <span class="mono">${escapeHtml(user.username)}</span><br>
-        • <b>البريد الإلكتروني:</b> <span class="mono">${escapeHtml(user.email)}</span><br>
-        • <b>الصلاحيات والباقة:</b> ${user.role === "admin" ? "🛡️ مشرف عام (Admin)" : "👤 مستخدم"} · ${user.plan === "pro" ? "👑 PRO" : "🆓 مجانية"} · <b>1000 جيجا</b><br>
-        • <b>الرصيد:</b> €${Number(user.balance || 0).toFixed(2)}
+        • <b>البريد الإلكتروني:</b> <span class="mono">${escapeHtml(user.email || "—")}</span><br>
+        • <b>الدور / الصلاحية:</b> <b>${user.role === "admin" ? "أدمن (إشراف كامل)" : "مستخدم قياسي"}</b><br>
+        • <b>الباقة:</b> <b>${user.plan === "pro" ? "PRO (€4/شهر)" : "مجانية (1000 جيجا)"}</b><br>
+        • <b>الرصيد:</b> <b>€${Number(user.balance || 0).toFixed(2)}</b>
       </p>
     </div>
   `;
@@ -3013,30 +2714,33 @@ function renderProfileSection(user) {
 function renderSettingsSection() {
   return `
     <div class="sec-banner">
-      <div><h2>⚙️ إعدادات الحساب والواجهة</h2><p>تخصيص السمة وتفضيلات العرض.</p></div>
+      <div><h2>⚙️ إعدادات المنصة والمحرر</h2><p>تخصيص المظهر والاختصارات وإدارة بيانات الجلسة.</p></div>
     </div>
-    <div class="card" style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn-sm acc" onclick="toggleDayNightTheme()">🌓 تبديل السمة الفاتحة / الداكنة</button>
-      <button class="btn-sm" onclick="platform.dayMode=false;document.body.classList.remove('light-mode');savePlatform();toast('تمت إعادة ضبط تفضيلات الواجهة ✅', 'ok')">🔄 إعادة ضبط تفضيلات الواجهة</button>
+    <div class="card">
+      <h3>🌓 مظهر الواجهة</h3>
+      <p style="margin:8px 0 12px">الوضع الحالي: <b>${platform.dayMode ? "السمة الفاتحة ☀️" : "السمة الداكنة 🌙"}</b></p>
+      <button class="btn-sm acc" onclick="toggleDayNightTheme();navigatePortal('settings')">تبديل السمة الفاتحة / الداكنة</button>
     </div>
   `;
 }
 
 function renderAiSection(user) {
-  const providers = user.aiProviders || { OpenAI: false, Gemini: true, Claude: false, DeepSeek: false };
+  const ai = user.aiProviders || {};
+  const list = ["OpenAI", "Gemini", "Claude", "DeepSeek"];
   return `
     <div class="sec-banner">
-      <div><h2>🤖 اتصالات الذكاء الاصطناعي</h2><p>اربط مزودي نماذج الذكاء الاصطناعي لتوليد الأكواد وإصلاح الأخطاء تلقائياً.</p></div>
+      <div><h2>🤖 اتصالات الذكاء الاصطناعي</h2><p>ربط مزودي الذكاء الاصطناعي لمساعدتك في توليد الأكواد وتشخيص الأخطاء.</p></div>
     </div>
     <div class="grid-2">
-      ${Object.entries(providers).map(([name, connected]) => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center">
-          <div>
+      ${list.map(name => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
             <h3 style="margin:0">🤖 ${escapeHtml(name)}</h3>
-            <p>${connected ? "🟢 متصل الآن" : "⚪ غير متصل"}</p>
+            <span class="tag-pill ${ai[name] ? "tag-run" : "tag-stop"}">${ai[name] ? "متصل" : "غير متصل"}</span>
           </div>
-          <button class="btn-sm ${connected ? "ok" : "acc"}" onclick="toggleAiProvider('${escapeHtml(name)}')">
-            ${connected ? "متصل ✓" : "اتصال"}
+          <p style="margin:8px 0 12px">مساعد برمجي مدمج لكتابة السكريبتات ومراجعة الأخطاء.</p>
+          <button class="btn-sm ${ai[name] ? "danger" : "ok"}" onclick="toggleAiProvider('${escapeHtml(name)}')">
+            ${ai[name] ? "قطع الاتصال" : "تفعيل الاتصال"}
           </button>
         </div>
       `).join("")}
@@ -3050,7 +2754,7 @@ function toggleAiProvider(name) {
   if (!user.aiProviders) user.aiProviders = {};
   user.aiProviders[name] = !user.aiProviders[name];
   savePlatform();
-  toast("تم تحديث حالة اتصال الذكاء الاصطناعي ✅", "ok");
+  toast(user.aiProviders[name] ? `تم تفعيل ${name} ✅` : `تم إيقاف ${name}`, "ok");
   navigatePortal("ai");
 }
 
@@ -3058,11 +2762,11 @@ function renderInvoicesSection(user) {
   const invs = user.role === "admin" ? platform.invoices : platform.invoices.filter(i => i.user === user.username);
   return `
     <div class="sec-banner">
-      <div><h2>🧾 الفواتير والسجل المالي</h2><p>سجل عمليات الدفع وترقية الباقات والخدمات المدفوعة.</p></div>
+      <div><h2>🧾 الفواتير والمدفوعات</h2><p>سجل عمليات الترقية والخدمات المدفوعة الخاصة بك.</p></div>
     </div>
     <div class="table-wrap">
       <table class="nx-table">
-        <thead><tr><th>رقم الفاتورة</th><th>المستخدم</th><th>الخدمة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+        <thead><tr><th>رقم الفاتورة</th><th>المستخدم</th><th>البند</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
         <tbody>
           ${invs.length ? invs.map(i => `
             <tr>
@@ -3073,7 +2777,7 @@ function renderInvoicesSection(user) {
               <td><span class="tag-pill tag-free">${escapeHtml(i.status)}</span></td>
               <td class="mono">${escapeHtml(i.date)}</td>
             </tr>
-          `).join("") : `<tr><td colspan="6">لا توجد فواتير مسجلة.</td></tr>`}
+          `).join("") : `<tr><td colspan="6">لا توجد فواتير مسجلة حالياً.</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -3081,106 +2785,119 @@ function renderInvoicesSection(user) {
 }
 
 function renderSupportSection(user) {
+  const myTickets = user.role === "admin" ? platform.tickets : platform.tickets.filter(t => t.user === user.username);
   return `
     <div class="sec-banner">
-      <div>
-        <h2>🛟 الدعم الفني ومركز المساعدة</h2>
-        <p>أرسل رسالتك أو استفسارك وسيتلقاها فريق الدعم مباشرة مع إبقاء بريد المطور مخفياً.</p>
-      </div>
+      <div><h2>🛟 الدعم الفني ومركز المساعدة</h2><p>تواصل مع فريق الدعم الفني أو أرسل تذكرة جديدة (قناة التوجيه: <span class="mono">${escapeHtml(SUPPORT_TARGET_HIDDEN)}</span>).</p></div>
     </div>
 
     <div class="card" style="margin-bottom:14px">
-      <div class="row">
-        <label class="label">موضوع التذكرة (مثال: استفسار عن تشغيل بوت بايثون)</label>
-        <input class="input" id="supSubjectInp" placeholder="اكتب موضوع الرسالة...">
+      <h3>✉️ إرسال تذكرة دعم جديدة</h3>
+      <div class="row" style="margin-top:10px">
+        <label class="label">عنوان التذكرة</label>
+        <input class="input" id="tkSubjectInp" placeholder="مثال: مساعدة في تشغيل بوت بايثون">
       </div>
       <div class="row">
-        <label class="label">اشرح المشكلة أو الاستفسار</label>
-        <textarea class="textarea" id="supBodyInp" rows="4" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+        <label class="label">تفاصيل المشكلة أو الاستفسار</label>
+        <textarea class="textarea" id="tkBodyInp" rows="3" placeholder="اشرح التفاصيل هنا..."></textarea>
       </div>
-      <button class="btn-primary" onclick="sendSupportTicket()">📨 إرسال رسالة الدعم</button>
+      <button class="btn-primary" onclick="submitSupportTicket()">📨 إرسال التذكرة</button>
     </div>
 
-    <div class="card">
-      <h3>📬 الرسائل المرسلة مؤخراً</h3>
-      ${platform.tickets.map(t => `
-        <div style="padding:10px;border:1px solid var(--border);border-radius:10px;margin-top:8px">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <b>${escapeHtml(t.subject)}</b>
-            <span class="tag-pill tag-free">${escapeHtml(t.status)}</span>
-          </div>
-          <p style="margin:4px 0">${escapeHtml(t.body)}</p>
-          <div style="font-size:11px;color:var(--muted)">المرسل: ${escapeHtml(t.user || "زائر")} · ${escapeHtml(t.date)}</div>
-        </div>
-      `).join("")}
+    <div class="table-wrap">
+      <table class="nx-table">
+        <thead><tr><th>رقم التذكرة</th><th>المستخدم</th><th>العنوان</th><th>الحالة</th></tr></thead>
+        <tbody>
+          ${myTickets.length ? myTickets.map(t => `
+            <tr>
+              <td class="mono">${escapeHtml(t.id)}</td>
+              <td class="mono">${escapeHtml(t.user)}</td>
+              <td><b>${escapeHtml(t.subject)}</b><div style="font-size:11.5px;color:var(--muted)">${escapeHtml(t.body)}</div></td>
+              <td><span class="tag-pill tag-free">${escapeHtml(t.status)}</span></td>
+            </tr>
+          `).join("") : `<tr><td colspan="4">لا توجد تذاكر بعد.</td></tr>`}
+        </tbody>
+      </table>
     </div>
   `;
 }
 
-function sendSupportTicket() {
+function submitSupportTicket() {
   const user = getCurrentUserObj();
-  const sub = ($("#supSubjectInp")?.value || "").trim();
-  const body = ($("#supBodyInp")?.value || "").trim();
-  if (!sub || !body) { toast("يرجى كتابة موضوع وتفاصيل الرسالة", "err"); return; }
+  if (!user) return;
+  const subject = ($("#tkSubjectInp")?.value || "").trim();
+  const body = ($("#tkBodyInp")?.value || "").trim();
+  if (!subject || !body) { toast("يرجى تعبئة العنوان والتفاصيل", "err"); return; }
   platform.tickets.unshift({
-    id: "TK-" + Date.now().toString().slice(-4), user: user ? user.username : "زائر",
-    subject: sub, body, status: "تم التوجيه", date: "الآن"
+    id: "TK-" + Date.now().toString().slice(-4), user: user.username,
+    subject, body, status: "تم التوجيه", date: "الآن"
   });
   savePlatform();
-  apiRequest("/api/support/ticket", "POST", { subject: sub, body, user: user ? user.username : "زائر" }).catch(() => {});
-  void SUPPORT_TARGET_HIDDEN;
-  toast("تم إرسال رسالة الدعم بنجاح وتوجيهها إلى بريد الدعم الفني ✅", "ok");
+  apiRequest("/api/support/ticket", "POST", { user: user.username, subject, body, forwardTo: SUPPORT_TARGET_HIDDEN }).catch(() => {});
+  toast(`تم إرسال التذكرة وتوجيهها إلى ${SUPPORT_TARGET_HIDDEN} بنجاح ✅`, "ok");
   navigatePortal("support");
 }
 
 function renderAdminSection(user) {
-  if (user.role !== "admin") return `<div class="card"><p>صلاحيات الأدمن مطلوبة</p></div>`;
+  if (user.role !== "admin") return `<div class="card"><p>غير مصرح.</p></div>`;
   const allUsers = Object.values(platform.users);
+  const totalBalance = allUsers.reduce((acc, u) => acc + Number(u.balance || 0), 0);
   const runningCount = platform.servers.filter(s => s.status === "running").length;
-  const startingCount = platform.servers.filter(s => s.status === "starting").length;
-  const bannedSrvCount = platform.servers.filter(s => s.status === "banned").length;
-  const activeUsersCount = allUsers.filter(u => !u.banned).length;
-  const proUsersCount = allUsers.filter(u => u.plan === "pro").length;
 
   return `
     <div class="sec-banner">
-      <div>
-        <h2>🛡️ لوحة الأدمن — الإدارة الشاملة</h2>
-        <p>قواعد الحدود: عادي <b>5 سيرفرات + 1000 جيجا</b> · مميز PRO <b>5 سيرفرات + 1000 جيجا</b> · يمكن للأدمن حظر/فك حظر المستخدمين والسيرفرات وحذف السيرفرات وتفعيل الباقة المميزة.</p>
-      </div>
+      <div><h2>🛡️ لوحة الأدمن المتكاملة</h2><p>إدارة المستخدمين، الأرصدة، كافة السيرفرات، الفواتير، وتذاكر الدعم في مكان واحد.</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn-sm ok" onclick="toast('تم تحديث البيانات ✅', 'ok');navigatePortal('admin')">🔄 تحديث البيانات</button>
-        <button class="btn-sm danger" onclick="openDeleteServerByNameModal()">🗑️ اختيار وحذف سيرفر بالاسم</button>
+        <button class="btn-sm acc" onclick="navigatePortal('create-server')">➕ إنشاء سيرفر</button>
+        <button class="btn-sm danger" onclick="openDeleteServerByNameModal()">🗑️ حذف سيرفر بالاسم</button>
       </div>
     </div>
 
     <div class="grid-4">
-      <div class="stat-card"><div><div class="sc-lbl">إجمالي السيرفرات</div><div class="sc-val">${platform.servers.length}</div></div><div>🖥️</div></div>
-      <div class="stat-card"><div><div class="sc-lbl">قيد التشغيل</div><div class="sc-val" style="color:var(--ok)">${runningCount}</div></div><div>▶️</div></div>
-      <div class="stat-card"><div><div class="sc-lbl">جاري التثبيت / البدء</div><div class="sc-val" style="color:var(--warn)">${startingCount}</div></div><div>⏳</div></div>
-      <div class="stat-card"><div><div class="sc-lbl">السيرفرات المحظورة</div><div class="sc-val" style="color:var(--danger)">${bannedSrvCount}</div></div><div>⛔</div></div>
-    </div>
-
-    <div class="grid-3">
       <div class="stat-card"><div><div class="sc-lbl">إجمالي المستخدمين</div><div class="sc-val">${allUsers.length}</div></div><div>👥</div></div>
-      <div class="stat-card"><div><div class="sc-lbl">المستخدمون النشطون</div><div class="sc-val" style="color:var(--ok)">${activeUsersCount}</div></div><div>✅</div></div>
-      <div class="stat-card"><div><div class="sc-lbl">المستخدمون المميزون</div><div class="sc-val" style="color:#c084fc">${proUsersCount}</div></div><div>👑</div></div>
+      <div class="stat-card"><div><div class="sc-lbl">إجمالي السيرفرات</div><div class="sc-val">${platform.servers.length}</div></div><div>🖥️</div></div>
+      <div class="stat-card"><div><div class="sc-lbl">السيرفرات النشطة</div><div class="sc-val">${runningCount}</div></div><div>⚡</div></div>
+      <div class="stat-card"><div><div class="sc-lbl">إجمالي الأرصدة</div><div class="sc-val">€${totalBalance.toFixed(2)}</div></div><div>💰</div></div>
     </div>
 
-    <h3 style="margin:14px 0 8px">🖥️ إدارة السيرفرات</h3>
+    <h3 style="margin:0 0 8px">👥 إدارة المستخدمين والأرصدة</h3>
     <div class="table-wrap">
       <table class="nx-table">
-        <thead><tr><th>المجلد</th><th>الاسم</th><th>المالك</th><th>الملف الرئيسي</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <thead><tr><th>المستخدم</th><th>الدور</th><th>الباقة</th><th>الرصيد</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody>
+          ${allUsers.map(u => `
+            <tr>
+              <td class="mono"><b>${escapeHtml(u.username)}</b></td>
+              <td>${escapeHtml(u.role)}</td>
+              <td>${u.plan === "pro" ? '<span class="tag-pill tag-pro">PRO</span>' : '<span class="tag-pill tag-free">مجاني</span>'}</td>
+              <td class="mono">€${Number(u.balance || 0).toFixed(2)}</td>
+              <td>${u.banned ? '<span class="tag-pill tag-ban">محظور</span>' : '<span class="tag-pill tag-run">نشط</span>'}</td>
+              <td style="display:flex;gap:5px;flex-wrap:wrap">
+                <button class="btn-sm ok" onclick="adminAdjustBalance('${escapeHtml(u.username)}', 5)">+€5</button>
+                <button class="btn-sm warn" onclick="adminTogglePro('${escapeHtml(u.username)}')">تبديل PRO</button>
+                ${u.username !== "admin" ? `<button class="btn-sm danger" onclick="adminToggleBanUser('${escapeHtml(u.username)}')">${u.banned ? "فك الحظر" : "حظر"}</button>` : ""}
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:14px 0 8px">🖥️ إدارة كافة السيرفرات في المنصة</h3>
+    <div class="table-wrap">
+      <table class="nx-table">
+        <thead><tr><th>السيرفر</th><th>المالك</th><th>المجلد</th><th>البيئة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
         <tbody>
           ${platform.servers.map(s => `
             <tr>
-              <td class="mono">${escapeHtml(s.folder)}</td>
               <td><b>${escapeHtml(s.name)}</b></td>
               <td class="mono">${escapeHtml(s.owner)}</td>
-              <td class="mono">${escapeHtml(s.mainFile)}</td>
-              <td><span class="tag-pill ${s.status === "banned" ? "tag-ban" : s.status === "running" ? "tag-run" : "tag-stop"}">${s.status === "banned" ? "محظور" : s.status === "running" ? "نشط" : "متوقف"}</span></td>
+              <td class="mono">${escapeHtml(s.folder)}</td>
+              <td class="mono">${escapeHtml(s.runtime)}</td>
+              <td>${renderStatusBadge(s.status, s.id)}</td>
               <td style="display:flex;gap:5px;flex-wrap:wrap">
-                <button class="btn-sm ${s.status === "banned" ? "ok" : "warn"}" onclick="adminToggleBanServer('${escapeHtml(s.id)}')">${s.status === "banned" ? "فك الحظر" : "حظر"}</button>
+                <button class="btn-sm acc" onclick="selectServerAndGo('${escapeHtml(s.id)}', 'console')">كونسول</button>
+                <button class="btn-sm warn" onclick="adminToggleBanServer('${escapeHtml(s.id)}')">${s.status === "banned" ? "فك الحظر" : "حظر"}</button>
                 <button class="btn-sm danger" onclick="confirmDeleteServer('${escapeHtml(s.id)}')">حذف</button>
               </td>
             </tr>
@@ -3188,326 +2905,113 @@ function renderAdminSection(user) {
         </tbody>
       </table>
     </div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;flex-wrap:wrap">
-      <h3 style="margin:0">👥 إدارة المستخدمين</h3>
-      <input class="input" id="adminUserSearch" style="max-width:260px;padding:8px 12px" placeholder="🔍 بحث باسم المستخدم..." oninput="filterAdminUsers()">
-    </div>
-    <div class="table-wrap">
-      <table class="nx-table">
-        <thead><tr><th>اسم المستخدم</th><th>البريد الإلكتروني</th><th>السيرفرات</th><th>الحالة</th><th>الباقة</th><th>إجراءات</th></tr></thead>
-        <tbody>
-          ${allUsers.map(u => `
-            <tr class="adm-user-row" data-uname="${escapeHtml(u.username.toLowerCase())}">
-              <td class="mono"><b>${escapeHtml(u.username)}</b></td>
-              <td class="mono">${escapeHtml(u.email)}</td>
-              <td class="mono">${getUserServers(u.username).length} / ${getUserLimit(u)}</td>
-              <td><span class="tag-pill ${u.banned ? "tag-ban" : "tag-run"}">${u.banned ? "محظور" : "نشط"}</span></td>
-              <td><span class="tag-pill ${u.plan === "pro" ? "tag-pro" : "tag-stop"}">${u.plan === "pro" ? "مميز" : "عادي"}</span></td>
-              <td style="display:flex;gap:5px;flex-wrap:wrap">
-                ${u.username !== "admin" ? `<button class="btn-sm ${u.banned ? "ok" : "danger"}" onclick="adminToggleBanUser('${escapeHtml(u.username)}')">${u.banned ? "تفعيل" : "حظر"}</button>` : ""}
-                <button class="btn-sm warn" onclick="adminToggleProUser('${escapeHtml(u.username)}')">${u.plan === "pro" ? "إلغاء التميز" : "ترقية مميز"}</button>
-              </td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
   `;
 }
 
-function filterAdminUsers() {
-  const q = ($("#adminUserSearch")?.value || "").trim().toLowerCase();
-  $$(".adm-user-row").forEach(r => {
-    r.style.display = r.dataset.uname.includes(q) ? "" : "none";
-  });
-}
-
-function adminToggleBanServer(srvId) {
-  const srv = platform.servers.find(s => s.id === srvId);
-  if (!srv) return;
-  srv.status = srv.status === "banned" ? "stopped" : "banned";
-  srv.logs.push(`[ADMIN] Server status changed to ${srv.status}`);
-  savePlatform();
-  apiRequest("/api/admin/server/ban", "POST", { serverId: srvId }).catch(() => {});
-  toast(srv.status === "banned" ? "تم حظر السيرفر ⛔" : "تم فك الحظر عن السيرفر ✅", "ok");
-  navigatePortal("admin");
-}
-
-function adminToggleBanUser(username) {
+function adminAdjustBalance(username, delta) {
   const u = platform.users[username];
-  if (!u || username === "admin") return;
-  u.banned = !u.banned;
+  if (!u) return;
+  u.balance = +((u.balance || 0) + delta).toFixed(2);
   savePlatform();
-  apiRequest("/api/admin/user/update", "POST", { username, toggleBan: true }).catch(() => {});
-  toast(u.banned ? `تم حظر المستخدم ${username}` : `تم تفعيل المستخدم ${username}`, "ok");
+  apiRequest("/api/admin/user/update", "POST", { username, balance: u.balance }).catch(() => {});
+  toast(`تم تحديث رصيد ${username} إلى €${u.balance.toFixed(2)} ✅`, "ok");
   navigatePortal("admin");
 }
 
-function adminToggleProUser(username) {
+function adminTogglePro(username) {
   const u = platform.users[username];
   if (!u) return;
   u.plan = u.plan === "pro" ? "free" : "pro";
   if (u.plan === "pro" && !u.proExpires) u.proExpires = "الأحد، 27 ديسمبر 2026";
   savePlatform();
-  apiRequest("/api/admin/user/update", "POST", { username, togglePro: true }).catch(() => {});
-  toast(`تم تحديث باقة ${username} إلى ${u.plan.toUpperCase()} ✅`, "ok");
+  apiRequest("/api/admin/user/update", "POST", { username, plan: u.plan }).catch(() => {});
+  toast(`تم تغيير باقة ${username} إلى ${u.plan.toUpperCase()} ✅`, "ok");
   navigatePortal("admin");
 }
 
-/* ==================== Monaco Editor & Workspace ==================== */
-function getLang(name) {
-  const ext = (name.split(".").pop() || "").toLowerCase();
-  const map = {
-    py: "python", pyw: "python", js: "javascript", mjs: "javascript", cjs: "javascript", jsx: "javascript",
-    ts: "typescript", tsx: "typescript", html: "html", htm: "html", css: "css", scss: "scss", less: "less",
-    json: "json", md: "markdown", markdown: "markdown", yml: "yaml", yaml: "yaml", xml: "xml", svg: "xml",
-    sql: "sql", sh: "shell", bash: "shell", zsh: "shell", php: "php", java: "java", c: "c", cpp: "cpp",
-    h: "cpp", cs: "csharp", go: "go", rs: "rust", rb: "ruby", kt: "kotlin", swift: "swift", dart: "dart",
-    ini: "ini", toml: "ini", env: "ini", txt: "plaintext", log: "plaintext", dockerfile: "dockerfile"
-  };
-  if (name.toLowerCase() === "dockerfile") return "dockerfile";
-  return map[ext] || "plaintext";
+function adminToggleBanUser(username) {
+  const u = platform.users[username];
+  if (!u || u.username === "admin") return;
+  u.banned = !u.banned;
+  savePlatform();
+  apiRequest("/api/admin/user/update", "POST", { username, banned: u.banned }).catch(() => {});
+  toast(u.banned ? `تم حظر المستخدم ${username}` : `تم فك حظر ${username} ✅`, u.banned ? "warn" : "ok");
+  navigatePortal("admin");
 }
 
-function getFileIcon(name) {
-  const n = String(name || "").toLowerCase();
-  if (n.endsWith(".py")) return "🐍";
-  if (n.endsWith(".js") || n.endsWith(".ts")) return "🟨";
-  if (n.endsWith(".html") || n.endsWith(".css")) return "🌐";
-  if (n.endsWith(".json")) return "📋";
-  if (n.endsWith(".env")) return "🔐";
-  return "📄";
+function adminToggleBanServer(srvId) {
+  const s = platform.servers.find(x => x.id === srvId);
+  if (!s) return;
+  s.status = s.status === "banned" ? "stopped" : "banned";
+  savePlatform();
+  apiRequest("/api/admin/server/ban", "POST", { serverId: srvId, banned: s.status === "banned" }).catch(() => {});
+  toast(s.status === "banned" ? `تم حظر السيرفر ${s.name}` : `تم فك حظر السيرفر ${s.name} ✅`, "warn");
+  navigatePortal("admin");
 }
 
-const THEMES = {
-  obsidian: {
-    name: "أسود وأحمر (Obsidian)", monaco: "nexus-obsidian",
-    vars: { "--bg": "#090909", "--panel": "#121212", "--panel2": "#181818", "--border": "#292929", "--text": "#eee", "--muted": "#8b8b8b", "--accent": "#e63946", "--accent2": "#9f1729", "--hover": "#222" }
+const STORAGE_KEY = "ehab_vps_monaco_v1";
+const MAX_TABS = 12;
+const FILE_ICONS = {
+  py: "🐍", js: "🟨", ts: "🔷", html: "🌐", css: "🎨", json: "📋",
+  md: "📝", sh: "🐚", yml: "⚙️", yaml: "⚙️", env: "🔐", txt: "📄",
+  sql: "🗄️", php: "🐘", rs: "⚙️", go: "🐹", java: "☕", lua: "🌙"
+};
+const LANG_MAP = {
+  py: "python", js: "javascript", ts: "typescript", html: "html", css: "css",
+  json: "json", md: "markdown", sh: "shell", yml: "yaml", yaml: "yaml",
+  sql: "sql", php: "php", rs: "rust", go: "go", java: "java", lua: "lua", txt: "plaintext"
+};
+const getExt = n => { const i = n.lastIndexOf("."); return i > 0 ? n.slice(i + 1).toLowerCase() : ""; };
+const getFileIcon = n => FILE_ICONS[getExt(n)] || "📄";
+const detectLang = n => LANG_MAP[getExt(n)] || "plaintext";
+
+let state = {
+  files: {
+    "main.py": "# بوت بايثون على EHAB VPS\nimport time\n\ndef main():\n    print('EHAB VPS Python Editor Ready!')\n\nif __name__ == '__main__':\n    main()\n",
+    "requirements.txt": "requests==2.31.0\npython-dotenv==1.0.1\n",
+    "README.md": "# مشروع EHAB VPS\nتم إنشاؤه عبر محرر الأكواد المتكامل.\n"
   },
-  midnight: {
-    name: "أزرق ليلي (Midnight)", monaco: "nexus-midnight",
-    vars: { "--bg": "#0b1020", "--panel": "#121932", "--panel2": "#172040", "--border": "#27345e", "--text": "#e6ecff", "--muted": "#8fa0cc", "--accent": "#38bdf8", "--accent2": "#0284c7", "--hover": "#1e2a52" }
-  },
-  emerald: {
-    name: "أخضر زمردي (Matrix)", monaco: "nexus-emerald",
-    vars: { "--bg": "#060e0a", "--panel": "#0d1a13", "--panel2": "#12231a", "--border": "#1e3a2b", "--text": "#e4f7ec", "--muted": "#7ba892", "--accent": "#10b981", "--accent2": "#047857", "--hover": "#182e22" }
-  },
-  dracula: {
-    name: "بنفسجي (Dracula)", monaco: "nexus-dracula",
-    vars: { "--bg": "#191a21", "--panel": "#21222c", "--panel2": "#282a36", "--border": "#3a3d4e", "--text": "#f8f8f2", "--muted": "#8b92b2", "--accent": "#bd93f9", "--accent2": "#7c3aed", "--hover": "#313444" }
-  },
-  amber: {
-    name: "كهرماني (Amber)", monaco: "nexus-amber",
-    vars: { "--bg": "#0d0a06", "--panel": "#17120c", "--panel2": "#1f1810", "--border": "#362a1c", "--text": "#f6ede2", "--muted": "#a18d76", "--accent": "#f59e0b", "--accent2": "#b45309", "--hover": "#2b2116" }
-  },
-  light: {
-    name: "فاتح (Light)", monaco: "vs",
-    vars: { "--bg": "#fafafa", "--panel": "#ffffff", "--panel2": "#f2f3f5", "--border": "#e0e2e7", "--text": "#1a1a1a", "--muted": "#666", "--accent": "#e63946", "--accent2": "#b91c1c", "--hover": "#eceef2" }
-  }
+  openTabs: ["main.py"],
+  activeFile: "main.py",
+  expandedFolders: { "src": true },
+  indent: 4,
+  eol: "\n",
+  fontSize: 14,
+  wordWrap: "on",
+  minimap: false
 };
 
-const DEFAULT_SETTINGS = {
-  theme: "obsidian", fontSize: 13.5, tabSize: 4, insertSpaces: true, wordWrap: "on",
-  minimap: false, lineNumbers: "on", autoSave: false, autoSaveDelay: 1500,
-  fontLigatures: true, bracketGuides: true, smoothScrolling: true
-};
-
-let settings = { ...DEFAULT_SETTINGS };
 try {
-  const saved = JSON.parse(localStorage.getItem("nexus_settings") || "null");
-  if (saved) settings = { ...DEFAULT_SETTINGS, ...saved };
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved && saved.files && Object.keys(saved.files).length) {
+    state = { ...state, ...saved };
+  }
 } catch (e) {}
 
-function saveSettings() {
-  try { localStorage.setItem("nexus_settings", JSON.stringify(settings)); } catch (e) {}
-}
-
-function applyTheme(key) {
-  const t = THEMES[key] || THEMES.obsidian;
-  settings.theme = key;
-  Object.entries(t.vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
-  if (window.monaco && editor) monaco.editor.setTheme(t.monaco);
-  saveSettings();
-}
-
-function applyEditorSettings() {
-  if (!editor) return;
-  editor.updateOptions({
-    fontSize: settings.fontSize, wordWrap: settings.wordWrap,
-    minimap: { enabled: settings.minimap }, lineNumbers: settings.lineNumbers,
-    fontLigatures: settings.fontLigatures,
-    guides: { indentation: settings.bracketGuides, bracketPairs: settings.bracketGuides },
-    smoothScrolling: settings.smoothScrolling
-  });
-  const m = editor.getModel();
-  if (m) m.updateOptions({ tabSize: settings.tabSize, insertSpaces: settings.insertSpaces });
-  $("#statIndent").textContent = `${settings.insertSpaces ? "Spaces" : "Tab"}: ${settings.tabSize}`;
-  saveSettings();
-}
-
-const qs = new URLSearchParams(location.search);
-const owner = qs.get("owner") || "";
-const fToken = qs.get("f") || "";
-const initData = (tg && tg.initData) || "";
-const storageKey = "nexus_ws_" + (owner || "local") + "_" + (fToken || "default");
-
-const state = {
-  files: {}, folders: new Set(), expanded: new Set(["/"]),
-  openTabs: [], active: null, mainFile: null, history: {},
-  online: Boolean(owner && fToken), saving: false, autoSaveTimer: null
-};
-
-let editor = null;
-let emptyModel = null;
-let boundServerIdForEditor = null;
-const models = {};
+const dirtySet = new Set();
 const viewStates = {};
+let editor = null;
+let monacoReady = false;
+let switchingModel = false;
+let findMatches = [];
+let findIdx = -1;
 
-function saveWorkspaceLocal() {
+function saveEditorState() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({
-      files: state.files, folders: [...state.folders], expanded: [...state.expanded],
-      openTabs: state.openTabs, active: state.active, mainFile: state.mainFile, history: state.history
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      files: state.files, openTabs: state.openTabs, activeFile: state.activeFile,
+      expandedFolders: state.expandedFolders, indent: state.indent, eol: state.eol,
+      fontSize: state.fontSize, wordWrap: state.wordWrap, minimap: state.minimap
     }));
   } catch (e) {}
 }
 
-function loadWorkspaceLocal() {
-  try {
-    const d = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (!d) return false;
-    state.files = d.files || {};
-    state.folders = new Set(d.folders || []);
-    state.expanded = new Set(d.expanded || ["/"]);
-    state.openTabs = d.openTabs || [];
-    state.active = d.active || null;
-    state.mainFile = d.mainFile || null;
-    state.history = d.history || {};
-    return Object.keys(state.files).length > 0;
-  } catch (e) { return false; }
-}
-
-function recordHistory(path) {
-  const f = state.files[path];
-  if (!f) return;
-  if (!state.history[path]) state.history[path] = [];
-  const list = state.history[path];
-  if (list[0] && list[0].content === f.content) return;
-  list.unshift({ time: Date.now(), content: f.content });
-  if (list.length > 20) list.pop();
-}
-
-function getOrCreateModel(path) {
-  if (models[path]) return models[path];
-  const f = state.files[path];
-  const m = monaco.editor.createModel(f.content, getLang(f.name));
-  m.updateOptions({ tabSize: settings.tabSize, insertSpaces: settings.insertSpaces });
-  m.onDidChangeContent(() => {
-    const val = m.getValue();
-    state.files[path].content = val;
-    const isDirty = val !== state.files[path].savedContent;
-    if (state.files[path].dirty !== isDirty) {
-      state.files[path].dirty = isDirty;
-      renderTabs();
-      updateTopbar();
-    }
-    if (settings.autoSave) {
-      clearTimeout(state.autoSaveTimer);
-      state.autoSaveTimer = setTimeout(() => autoSaveCurrent(), settings.autoSaveDelay);
-    }
-  });
-  models[path] = m;
-  return m;
-}
-
-function disposeModel(path) {
-  if (models[path]) { models[path].dispose(); delete models[path]; }
-  delete viewStates[path];
-}
-
-function openFile(path) {
-  if (!state.files[path]) return;
-  if (state.active && editor) viewStates[state.active] = editor.saveViewState();
-  if (!state.openTabs.includes(path)) state.openTabs.push(path);
-  state.active = path;
-  const parts = path.split("/"); parts.pop();
-  let cur = "";
-  parts.forEach(p => { cur = cur ? cur + "/" + p : p; state.expanded.add(cur); });
-  if (editor && window.monaco) {
-    const m = getOrCreateModel(path);
-    editor.setModel(m);
-    if (viewStates[path]) editor.restoreViewState(viewStates[path]);
-    editor.focus();
-  }
-  renderTabs();
-  renderTree();
-  updateTopbar();
-  updateStatus();
-  updateOutline();
-  saveWorkspaceLocal();
-}
-
-function closeTab(path, e) {
-  if (e) e.stopPropagation();
-  const idx = state.openTabs.indexOf(path);
-  if (idx === -1) return;
-  state.openTabs.splice(idx, 1);
-  if (state.active === path) {
-    const next = state.openTabs[idx] || state.openTabs[idx - 1] || null;
-    state.active = null;
-    if (next) openFile(next);
-    else {
-      if (editor && window.monaco) {
-        if (!emptyModel) emptyModel = monaco.editor.createModel("", "plaintext");
-        else emptyModel.setValue("");
-        editor.setModel(emptyModel);
-      }
-      renderTabs(); renderTree(); updateTopbar(); updateOutline();
-    }
-  } else {
-    renderTabs();
-  }
-  saveWorkspaceLocal();
-}
-
-function loadServerIntoEditor(srv) {
-  if (!srv || !srv.files) return;
-  boundServerIdForEditor = srv.id;
-  Object.keys(models).forEach(p => disposeModel(p));
-  state.files = {};
-  state.folders = new Set();
-  state.openTabs = [];
-  state.active = null;
-
-  Object.entries(srv.files).forEach(([path, content]) => {
-    if (path.endsWith(".keep")) return;
-    const parts = path.split("/");
-    const name = parts.pop();
-    let acc = "";
-    parts.forEach(p => { acc = acc ? acc + "/" + p : p; state.folders.add(acc); state.expanded.add(acc); });
-    state.files[path] = { name, content, savedContent: content, dirty: false };
-  });
-
-  state.mainFile = srv.mainFile && state.files[srv.mainFile] ? srv.mainFile : Object.keys(state.files)[0];
-  if (state.mainFile) openFile(state.mainFile);
-  else { renderTabs(); renderTree(); updateTopbar(); }
-}
-
-function openCodeEditorScreen() {
+function syncEditorFileToActiveServer(path, content) {
   const srv = getActiveServer();
-  if (srv) loadServerIntoEditor(srv);
-  closeAllDrawers();
-  showPageScreen("#viewEditor");
-  setTimeout(() => {
-    if (editor) {
-      editor.layout();
-      if (state.active && state.files[state.active] && window.monaco) {
-        editor.setModel(getOrCreateModel(state.active));
-      }
-    }
-  }, 60);
-  toast("تم فتح محرر الأكواد المتكامل ✏️", "ok");
+  if (!srv) return;
+  srv.files[path] = content;
+  savePlatform();
+  apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", { path, content }).catch(() => {});
 }
 
 function selectServerAndOpenEditor(srvId) {
@@ -3516,955 +3020,561 @@ function selectServerAndOpenEditor(srvId) {
   openCodeEditorScreen();
 }
 
-$("#backToPortalBtn").onclick = () => {
-  closeAllDrawers();
-  closeFindBar();
-  const user = getCurrentUserObj();
-  if (user) {
-    showPageScreen("#viewPortal");
-    navigatePortal(platform.activeSection || "console");
-  } else {
-    showPageScreen("#viewLogin");
+function openCodeEditorScreen() {
+  const srv = getActiveServer();
+  if (srv && srv.files && Object.keys(srv.files).length) {
+    const cleanFiles = {};
+    Object.entries(srv.files).forEach(([k, v]) => {
+      if (!k.endsWith(".keep")) cleanFiles[k] = v;
+    });
+    if (Object.keys(cleanFiles).length) {
+      state.files = cleanFiles;
+      const keys = Object.keys(cleanFiles);
+      state.activeFile = cleanFiles[srv.mainFile] ? srv.mainFile : keys[0];
+      state.openTabs = [state.activeFile];
+      saveEditorState();
+    }
   }
+  showPageScreen("#viewEditor");
+  if (!monacoReady) initMonaco();
+  else {
+    renderTabs();
+    renderTree();
+    switchFile(state.activeFile);
+    setTimeout(() => editor && editor.layout(), 80);
+  }
+}
+
+$("#backToPortalBtn").onclick = () => {
+  saveCurrentModelToState();
+  showPageScreen("#viewPortal");
+  navigatePortal(platform.activeSection || "console");
 };
 
-function syncEditorFilesToBoundServer() {
-  if (!boundServerIdForEditor) return;
-  const srv = platform.servers.find(s => s.id === boundServerIdForEditor);
-  if (!srv) return;
-  const nextFiles = {};
-  Object.keys(srv.files || {}).forEach(k => { if (k.endsWith(".keep")) nextFiles[k] = srv.files[k]; });
-  Object.entries(state.files).forEach(([p, f]) => { nextFiles[p] = f.content; });
-  srv.files = nextFiles;
-  if (state.mainFile) srv.mainFile = state.mainFile;
-  savePlatform();
-}
+function initMonaco() {
+  if (!window.require) { toast("تعذر تحميل محرر Monaco", "err"); return; }
+  require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs" } });
+  require(["vs/editor/editor.main"], () => {
+    monacoReady = true;
+    editor = monaco.editor.create($("#editor"), {
+      value: state.files[state.activeFile] || "",
+      language: detectLang(state.activeFile),
+      theme: platform.dayMode ? "vs" : "vs-dark",
+      fontSize: state.fontSize,
+      fontFamily: "'JetBrains Mono', ui-monospace, Consolas, monospace",
+      lineNumbers: "on",
+      minimap: { enabled: state.minimap },
+      wordWrap: state.wordWrap,
+      automaticLayout: true,
+      tabSize: state.indent,
+      insertSpaces: true,
+      scrollBeyondLastLine: false,
+      padding: { top: 10, bottom: 24 }
+    });
 
-async function createFile(folder = "") {
-  const name = await askInput({
-    title: "📄 ملف جديد", label: folder ? `المجلد: ${folder}/` : "اسم الملف",
-    placeholder: "example.py", okText: "إنشاء"
+    editor.onDidChangeModelContent(() => {
+      if (switchingModel) return;
+      const p = state.activeFile;
+      if (!p) return;
+      state.files[p] = editor.getValue();
+      dirtySet.add(p);
+      renderTabs();
+      updateTitle();
+    });
+
+    editor.onDidChangeCursorPosition(e => {
+      $("#statPos").textContent = `Ln ${e.position.lineNumber}, Col ${e.position.column}`;
+    });
+
+    editor.onDidChangeCursorSelection(e => {
+      const sel = editor.getModel()?.getValueInRange(e.selection) || "";
+      const stSel = $("#statSel");
+      if (sel.length > 0) {
+        stSel.style.display = "";
+        stSel.textContent = `${sel.length} chars`;
+      } else {
+        stSel.style.display = "none";
+      }
+    });
+
+    renderTabs();
+    renderTree();
+    switchFile(state.activeFile);
   });
-  if (!name || !name.trim()) return;
-  const clean = name.trim().replace(/^\/+|\/+$/g, "");
-  if (clean.includes("..")) { toast("اسم غير صالح", "err"); return; }
-  const fullPath = folder ? `${folder}/${clean}` : clean;
-  if (state.files[fullPath]) { toast("الملف موجود بالفعل", "warn"); openFile(fullPath); return; }
-  const parts = fullPath.split("/");
-  const fileName = parts.pop();
-  let acc = "";
-  parts.forEach(p => { acc = acc ? acc + "/" + p : p; state.folders.add(acc); state.expanded.add(acc); });
-  state.files[fullPath] = { name: fileName, content: "", savedContent: "", dirty: false };
-  syncEditorFilesToBoundServer();
-  openFile(fullPath);
-  toast(`تم إنشاء ${fileName}`, "ok");
-  haptic("success");
 }
 
-async function createFolder(parent = "") {
-  const name = await askInput({
-    title: "📂 مجلد جديد", label: parent ? `داخل: ${parent}/` : "اسم المجلد",
-    placeholder: "handlers", okText: "إنشاء"
-  });
-  if (!name || !name.trim()) return;
-  const clean = name.trim().replace(/^\/+|\/+$/g, "");
-  if (clean.includes("..")) { toast("اسم غير صالح", "err"); return; }
-  const full = parent ? `${parent}/${clean}` : clean;
-  state.folders.add(full);
-  state.expanded.add(full);
-  if (parent) state.expanded.add(parent);
-  renderTree();
-  saveWorkspaceLocal();
-  toast(`تم إنشاء مجلد ${clean}`, "ok");
-  haptic("success");
+function saveCurrentModelToState() {
+  if (!editor || !state.activeFile) return;
+  state.files[state.activeFile] = editor.getValue();
+  saveEditorState();
 }
 
-async function renameFile(path) {
-  if (path === state.mainFile) { toast("لا يمكن إعادة تسمية الملف الرئيسي", "warn"); return; }
-  const f = state.files[path];
-  if (!f) return;
-  const newName = await askInput({ title: "✏️ إعادة تسمية", label: "الاسم الجديد", value: f.name, okText: "تغيير" });
-  if (!newName || !newName.trim() || newName.trim() === f.name) return;
-  const parts = path.split("/"); parts.pop();
-  const newPath = (parts.length ? parts.join("/") + "/" : "") + newName.trim();
-  if (state.files[newPath]) { toast("يوجد ملف بنفس الاسم", "err"); return; }
-  state.files[newPath] = { ...f, name: newName.trim() };
-  delete state.files[path];
-  if (models[path]) {
-    if (window.monaco) monaco.editor.setModelLanguage(models[path], getLang(newName.trim()));
-    models[newPath] = models[path];
-    delete models[path];
+function switchFile(path) {
+  if (!path || !Object.prototype.hasOwnProperty.call(state.files, path)) return;
+  if (editor && state.activeFile && state.files[state.activeFile] !== undefined) {
+    viewStates[state.activeFile] = editor.saveViewState();
   }
-  const ti = state.openTabs.indexOf(path);
-  if (ti !== -1) state.openTabs[ti] = newPath;
-  if (state.active === path) state.active = newPath;
-  syncEditorFilesToBoundServer();
-  renderTabs(); renderTree(); updateTopbar(); saveWorkspaceLocal();
-  toast("تمت إعادة التسمية", "ok");
-}
-
-async function deleteFile(path) {
-  if (path === state.mainFile) { toast("لا يمكن حذف الملف الرئيسي", "warn"); return; }
-  const f = state.files[path];
-  if (!f) return;
-  const ok = await askConfirm({ title: "🗑️ حذف ملف", message: `هل تريد حذف <b>${escapeHtml(f.name)}</b>؟`, okText: "حذف", danger: true });
-  if (!ok) return;
-  delete state.files[path];
-  delete state.history[path];
-  disposeModel(path);
-  closeTab(path);
-  syncEditorFilesToBoundServer();
+  state.activeFile = path;
+  if (!state.openTabs.includes(path)) {
+    if (state.openTabs.length >= MAX_TABS) state.openTabs.shift();
+    state.openTabs.push(path);
+  }
+  if (editor) {
+    switchingModel = true;
+    const model = monaco.editor.createModel(state.files[path] || "", detectLang(path));
+    model.setEOL(state.eol === "\r\n" ? monaco.editor.EndOfLineSequence.CRLF : monaco.editor.EndOfLineSequence.LF);
+    editor.setModel(model);
+    if (viewStates[path]) editor.restoreViewState(viewStates[path]);
+    switchingModel = false;
+  }
+  renderTabs();
   renderTree();
-  saveWorkspaceLocal();
-  toast("تم الحذف", "ok");
-  haptic("warning");
+  updateTitle();
+  updateStatusBar();
+  saveEditorState();
 }
 
-async function deleteFolder(folderPath) {
-  const prefix = folderPath + "/";
-  const inside = Object.keys(state.files).filter(p => p.startsWith(prefix));
-  if (state.mainFile && state.mainFile.startsWith(prefix)) { toast("المجلد يحتوي على الملف الرئيسي", "warn"); return; }
-  const ok = await askConfirm({
-    title: "🗑️ حذف مجلد", message: `حذف مجلد <b>${escapeHtml(folderPath)}</b> وجميع محتوياته (${inside.length} ملف)؟`,
-    okText: "حذف الكل", danger: true
-  });
-  if (!ok) return;
-  inside.forEach(p => { delete state.files[p]; disposeModel(p); closeTab(p); });
-  [...state.folders].forEach(f => { if (f === folderPath || f.startsWith(prefix)) state.folders.delete(f); });
-  syncEditorFilesToBoundServer();
-  renderTree();
-  saveWorkspaceLocal();
-  toast("تم حذف المجلد", "ok");
-}
-
-function updateTopbar() {
-  const f = state.active ? state.files[state.active] : null;
-  if (!f) { $("#fname").textContent = "لا يوجد ملف مفتوح"; return; }
-  $("#fname").innerHTML = `${escapeHtml(f.name)}${f.dirty ? `<span id="dirty"> ●</span>` : ""}`;
+function closeTab(path, e) {
+  if (e) e.stopPropagation();
+  const idx = state.openTabs.indexOf(path);
+  if (idx === -1) return;
+  state.openTabs.splice(idx, 1);
+  if (state.activeFile === path) {
+    state.activeFile = state.openTabs[idx] || state.openTabs[idx - 1] || Object.keys(state.files)[0] || "";
+    if (state.activeFile) switchFile(state.activeFile);
+  }
+  renderTabs();
+  saveEditorState();
 }
 
 function renderTabs() {
-  const box = $("#tabs");
-  box.innerHTML = "";
-  state.openTabs.forEach(path => {
-    const f = state.files[path];
-    if (!f) return;
+  const tabsEl = $("#tabs");
+  tabsEl.innerHTML = "";
+  state.openTabs.forEach(p => {
     const t = document.createElement("div");
-    t.className = "tab" + (path === state.active ? " active" : "") + (f.dirty ? " dirty" : "");
-    t.innerHTML = `<span>${getFileIcon(f.name)}</span><span class="name">${escapeHtml(f.name)}</span><span class="x">×</span>`;
-    t.onclick = () => openFile(path);
-    t.querySelector(".x").onclick = e => closeTab(path, e);
-    box.appendChild(t);
+    t.className = "tab" + (p === state.activeFile ? " active" : "") + (dirtySet.has(p) ? " dirty" : "");
+    t.innerHTML = `<span>${getFileIcon(p)}</span><span class="name">${escapeHtml(p.split("/").pop())}</span><span class="x">×</span>`;
+    t.onclick = () => switchFile(p);
+    t.querySelector(".x").onclick = e => closeTab(p, e);
+    tabsEl.appendChild(t);
   });
-  const activeEl = box.querySelector(".tab.active");
-  if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
 
-function buildTreeStructure() {
+function updateTitle() {
+  const p = state.activeFile || "بدون ملف";
+  const dirtyMark = dirtySet.has(p) ? ' <span id="dirty">●</span>' : "";
+  $("#title").innerHTML = `<b>${escapeHtml(p.split("/").pop())}${dirtyMark}</b>${escapeHtml(p)}`;
+}
+
+function updateStatusBar() {
+  const p = state.activeFile || "";
+  $("#statIndent").textContent = `Spaces: ${state.indent}`;
+  $("#statEol").textContent = state.eol === "\r\n" ? "CRLF" : "LF";
+  $("#statLang").textContent = detectLang(p).toUpperCase();
+}
+
+function saveActiveFile() {
+  if (!state.activeFile) return;
+  const content = editor ? editor.getValue() : (state.files[state.activeFile] || "");
+  state.files[state.activeFile] = content;
+  dirtySet.delete(state.activeFile);
+  saveEditorState();
+  syncEditorFileToActiveServer(state.activeFile, content);
+  renderTabs();
+  updateTitle();
+  toast(`تم حفظ ${state.activeFile} ✅`, "ok");
+  haptic("success");
+}
+$("#saveBtn").onclick = saveActiveFile;
+
+function buildFileTree() {
   const root = { dirs: {}, files: [] };
-  state.folders.forEach(fp => {
-    const parts = fp.split("/");
+  Object.keys(state.files).sort().forEach(fullPath => {
+    const parts = fullPath.split("/").filter(Boolean);
     let cur = root;
-    parts.forEach(p => { if (!cur.dirs[p]) cur.dirs[p] = { dirs: {}, files: [] }; cur = cur.dirs[p]; });
-  });
-  Object.entries(state.files).forEach(([path, file]) => {
-    const parts = path.split("/");
-    parts.pop();
-    let cur = root;
-    parts.forEach(p => { if (!cur.dirs[p]) cur.dirs[p] = { dirs: {}, files: [] }; cur = cur.dirs[p]; });
-    cur.files.push({ path, file });
+    for (let i = 0; i < parts.length - 1; i++) {
+      const d = parts[i];
+      if (!cur.dirs[d]) cur.dirs[d] = { dirs: {}, files: [] };
+      cur = cur.dirs[d];
+    }
+    cur.files.push({ name: parts[parts.length - 1], path: fullPath });
   });
   return root;
 }
 
 function renderTree() {
-  const tree = $("#tree");
-  tree.innerHTML = "";
-  const root = buildTreeStructure();
+  const container = $("#tree");
+  container.innerHTML = "";
+  const tree = buildFileTree();
 
-  function renderNode(node, parentPath, container) {
-    Object.keys(node.dirs).sort().forEach(dirName => {
-      const fullPath = parentPath ? `${parentPath}/${dirName}` : dirName;
-      const isOpen = state.expanded.has(fullPath);
-
+  function renderNode(node, parentEl, prefix = "") {
+    Object.keys(node.dirs).sort().forEach(dName => {
+      const fullDir = prefix ? `${prefix}/${dName}` : dName;
+      const isExp = Boolean(state.expandedFolders[fullDir]);
       const row = document.createElement("div");
       row.className = "treeItem";
-      row.innerHTML = `<span class="caret">${isOpen ? "▼" : "◀"}</span><span class="ico">${isOpen ? "📂" : "📁"}</span><span class="nm">${escapeHtml(dirName)}</span>`;
+      row.innerHTML = `<span class="caret">${isExp ? "▼" : "▶"}</span><span class="ico">📁</span><span class="nm">${escapeHtml(dName)}</span>`;
       row.onclick = () => {
-        if (state.expanded.has(fullPath)) state.expanded.delete(fullPath);
-        else state.expanded.add(fullPath);
+        state.expandedFolders[fullDir] = !isExp;
+        saveEditorState();
         renderTree();
       };
-      let pressTimer;
-      row.ontouchstart = () => { pressTimer = setTimeout(() => showFolderMenu(fullPath), 500); };
-      row.ontouchend = row.ontouchmove = () => clearTimeout(pressTimer);
-      row.oncontextmenu = e => { e.preventDefault(); showFolderMenu(fullPath); };
-      container.appendChild(row);
-
-      if (isOpen) {
-        const sub = document.createElement("div");
-        sub.className = "treeChildren";
-        renderNode(node.dirs[dirName], fullPath, sub);
-        container.appendChild(sub);
+      parentEl.appendChild(row);
+      if (isExp) {
+        const ch = document.createElement("div");
+        ch.className = "treeChildren";
+        renderNode(node.dirs[dName], ch, fullDir);
+        parentEl.appendChild(ch);
       }
     });
 
-    node.files.sort((a, b) => a.file.name.localeCompare(b.file.name)).forEach(({ path, file }) => {
-      const isMain = path === state.mainFile;
+    node.files.forEach(f => {
       const row = document.createElement("div");
-      row.className = "treeItem" + (path === state.active ? " active" : "");
-      row.innerHTML = `<span class="caret"></span><span class="ico">${getFileIcon(file.name)}</span><span class="nm">${escapeHtml(file.name)}${file.dirty ? " ●" : ""}</span>${isMain ? `<span title="رئيسي">⭐</span>` : ""}`;
-      row.onclick = () => { openFile(path); closeAllDrawers(); };
-      let pressTimer;
-      row.ontouchstart = () => { pressTimer = setTimeout(() => showFileMenu(path), 500); };
-      row.ontouchend = row.ontouchmove = () => clearTimeout(pressTimer);
-      row.oncontextmenu = e => { e.preventDefault(); showFileMenu(path); };
-      container.appendChild(row);
+      row.className = "treeItem" + (f.path === state.activeFile ? " active" : "");
+      row.innerHTML = `<span class="caret"></span><span class="ico">${getFileIcon(f.name)}</span><span class="nm">${escapeHtml(f.name)}</span>`;
+      row.onclick = () => {
+        switchFile(f.path);
+        closeAllDrawers();
+      };
+      row.oncontextmenu = e => {
+        e.preventDefault();
+        openFileActionsSheet(f.path);
+      };
+      parentEl.appendChild(row);
     });
   }
 
-  renderNode(root, "", tree);
+  renderNode(tree, container, "");
 }
 
-function showFileMenu(path) {
-  const f = state.files[path];
-  if (!f) return;
-  haptic("medium");
-  const isMain = path === state.mainFile;
-  openSheet(f.name, [
-    { ico: "📂", text: "فتح الملف", onClick: () => { openFile(path); closeAllDrawers(); } },
-    { ico: "📋", text: "نسخ المسار", onClick: () => copyTextSafe(path, "تم نسخ المسار ✅") },
-    { ico: "📥", text: "تنزيل الملف", onClick: () => downloadSingleFile(path) },
-    !isMain && { ico: "✏️", text: "إعادة تسمية", onClick: () => renameFile(path) },
-    !isMain && { ico: "🗑️", text: "حذف الملف", danger: true, onClick: () => deleteFile(path) }
-  ].filter(Boolean));
-}
-
-function showFolderMenu(folderPath) {
-  haptic("medium");
-  openSheet("📁 " + folderPath, [
-    { ico: "📄", text: "ملف جديد هنا", onClick: () => createFile(folderPath) },
-    { ico: "📂", text: "مجلد فرعي هنا", onClick: () => createFolder(folderPath) },
-    { ico: "🗑️", text: "حذف المجلد", danger: true, onClick: () => deleteFolder(folderPath) }
+function openFileActionsSheet(filePath) {
+  openSheet(`إجراءات: ${filePath}`, [
+    { ico: "✏️", text: "إعادة تسمية الملف", onClick: () => renameEditorFile(filePath) },
+    { ico: "💿", text: "تعيين كملف تشغيل رئيسي للسيرفر", onClick: () => setEditorFileAsMain(filePath) },
+    { sep: true },
+    { ico: "🗑️", text: "حذف الملف", danger: true, onClick: () => deleteEditorFile(filePath) }
   ]);
 }
 
-function downloadSingleFile(path) {
-  const f = state.files[path];
-  if (!f) return;
+async function createEditorFile(isFolder = false) {
+  const val = await askInput({
+    title: isFolder ? "📂 إنشاء مجلد جديد" : "📄 إنشاء ملف جديد",
+    label: isFolder ? "اسم المجلد" : "مسار واسم الملف",
+    placeholder: isFolder ? "handlers" : "handlers/start.py",
+    okText: "إنشاء"
+  });
+  if (!val || !val.trim()) return;
+  const clean = val.trim().replace(/^\/+|\/+$/g, "");
+  if (!clean || clean.includes("..")) { toast("مسار غير صالح", "err"); return; }
+
+  if (isFolder) {
+    state.expandedFolders[clean] = true;
+    const keepPath = `${clean}/.keep`;
+    state.files[keepPath] = "";
+    syncEditorFileToActiveServer(keepPath, "");
+    saveEditorState();
+    renderTree();
+    toast(`تم إنشاء المجلد ${clean} ✅`, "ok");
+    return;
+  }
+
+  if (state.files[clean] !== undefined) { toast("الملف موجود مسبقاً", "warn"); return; }
+  state.files[clean] = "";
+  syncEditorFileToActiveServer(clean, "");
+  saveEditorState();
+  switchFile(clean);
+  closeAllDrawers();
+  toast(`تم إنشاء ${clean} ✅`, "ok");
+}
+
+async function renameEditorFile(oldPath) {
+  const newPathInput = await askInput({
+    title: "✏️ إعادة تسمية الملف", label: "المسار الجديد", value: oldPath, okText: "تأكيد"
+  });
+  if (!newPathInput || !newPathInput.trim() || newPathInput.trim() === oldPath) return;
+  const newPath = newPathInput.trim().replace(/^\/+/, "");
+  if (newPath.includes("..")) { toast("مسار غير صالح", "err"); return; }
+  const content = state.files[oldPath];
+  state.files[newPath] = content;
+  delete state.files[oldPath];
+  state.openTabs = state.openTabs.map(t => (t === oldPath ? newPath : t));
+  if (state.activeFile === oldPath) state.activeFile = newPath;
+  saveEditorState();
+
+  const srv = getActiveServer();
+  if (srv) {
+    srv.files[newPath] = content;
+    delete srv.files[oldPath];
+    if (srv.mainFile === oldPath) srv.mainFile = newPath;
+    savePlatform();
+    apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", { path: newPath, content, oldPath }).catch(() => {});
+  }
+
+  renderTabs();
+  renderTree();
+  updateTitle();
+  toast("تمت إعادة التسمية ✅", "ok");
+}
+
+function setEditorFileAsMain(filePath) {
+  const srv = getActiveServer();
+  if (!srv) { toast("لا يوجد سيرفر نشط", "warn"); return; }
+  srv.mainFile = filePath.split("/").pop();
+  savePlatform();
+  apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", {
+    path: filePath, content: state.files[filePath] || "", setAsMain: true
+  }).catch(() => {});
+  toast(`تم تعيين ${srv.mainFile} كملف تشغيل رئيسي للسيرفر ✅`, "ok");
+}
+
+async function deleteEditorFile(filePath) {
+  const ok = await askConfirm({
+    title: "🗑️ حذف ملف", message: `هل تريد حذف <b>${escapeHtml(filePath)}</b> نهائياً؟`,
+    okText: "حذف", danger: true
+  });
+  if (!ok) return;
+  delete state.files[filePath];
+  dirtySet.delete(filePath);
+  state.openTabs = state.openTabs.filter(t => t !== filePath);
+  if (state.activeFile === filePath) {
+    state.activeFile = state.openTabs[0] || Object.keys(state.files)[0] || "";
+  }
+  saveEditorState();
+
+  const srv = getActiveServer();
+  if (srv) {
+    delete srv.files[filePath];
+    savePlatform();
+    apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files/delete`, "POST", { path: filePath, isDir: false }).catch(() => {});
+  }
+
+  renderTabs();
+  renderTree();
+  if (state.activeFile) switchFile(state.activeFile);
+  toast("تم حذف الملف ✅", "ok");
+}
+
+$("#newFileBtn").onclick = () => createEditorFile(false);
+$("#newFolderBtn").onclick = () => createEditorFile(true);
+
+$("#importBtn").onclick = () => $("#fileImporter").click();
+$("#fileImporter").onchange = async e => {
+  const files = [...(e.target.files || [])];
+  e.target.value = "";
+  if (!files.length) return;
+  for (const f of files) {
+    if (f.name.toLowerCase().endsWith(".zip") && window.JSZip) {
+      const zip = await JSZip.loadAsync(f);
+      for (const [rel, entry] of Object.entries(zip.files)) {
+        if (!entry.dir) {
+          const txt = await entry.async("string");
+          state.files[rel] = txt;
+          syncEditorFileToActiveServer(rel, txt);
+        }
+      }
+    } else {
+      const txt = await f.text();
+      state.files[f.name] = txt;
+      syncEditorFileToActiveServer(f.name, txt);
+    }
+  }
+  saveEditorState();
+  renderTree();
+  const firstKey = Object.keys(state.files)[0];
+  if (firstKey) switchFile(firstKey);
+  closeAllDrawers();
+  toast("تم استيراد الملفات بنجاح ✅", "ok");
+};
+
+$("#exportBtn").onclick = async () => {
+  if (!window.JSZip) { toast("مكتبة ZIP غير متوفرة", "err"); return; }
+  const zip = new JSZip();
+  Object.entries(state.files).forEach(([k, v]) => {
+    if (!k.endsWith(".keep")) zip.file(k, v);
+  });
+  const blob = await zip.generateAsync({ type: "blob" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([f.content], { type: "text/plain;charset=utf-8" }));
-  a.download = f.name;
+  a.href = URL.createObjectURL(blob);
+  a.download = "ehab-vps-project.zip";
   a.click();
-  toast("تم التنزيل", "ok");
-}
-
-function updateStatus() {
-  if (!editor) return;
-  const pos = editor.getPosition();
-  if (pos) $("#statPos").textContent = `Ln ${pos.lineNumber}, Col ${pos.column}`;
-  const sel = editor.getSelection();
-  const model = editor.getModel();
-  if (sel && model && !sel.isEmpty()) {
-    const txt = model.getValueInRange(sel);
-    $("#statSel").style.display = "inline";
-    $("#statSel").textContent = `(${txt.length} حرف)`;
-  } else {
-    $("#statSel").style.display = "none";
-  }
-  const f = state.active ? state.files[state.active] : null;
-  $("#statLang").textContent = (f ? getLang(f.name) : "plaintext").toUpperCase();
-  if (model) $("#statEol").textContent = model.getEOL() === "\r\n" ? "CRLF" : "LF";
-}
-
-$("#statPos").onclick = async () => {
-  if (!editor) return;
-  const maxLine = editor.getModel().getLineCount();
-  const line = await askInput({ title: "🎯 الانتقال إلى سطر", label: `رقم السطر (1 - ${maxLine})`, placeholder: "42", okText: "انتقال" });
-  const n = parseInt(line, 10);
-  if (n >= 1 && n <= maxLine) {
-    editor.revealLineInCenter(n);
-    editor.setPosition({ lineNumber: n, column: 1 });
-    editor.focus();
-  }
-};
-
-$("#statIndent").onclick = () => {
-  const sizes = [2, 4, 8];
-  settings.tabSize = sizes[(sizes.indexOf(settings.tabSize) + 1) % sizes.length];
-  applyEditorSettings();
-  toast(`المسافة البادئة: ${settings.tabSize}`);
-};
-
-$("#statEol").onclick = () => {
-  if (!editor) return;
-  const m = editor.getModel();
-  const next = m.getEOL() === "\n" ? 1 : 0;
-  m.setEOL(next);
-  updateStatus();
-  toast(`نهاية السطر: ${next === 1 ? "CRLF" : "LF"}`);
+  toast("تم تصدير المشروع بصيغة ZIP ✅", "ok");
 };
 
 function updateOutline() {
   const list = $("#outlineList");
   list.innerHTML = "";
-  const f = state.active ? state.files[state.active] : null;
-  if (!f) { list.innerHTML = `<div class="outlineEmpty">لا يوجد ملف مفتوح</div>`; return; }
-
-  const lines = f.content.split("\n");
-  const lang = getLang(f.name);
-  const items = [];
-
-  lines.forEach((line, i) => {
-    const ln = i + 1;
-    const t = line.trim();
-    if (!t || t.startsWith("#") || t.startsWith("//")) return;
-    if (lang === "python") {
-      const m = line.match(/^(\s*)(async\s+def|def|class)\s+([a-zA-Z0-9_]+)/);
-      if (m) items.push({ line: ln, ico: m[2].includes("class") ? "C" : "ƒ", name: m[3], level: m[1].length === 0 ? 1 : m[1].length <= 4 ? 2 : 3 });
-    } else if (["javascript", "typescript"].includes(lang)) {
-      const m = t.match(/^(?:export\s+)?(?:async\s+)?function\s+([a-zA-Z0-9_$]+)/) ||
-                t.match(/^(?:export\s+)?class\s+([a-zA-Z0-9_$]+)/) ||
-                t.match(/^(?:const|let|var)\s+([a-zA-Z0-9_$]+)\s*=\s*(?:async\s*)?\(/);
-      if (m) items.push({ line: ln, ico: t.includes("class ") ? "C" : "ƒ", name: m[1], level: 1 });
-    } else if (lang === "markdown") {
-      const m = t.match(/^(#{1,3})\s+(.+)/);
-      if (m) items.push({ line: ln, ico: "H", name: m[2], level: m[1].length });
+  const txt = editor ? editor.getValue() : (state.files[state.activeFile] || "");
+  const lines = txt.split("\n");
+  const symbols = [];
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (/^(def |async def |class )/.test(trimmed)) {
+      symbols.push({ line: idx + 1, label: trimmed.split(":")[0], level: trimmed.startsWith("class ") ? 1 : 2 });
+    } else if (/^(function |async function |class |const .*=\s*\(|export )/.test(trimmed)) {
+      symbols.push({ line: idx + 1, label: trimmed.slice(0, 48), level: 2 });
     }
   });
-
-  if (!items.length) { list.innerHTML = `<div class="outlineEmpty">لا توجد دوال أو أقسام واضحة في هذا الملف</div>`; return; }
-
-  items.forEach(it => {
-    const d = document.createElement("div");
-    d.className = `outItem level${it.level}`;
-    d.innerHTML = `<span class="oico">${it.ico}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis">${escapeHtml(it.name)}</span><span style="color:var(--muted);font-size:10px">:${it.line}</span>`;
-    d.onclick = () => {
-      if (editor) { editor.revealLineInCenter(it.line); editor.setPosition({ lineNumber: it.line, column: 1 }); editor.focus(); }
-      closeAllDrawers();
-    };
-    list.appendChild(d);
-  });
-}
-
-let findState = { caseSensitive: false, regex: false, matches: [], index: -1 };
-
-function openFindBar() {
-  $("#findBar").classList.add("show");
-  const inp = $("#findInput");
-  if (editor && editor.getModel()) {
-    const sel = editor.getModel().getValueInRange(editor.getSelection());
-    if (sel && !sel.includes("\n") && sel.length < 80) inp.value = sel;
-  }
-  inp.focus(); inp.select(); runFind();
-}
-function closeFindBar() {
-  $("#findBar").classList.remove("show");
-  if (editor) editor.focus();
-}
-function buildSearchRegex(query) {
-  if (!query) return null;
-  try {
-    const src = findState.regex ? query : query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(src, findState.caseSensitive ? "g" : "gi");
-  } catch (e) { return null; }
-}
-function runFind() {
-  if (!editor || !window.monaco) return;
-  const query = $("#findInput").value;
-  const model = editor.getModel();
-  findState.matches = [];
-  findState.index = -1;
-  const rx = buildSearchRegex(query);
-  if (!rx || !model) { $("#findInfo").textContent = "0/0"; return; }
-  const text = model.getValue();
-  let m;
-  while ((m = rx.exec(text)) !== null) {
-    if (m[0].length === 0) { rx.lastIndex++; continue; }
-    const start = model.getPositionAt(m.index);
-    const end = model.getPositionAt(m.index + m[0].length);
-    findState.matches.push(new monaco.Range(start.lineNumber, start.column, end.lineNumber, end.column));
-    if (findState.matches.length > 2000) break;
-  }
-  if (findState.matches.length) { findState.index = 0; jumpToMatch(0); }
-  $("#findInfo").textContent = findState.matches.length ? `1/${findState.matches.length}` : "0/0";
-}
-function jumpToMatch(idx) {
-  if (!findState.matches.length) return;
-  findState.index = (idx + findState.matches.length) % findState.matches.length;
-  const r = findState.matches[findState.index];
-  editor.setSelection(r); editor.revealRangeInCenter(r);
-  $("#findInfo").textContent = `${findState.index + 1}/${findState.matches.length}`;
-}
-function replaceOne() {
-  if (!editor || !findState.matches.length) return;
-  const r = findState.matches[findState.index] || findState.matches[0];
-  editor.executeEdits("find", [{ range: r, text: $("#replaceInput").value }]);
-  runFind();
-}
-function replaceAll() {
-  const rx = buildSearchRegex($("#findInput").value);
-  if (!rx || !editor || !editor.getModel()) return;
-  const model = editor.getModel();
-  const text = model.getValue();
-  const next = text.replace(rx, $("#replaceInput").value);
-  if (next === text) { toast("لا توجد نتائج للاستبدال"); return; }
-  model.pushEditOperations([], [{ range: model.getFullModelRange(), text: next }], () => null);
-  toast("تم استبدال الكل", "ok");
-  runFind();
-}
-
-$("#findBtn").onclick = () => $("#findBar").classList.contains("show") ? closeFindBar() : openFindBar();
-$("#findClose").onclick = closeFindBar;
-$("#findInput").oninput = runFind;
-$("#findNext").onclick = () => jumpToMatch(findState.index + 1);
-$("#findPrev").onclick = () => jumpToMatch(findState.index - 1);
-$("#findCase").onclick = function () { findState.caseSensitive = !findState.caseSensitive; this.classList.toggle("active", findState.caseSensitive); runFind(); };
-$("#findRegex").onclick = function () { findState.regex = !findState.regex; this.classList.toggle("active", findState.regex); runFind(); };
-$("#replaceOne").onclick = replaceOne;
-$("#replaceAll").onclick = replaceAll;
-
-function openGlobalSearch() {
-  openModal({
-    title: "🔎 بحث شامل في جميع الملفات",
-    html: `<div class="row"><input class="input" id="gsInput" placeholder="ابحث عن دالة أو متغير أو كلمة..." autocomplete="off"></div><div class="searchResults" id="gsResults"></div>`,
-    actions: [{ text: "إغلاق" }]
-  });
-  const inp = $("#gsInput");
-  const res = $("#gsResults");
-  inp.oninput = () => {
-    const q = inp.value.trim().toLowerCase();
-    res.innerHTML = "";
-    if (q.length < 2) return;
-    let total = 0;
-    Object.entries(state.files).forEach(([path, file]) => {
-      const hits = [];
-      file.content.split("\n").forEach((line, idx) => {
-        const pos = line.toLowerCase().indexOf(q);
-        if (pos !== -1) { hits.push({ line: idx + 1, text: line, pos, len: q.length }); total++; }
-      });
-      if (hits.length) {
-        const fh = document.createElement("div");
-        fh.className = "srFile"; fh.textContent = `${path} (${hits.length})`;
-        res.appendChild(fh);
-        hits.slice(0, 30).forEach(h => {
-          const item = document.createElement("div");
-          item.className = "srItem";
-          item.innerHTML = `<span class="srLine">${h.line}</span><span class="srText">${escapeHtml(h.text.slice(0, h.pos))}<mark>${escapeHtml(h.text.slice(h.pos, h.pos + h.len))}</mark>${escapeHtml(h.text.slice(h.pos + h.len))}</span>`;
-          item.onclick = () => {
-            closeModal(); openFile(path);
-            setTimeout(() => { if (editor) { editor.revealLineInCenter(h.line); editor.setPosition({ lineNumber: h.line, column: h.pos + 1 }); editor.focus(); } }, 80);
-          };
-          res.appendChild(item);
-        });
-      }
-    });
-    if (!total) res.innerHTML = `<div class="outlineEmpty">لا توجد نتائج</div>`;
-  };
-}
-
-async function saveCurrentFile(manual = true) {
-  if (!state.active) { if (manual) toast("لا يوجد ملف مفتوح", "warn"); return; }
-  const path = state.active;
-  const f = state.files[path];
-  if (!f || state.saving) return;
-
-  recordHistory(path);
-  f.savedContent = f.content;
-  f.dirty = false;
-  syncEditorFilesToBoundServer();
-  renderTabs(); updateTopbar(); saveWorkspaceLocal();
-
-  if (boundServerIdForEditor) {
-    apiRequest(`/api/servers/${encodeURIComponent(boundServerIdForEditor)}/files`, "POST", {
-      path, content: f.content, setAsMain: path === state.mainFile
-    }).catch(() => {});
-  }
-
-  if (state.online && owner && fToken) {
-    state.saving = true;
-    if (manual) toast("جاري الحفظ...", "");
-    try {
-      const r = await fetch("/api/editor/save", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ owner, f: fToken, code: f.content, initData })
-      });
-      const d = await r.json();
-      if (d.ok) { if (manual) { toast("تم الحفظ ✅", "ok"); haptic("success"); } }
-      else if (manual) toast(d.error || "خطأ في الحفظ", "err");
-    } catch (e) {
-      if (manual) toast("تعذر الاتصال بالخادم · تم الحفظ محلياً", "warn");
-    } finally { state.saving = false; }
-  } else if (manual) {
-    toast("تم الحفظ ✅", "ok"); haptic("success");
-  }
-}
-
-function autoSaveCurrent() {
-  if (!state.active) return;
-  const f = state.files[state.active];
-  if (f && f.dirty) saveCurrentFile(false);
-}
-
-$("#saveBtn").onclick = () => saveCurrentFile(true);
-
-function openHistoryModal() {
-  if (!state.active) return;
-  const path = state.active;
-  const list = state.history[path] || [];
-  openModal({
-    title: `🕒 سجل التعديلات (${escapeHtml(state.files[path].name)})`,
-    html: list.length ? list.map((h, i) => `
-      <div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div style="font-size:12px;font-weight:700">${new Date(h.time).toLocaleTimeString()}</div>
-          <div class="mono" style="font-size:10px;color:var(--muted)">${h.content.length} حرف</div>
-        </div>
-        <button class="btn-sm acc" data-h-idx="${i}">استعادة</button>
-      </div>
-    `).join("") : `<div class="outlineEmpty">لا توجد نسخ محفوظة بعد</div>`,
-    actions: [{ text: "إغلاق" }]
-  });
-  $$("#modalBody [data-h-idx]").forEach(btn => {
-    btn.onclick = () => restoreHistoryVersion(path, Number(btn.dataset.hIdx));
-  });
-}
-
-function restoreHistoryVersion(path, idx) {
-  const item = (state.history[path] || [])[idx];
-  if (!item || !state.files[path]) return;
-  state.files[path].content = item.content;
-  state.files[path].dirty = item.content !== state.files[path].savedContent;
-  if (models[path]) models[path].setValue(item.content);
-  closeModal(); renderTabs(); updateTopbar(); saveWorkspaceLocal();
-  toast("تمت الاستعادة", "ok");
-}
-
-$("#importBtn").onclick = () => $("#fileImporter").click();
-$("#fileImporter").onchange = async e => {
-  const files = [...e.target.files];
-  e.target.value = "";
-  if (!files.length) return;
-  let imported = 0;
-
-  for (const file of files) {
-    if (file.name.toLowerCase().endsWith(".zip") && window.JSZip) {
-      try {
-        const zip = await JSZip.loadAsync(file);
-        for (const [entryName, entry] of Object.entries(zip.files)) {
-          if (entry.dir) {
-            const p = entryName.replace(/\/$/, "");
-            if (p) { state.folders.add(p); state.expanded.add(p); }
-            continue;
-          }
-          const content = await entry.async("string");
-          const parts = entryName.split("/");
-          const fname = parts.pop();
-          let acc = "";
-          parts.forEach(p => { acc = acc ? acc + "/" + p : p; state.folders.add(acc); state.expanded.add(acc); });
-          state.files[entryName] = { name: fname, content, savedContent: content, dirty: false };
-          imported++;
-        }
-      } catch (err) { toast("خطأ في فك ZIP", "err"); }
-    } else {
-      const content = await file.text();
-      state.files[file.name] = { name: file.name, content, savedContent: content, dirty: false };
-      imported++;
-    }
-  }
-
-  if (imported) {
-    syncEditorFilesToBoundServer(); renderTree(); saveWorkspaceLocal();
-    toast(`تم استيراد ${imported} ملف`, "ok"); haptic("success");
-  }
-};
-
-$("#exportBtn").onclick = async () => {
-  if (!window.JSZip) { toast("مكتبة ZIP غير متوفرة", "err"); return; }
-  toast("جاري تجهيز الأرشيف...");
-  const zip = new JSZip();
-  Object.entries(state.files).forEach(([path, file]) => zip.file(path, file.content));
-  const blob = await zip.generateAsync({ type: "blob" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `nexus-project-${Date.now()}.zip`;
-  a.click();
-  toast("تم تصدير ZIP بنجاح ✅", "ok"); haptic("success");
-};
-
-$("#newFileBtn").onclick = () => createFile("");
-$("#newFolderBtn").onclick = () => createFolder("");
-
-function openSettingsModal() {
-  openModal({
-    title: "⚙️ الإعدادات المتقدمة",
-    html: `
-      <div class="row">
-        <label class="label">السمة (Theme)</label>
-        <select class="select" id="s_theme">
-          ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${settings.theme === k ? "selected" : ""}>${escapeHtml(v.name)}</option>`).join("")}
-        </select>
-      </div>
-      <div class="row">
-        <label class="label">حجم الخط: <span id="s_fs_val">${settings.fontSize}</span> px</label>
-        <input type="range" min="11" max="24" step="0.5" value="${settings.fontSize}" id="s_fs" style="width:100%" oninput="$('#s_fs_val').textContent=this.value">
-      </div>
-      <div class="row">
-        <label class="label">حجم المسافة البادئة (Tab Size)</label>
-        <select class="select" id="s_tab">
-          <option value="2" ${settings.tabSize === 2 ? "selected" : ""}>2 مسافات</option>
-          <option value="4" ${settings.tabSize === 4 ? "selected" : ""}>4 مسافات</option>
-          <option value="8" ${settings.tabSize === 8 ? "selected" : ""}>8 مسافات</option>
-        </select>
-      </div>
-      <div class="row">
-        <label class="label">التفاف الأسطر (Word Wrap)</label>
-        <select class="select" id="s_wrap">
-          <option value="on" ${settings.wordWrap === "on" ? "selected" : ""}>مفعل</option>
-          <option value="off" ${settings.wordWrap === "off" ? "selected" : ""}>معطل</option>
-        </select>
-      </div>
-      <div class="row">
-        <label class="label">أرقام الأسطر</label>
-        <select class="select" id="s_ln">
-          <option value="on" ${settings.lineNumbers === "on" ? "selected" : ""}>عادي</option>
-          <option value="relative" ${settings.lineNumbers === "relative" ? "selected" : ""}>نسبي (Relative)</option>
-          <option value="off" ${settings.lineNumbers === "off" ? "selected" : ""}>مخفي</option>
-        </select>
-      </div>
-      <div class="row" style="display:flex;align-items:center;justify-content:space-between">
-        <label class="label" style="margin:0">الخريطة المصغرة (Minimap)</label>
-        <input type="checkbox" id="s_mini" ${settings.minimap ? "checked" : ""}>
-      </div>
-      <div class="row" style="display:flex;align-items:center;justify-content:space-between">
-        <label class="label" style="margin:0">الحفظ التلقائي (Auto Save)</label>
-        <input type="checkbox" id="s_as" ${settings.autoSave ? "checked" : ""}>
-      </div>
-    `,
-    actions: [
-      { text: "إلغاء" },
-      {
-        text: "تطبيق", cls: "ok", onClick: c => {
-          settings.theme = $("#s_theme").value;
-          settings.fontSize = parseFloat($("#s_fs").value);
-          settings.tabSize = parseInt($("#s_tab").value, 10);
-          settings.wordWrap = $("#s_wrap").value;
-          settings.lineNumbers = $("#s_ln").value;
-          settings.minimap = $("#s_mini").checked;
-          settings.autoSave = $("#s_as").checked;
-          applyTheme(settings.theme); applyEditorSettings(); c();
-          toast("تم حفظ الإعدادات", "ok");
-        }
-      }
-    ]
-  });
-}
-
-function showStatsModal() {
-  const fileCount = Object.keys(state.files).length;
-  const f = state.active ? state.files[state.active] : null;
-  const lines = f ? f.content.split("\n").length : 0;
-  const chars = f ? f.content.length : 0;
-  const words = f ? (f.content.trim().match(/\S+/g) || []).length : 0;
-  openModal({
-    title: "📊 إحصائيات المشروع والملف",
-    html: `
-      <div style="line-height:2;font-size:13px">
-        <div>📁 عدد ملفات المشروع: <b>${fileCount}</b></div>
-        <div>📂 عدد المجلدات: <b>${state.folders.size}</b></div>
-        ${f ? `
-          <hr style="border:0;border-top:1px solid var(--border);margin:8px 0">
-          <div>📄 الملف الحالي: <span class="mono"><b>${escapeHtml(f.name)}</b></span></div>
-          <div>📏 الأسطر: <b>${lines}</b> · الكلمات: <b>${words}</b> · الأحرف: <b>${chars}</b></div>
-        ` : ""}
-      </div>
-    `,
-    actions: [{ text: "حسناً", cls: "ok" }]
-  });
-}
-
-function showShortcutsModal() {
-  openModal({
-    title: "⌨️ اختصارات لوحة المفاتيح",
-    html: `
-      <div style="font-size:12px;line-height:2.1">
-        <div><span class="mono"><b>Ctrl/Cmd + S</b></span> — حفظ الملف</div>
-        <div><span class="mono"><b>Ctrl/Cmd + F</b></span> — بحث واستبدال</div>
-        <div><span class="mono"><b>Ctrl/Cmd + B</b></span> — المستكشف</div>
-        <div><span class="mono"><b>Ctrl/Cmd + Shift + P</b></span> — مركز الأوامر</div>
-      </div>
-    `,
-    actions: [{ text: "إغلاق", cls: "ok" }]
-  });
-}
-
-const COMMANDS = [
-  { group: "ملف", ico: "💾", title: "حفظ الملف الحالي", key: "Ctrl+S", run: () => saveCurrentFile(true) },
-  { group: "ملف", ico: "📄", title: "ملف جديد", run: () => createFile("") },
-  { group: "ملف", ico: "📂", title: "مجلد جديد", run: () => createFolder("") },
-  { group: "ملف", ico: "📥", title: "استيراد ملفات أو ZIP", run: () => $("#importBtn").click() },
-  { group: "ملف", ico: "📦", title: "تصدير المشروع كـ ZIP", run: () => $("#exportBtn").click() },
-  { group: "ملف", ico: "🕒", title: "سجل التعديلات", run: openHistoryModal },
-  { group: "تنقل وبحث", ico: "🔍", title: "بحث واستبدال في الملف", key: "Ctrl+F", run: openFindBar },
-  { group: "تنقل وبحث", ico: "🔎", title: "بحث في جميع الملفات", run: openGlobalSearch },
-  { group: "تنقل وبحث", ico: "🎯", title: "الانتقال إلى سطر", run: () => $("#statPos").click() },
-  { group: "تنقل وبحث", ico: "📁", title: "فتح المستكشف", key: "Ctrl+B", run: () => openDrawer("#explorer") },
-  { group: "تنقل وبحث", ico: "🧭", title: "بنية الكود (Outline)", run: () => { updateOutline(); openDrawer("#outline"); } },
-  { group: "محرر", ico: "✨", title: "تنسيق الكود تلقائياً", run: () => editor && editor.getAction("editor.action.formatDocument").run() },
-  { group: "محرر", ico: "💬", title: "تعليق / إلغاء تعليق الأسطر", run: () => editor && editor.getAction("editor.action.commentLine").run() },
-  { group: "نظام", ico: "⚙️", title: "الإعدادات", run: openSettingsModal },
-  { group: "نظام", ico: "📊", title: "إحصائيات المشروع", run: showStatsModal },
-  { group: "نظام", ico: "⌨️", title: "اختصارات لوحة المفاتيح", run: showShortcutsModal },
-  { group: "نظام", ico: "🏠", title: "العودة للوحة التحكم", run: () => $("#backToPortalBtn").click() }
-];
-
-let cmdSel = 0;
-let cmdFiltered = [];
-
-function openCmdCenter() {
-  closeAllDrawers();
-  $("#overlay").classList.add("show");
-  $("#cmdCenter").classList.add("show");
-  const inp = $("#cmdInput");
-  inp.value = "";
-  renderCmdList("");
-  setTimeout(() => inp.focus(), 60);
-  haptic("light");
-}
-
-function renderCmdList(q) {
-  const box = $("#cmdList");
-  box.innerHTML = "";
-  const ql = q.trim().toLowerCase();
-  cmdFiltered = [];
-
-  if (!ql) {
-    let lastG = "";
-    COMMANDS.forEach(c => {
-      if (c.group !== lastG) {
-        lastG = c.group;
-        const g = document.createElement("div");
-        g.className = "cmdGroup"; g.textContent = c.group;
-        box.appendChild(g);
-      }
-      cmdFiltered.push(c);
-    });
-  } else {
-    COMMANDS.forEach(c => {
-      if (c.title.toLowerCase().includes(ql) || c.group.toLowerCase().includes(ql)) cmdFiltered.push(c);
-    });
-    Object.keys(state.files).forEach(path => {
-      if (path.toLowerCase().includes(ql)) {
-        cmdFiltered.push({ ico: "📄", title: `فتح: ${path}`, key: "FILE", run: () => openFile(path) });
-      }
-    });
-  }
-
-  if (!cmdFiltered.length) { box.innerHTML = `<div class="cmdEmpty">لا توجد نتائج مطابقة</div>`; return; }
-
-  cmdSel = 0;
-  cmdFiltered.slice(0, 35).forEach((c, idx) => {
-    const item = document.createElement("div");
-    item.className = "cmdItem" + (idx === 0 ? " sel" : "");
-    item.innerHTML = `<span class="num">${idx + 1}</span><span>${c.ico}</span><span style="flex:1">${escapeHtml(c.title)}</span>${c.key ? `<span class="key">${escapeHtml(c.key)}</span>` : ""}`;
-    item.onclick = () => { closeAllDrawers(); c.run(); };
-    box.appendChild(item);
-  });
-}
-
-$("#cmdInput").oninput = e => renderCmdList(e.target.value);
-$("#cmdInput").onkeydown = e => {
-  const items = $$("#cmdList .cmdItem");
-  if (!items.length) return;
-  if (e.key === "ArrowDown") {
-    e.preventDefault(); items[cmdSel]?.classList.remove("sel");
-    cmdSel = (cmdSel + 1) % items.length;
-    items[cmdSel]?.classList.add("sel"); items[cmdSel]?.scrollIntoView({ block: "nearest" });
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault(); items[cmdSel]?.classList.remove("sel");
-    cmdSel = (cmdSel - 1 + items.length) % items.length;
-    items[cmdSel]?.classList.add("sel"); items[cmdSel]?.scrollIntoView({ block: "nearest" });
-  } else if (e.key === "Enter") {
-    e.preventDefault(); items[cmdSel]?.click();
-  } else if (e.key === "Escape") {
-    closeAllDrawers();
-  }
-};
-
-$("#moreBtn").onclick = () => {
-  openSheet("القائمة الرئيسية", [
-    { ico: "⚡", text: "مركز الأوامر (Command Center)", onClick: openCmdCenter },
-    { ico: "💾", text: "حفظ الملف الحالي", onClick: () => saveCurrentFile(true) },
-    { ico: "🔎", text: "بحث في جميع الملفات", onClick: openGlobalSearch },
-    { ico: "🕒", text: "سجل التعديلات", onClick: openHistoryModal },
-    { sep: true },
-    { ico: "📄", text: "ملف جديد", onClick: () => createFile("") },
-    { ico: "📂", text: "مجلد جديد", onClick: () => createFolder("") },
-    { ico: "📦", text: "تصدير ZIP", onClick: () => $("#exportBtn").click() },
-    { sep: true },
-    { ico: "⚙️", text: "الإعدادات", onClick: openSettingsModal },
-    { ico: "📊", text: "إحصائيات المشروع", onClick: showStatsModal },
-    { ico: "⌨️", text: "الاختصارات", onClick: showShortcutsModal },
-    { ico: "🏠", text: "العودة للوحة التحكم", onClick: () => $("#backToPortalBtn").click() }
-  ]);
-};
-
-window.addEventListener("keydown", e => {
-  const mod = e.ctrlKey || e.metaKey;
-  if (mod && e.shiftKey && e.key.toLowerCase() === "p") { e.preventDefault(); openCmdCenter(); }
-  else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); saveCurrentFile(true); }
-  else if (mod && e.key.toLowerCase() === "f") { e.preventDefault(); openFindBar(); }
-  else if (mod && e.key.toLowerCase() === "b") { e.preventDefault(); openDrawer("#explorer"); }
-  else if (e.key === "Escape") {
-    if ($("#findBar").classList.contains("show")) closeFindBar();
-    else closeAllDrawers();
-  }
-}, true);
-
-async function loadInitialWorkspace() {
-  if (state.online && owner && fToken) {
-    try {
-      const r = await fetch("/api/editor/load", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ owner, f: fToken, initData })
-      });
-      const d = await r.json();
-      if (d.ok && d.code !== undefined) {
-        const path = d.path || d.name || "main.py";
-        const name = path.split("/").pop();
-        state.files[path] = { name, content: d.code, savedContent: d.code, dirty: false };
-        state.mainFile = path;
-        openFile(path);
-        return;
-      }
-    } catch (e) {
-      if (loadWorkspaceLocal()) {
-        openFile(state.active || Object.keys(state.files)[0]);
-        toast("تم التحميل من التخزين المحلي", "warn");
-        return;
-      }
-    }
-  }
-
-  if (loadWorkspaceLocal()) {
-    openFile(state.active || Object.keys(state.files)[0]);
+  if (!symbols.length) {
+    list.innerHTML = `<div class="outlineEmpty">لا توجد دوال أو كلاسات ظاهرة في هذا الملف</div>`;
     return;
   }
-
-  const demo = {
-    "main.py": "# EHAB VPS — مشروع بايثون جاهز\nimport time\n\ndef main():\n    print('مرحباً بك في EHAB VPS!')\n    while True:\n        time.sleep(60)\n\nif __name__ == '__main__':\n    main()\n",
-    "config/settings.json": "{\n  \"app_name\": \"EHAB Bot\",\n  \"version\": \"2.0.0\",\n  \"debug\": false\n}\n",
-    "README.md": "# EHAB VPS Workspace\n\nمحرر أكواد متكامل داخل المنصة.\n"
-  };
-
-  Object.entries(demo).forEach(([path, content]) => {
-    const parts = path.split("/");
-    const name = parts.pop();
-    let acc = "";
-    parts.forEach(p => { acc = acc ? acc + "/" + p : p; state.folders.add(acc); state.expanded.add(acc); });
-    state.files[path] = { name, content, savedContent: content, dirty: false };
-  });
-
-  state.mainFile = "main.py";
-  openFile("main.py");
-}
-
-function initMonaco() {
-  if (!window.require) return;
-  require.config({
-    paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs" },
-    "vs/nls": { availableLanguages: {} }
-  });
-
-  require(["vs/editor/editor.main"], function () {
-    monaco.editor.defineTheme("nexus-obsidian", {
-      base: "vs-dark", inherit: true,
-      rules: [
-        { token: "comment", foreground: "6b7280", fontStyle: "italic" },
-        { token: "keyword", foreground: "ff4d5a", fontStyle: "bold" },
-        { token: "string", foreground: "4ade80" },
-        { token: "number", foreground: "facc15" },
-        { token: "function", foreground: "38bdf8" }
-      ],
-      colors: {
-        "editor.background": "#090909", "editor.foreground": "#eeeeee",
-        "editorLineNumber.foreground": "#525252", "editorLineNumber.activeForeground": "#ff4d5a",
-        "editor.selectionBackground": "#e6394638", "editor.lineHighlightBackground": "#161616",
-        "editorCursor.foreground": "#ff4d5a"
+  symbols.forEach(sym => {
+    const item = document.createElement("div");
+    item.className = `outItem level${sym.level}`;
+    item.innerHTML = `<span class="oico">◆</span><span>${escapeHtml(sym.label)} <span style="color:var(--muted)">:${sym.line}</span></span>`;
+    item.onclick = () => {
+      if (editor) {
+        editor.revealLineInCenter(sym.line);
+        editor.setPosition({ lineNumber: sym.line, column: 1 });
+        editor.focus();
       }
-    });
-
-    monaco.editor.defineTheme("nexus-midnight", { base: "vs-dark", inherit: true, rules: [], colors: { "editor.background": "#0b1020", "editor.foreground": "#e6ecff" } });
-    monaco.editor.defineTheme("nexus-emerald", { base: "vs-dark", inherit: true, rules: [], colors: { "editor.background": "#060e0a", "editor.foreground": "#e4f7ec" } });
-    monaco.editor.defineTheme("nexus-dracula", { base: "vs-dark", inherit: true, rules: [], colors: { "editor.background": "#191a21", "editor.foreground": "#f8f8f2" } });
-    monaco.editor.defineTheme("nexus-amber", { base: "vs-dark", inherit: true, rules: [], colors: { "editor.background": "#0d0a06", "editor.foreground": "#f6ede2" } });
-
-    editor = monaco.editor.create($("#editor"), {
-      theme: THEMES[settings.theme]?.monaco || "nexus-obsidian",
-      fontSize: settings.fontSize,
-      fontFamily: " JetBrains Mono , ui-monospace, Consolas, monospace",
-      fontLigatures: settings.fontLigatures,
-      wordWrap: settings.wordWrap,
-      minimap: { enabled: settings.minimap },
-      lineNumbers: settings.lineNumbers,
-      automaticLayout: true,
-      scrollBeyondLastLine: false,
-      smoothScrolling: settings.smoothScrolling,
-      cursorBlinking: "smooth",
-      tabSize: settings.tabSize,
-      insertSpaces: settings.insertSpaces,
-      padding: { top: 8, bottom: 20 },
-      bracketPairColorization: { enabled: true },
-      guides: { indentation: settings.bracketGuides, bracketPairs: settings.bracketGuides },
-      suggestOnTriggerCharacters: true,
-      quickSuggestions: true,
-      parameterHints: { enabled: true },
-      folding: true,
-      renderWhitespace: "selection"
-    });
-
-    editor.onDidChangeCursorPosition(updateStatus);
-    editor.onDidChangeCursorSelection(updateStatus);
-    editor.onDidFocusEditorWidget(() => {
-      if ($("#findBar").classList.contains("show")) closeFindBar();
-    });
-
-    applyTheme(settings.theme);
-    applyEditorSettings();
-    loadInitialWorkspace();
+      closeAllDrawers();
+    };
+    list.appendChild(item);
   });
 }
 
-/* ==================== Loader & Boot ==================== */
-(function runLoader() {
+let findCaseSensitive = false;
+let findUseRegex = false;
+
+function toggleFindBar(show) {
+  const bar = $("#findBar");
+  const willShow = show !== undefined ? show : !bar.classList.contains("show");
+  bar.classList.toggle("show", willShow);
+  if (willShow) {
+    $("#findInput").focus();
+    runFindSearch();
+  }
+}
+
+function runFindSearch() {
+  if (!editor || !editor.getModel()) return;
+  const q = $("#findInput").value;
+  const model = editor.getModel();
+  if (!q) {
+    findMatches = [];
+    findIdx = -1;
+    $("#findInfo").textContent = "0/0";
+    return;
+  }
+  try {
+    findMatches = model.findMatches(q, false, findUseRegex, findCaseSensitive, null, false);
+    findIdx = findMatches.length ? 0 : -1;
+    $("#findInfo").textContent = findMatches.length ? `1/${findMatches.length}` : "0/0";
+    if (findIdx >= 0) highlightMatch(0);
+  } catch (_) {
+    $("#findInfo").textContent = "ERR";
+  }
+}
+
+function highlightMatch(idx) {
+  if (!findMatches.length || !editor) return;
+  findIdx = (idx + findMatches.length) % findMatches.length;
+  const r = findMatches[findIdx].range;
+  editor.setSelection(r);
+  editor.revealRangeInCenter(r);
+  $("#findInfo").textContent = `${findIdx + 1}/${findMatches.length}`;
+}
+
+$("#findBtn").onclick = () => toggleFindBar();
+$("#findClose").onclick = () => toggleFindBar(false);
+$("#findInput").oninput = runFindSearch;
+$("#findCase").onclick = () => { findCaseSensitive = !findCaseSensitive; $("#findCase").classList.toggle("active", findCaseSensitive); runFindSearch(); };
+$("#findRegex").onclick = () => { findUseRegex = !findUseRegex; $("#findRegex").classList.toggle("active", findUseRegex); runFindSearch(); };
+$("#findNext").onclick = () => highlightMatch(findIdx + 1);
+$("#findPrev").onclick = () => highlightMatch(findIdx - 1);
+$("#replaceOne").onclick = () => {
+  if (!editor || findIdx < 0 || !findMatches[findIdx]) return;
+  const rep = $("#replaceInput").value;
+  editor.executeEdits("replace", [{ range: findMatches[findIdx].range, text: rep }]);
+  runFindSearch();
+};
+$("#replaceAll").onclick = () => {
+  if (!editor || !findMatches.length) return;
+  const rep = $("#replaceInput").value;
+  const edits = findMatches.map(m => ({ range: m.range, text: rep }));
+  editor.executeEdits("replaceAll", edits);
+  runFindSearch();
+};
+
+const COMMAND_LIST = [
+  { group: "ملفات وتحرير", ico: "💾", text: "حفظ الملف الحالي", key: "Ctrl+S", action: saveActiveFile },
+  { group: "ملفات وتحرير", ico: "📄", text: "إنشاء ملف جديد", key: "", action: () => createEditorFile(false) },
+  { group: "ملفات وتحرير", ico: "🔍", text: "بحث واستبدال داخل الملف", key: "Ctrl+F", action: () => toggleFindBar(true) },
+  { group: "تنقل وإعدادات", ico: "🏠", text: "العودة إلى لوحة تحكم السيرفرات", key: "", action: () => { $("#backToPortalBtn").click(); } },
+  { group: "تنقل وإعدادات", ico: "🌓", text: "تبديل السمة الفاتحة / الداكنة", key: "", action: toggleDayNightTheme }
+];
+
+function openCommandCenter() {
+  closeAllDrawers();
+  $("#cmdCenter").classList.add("show");
+  $("#overlay").classList.add("show");
+  $("#cmdInput").value = "";
+  renderCommandList("");
+  setTimeout(() => $("#cmdInput").focus(), 80);
+}
+
+function renderCommandList(filter) {
+  const q = (filter || "").trim().toLowerCase();
+  const list = $("#cmdList");
+  list.innerHTML = "";
+  const items = COMMAND_LIST.filter(c => c.text.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+  if (!items.length) {
+    list.innerHTML = `<div class="cmdEmpty">لا توجد أوامر مطابقة</div>`;
+    return;
+  }
+  items.forEach((cmd, idx) => {
+    const row = document.createElement("div");
+    row.className = "cmdItem";
+    row.innerHTML = `<span class="num">${idx + 1}</span><span>${cmd.ico}</span><span>${escapeHtml(cmd.text)}</span>${cmd.key ? `<span class="key">${escapeHtml(cmd.key)}</span>` : ""}`;
+    row.onclick = () => {
+      closeAllDrawers();
+      cmd.action();
+    };
+    list.appendChild(row);
+  });
+}
+
+$("#cmdInput").oninput = e => renderCommandList(e.target.value);
+$("#moreBtn").onclick = openCommandCenter;
+
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+    if ($("#viewEditor").classList.contains("active")) { e.preventDefault(); saveActiveFile(); }
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+    if ($("#viewEditor").classList.contains("active")) { e.preventDefault(); toggleFindBar(true); }
+  } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
+    e.preventDefault(); openCommandCenter();
+  } else if (e.key === "Escape") {
+    closeAllDrawers();
+    closeModal();
+    toggleFindBar(false);
+  }
+});
+
+(function runPreloader() {
   const bar = $("#loaderBar");
   const pct = $("#loaderPct");
   const loader = $("#loader");
-  let p = 0;
-
-  const timer = setInterval(() => {
-    p += Math.floor(8 + Math.random() * 14);
-    if (p >= 100) p = 100;
-    if (bar) bar.style.width = p + "%";
-    if (pct) pct.textContent = p + "%";
-    if (p >= 100) {
-      clearInterval(timer);
+  let val = 0;
+  const iv = setInterval(() => {
+    val += Math.floor(14 + Math.random() * 18);
+    if (val >= 100) {
+      val = 100;
+      clearInterval(iv);
+      if (bar) bar.style.width = "100%";
+      if (pct) pct.textContent = "100%";
       setTimeout(() => {
         if (loader) loader.classList.add("hidden");
-        setTimeout(() => { if (loader) loader.remove(); }, 550);
-      }, 180);
+        if (platform.currentUser && platform.users[platform.currentUser]) enterPortal();
+        else showPageScreen("#viewRegister");
+      }, 240);
+    } else {
+      if (bar) bar.style.width = val + "%";
+      if (pct) pct.textContent = val + "%";
     }
-  }, 55);
+  }, 60);
 })();
-
-document.addEventListener("DOMContentLoaded", () => {
-  initMonaco();
-  if (platform.currentUser && platform.users[platform.currentUser]) {
-    enterPortal();
-  } else {
-    showPageScreen("#viewRegister");
-  }
-});
 </script>
 </body>
 </html>
