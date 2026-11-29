@@ -3022,3 +3022,34 @@ def api_claims_slot():
 @app.route("/api/support/ticket", methods=["POST"])
 @login_required
 def api_support_ticket():
+    owner = _current_owner_key()
+    body = request.get_json(silent=True) or {}
+    subject = (body.get("subject") or body.get("title") or "").strip()
+    message = (body.get("message") or body.get("body") or body.get("details") or "").strip()
+    priority = (body.get("priority") or "normal").strip().lower()
+
+    if not subject or not message:
+        return jsonify({"success": False, "detail": "يرجى إدخال عنوان التذكرة ونص الرسالة"}), 400
+
+    ticket = {
+        "id": f"TKT-{datetime.now().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}",
+        "user": owner,
+        "subject": subject[:200],
+        "message": message[:4000],
+        "priority": priority if priority in ("low", "normal", "high", "urgent") else "normal",
+        "status": "open",
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "replies": [],
+    }
+
+    with lock:
+        t_data = read_json(TICKETS_DB)
+        tickets = t_data.get("tickets", [])
+        if not isinstance(tickets, list):
+            tickets = []
+        tickets.insert(0, ticket)
+        write_json(TICKETS_DB, {"tickets": tickets})
+
+    log_security(f"SUPPORT_TICKET_CREATED id={ticket['id']} user={owner}")
+    return jsonify({"success": True, "ticket": ticket}), 201
+
