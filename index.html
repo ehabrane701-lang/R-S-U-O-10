@@ -3276,6 +3276,79 @@ document.addEventListener("DOMContentLoaded", async () => {
     showScreen("#viewLogin");
   }
 });
+<script>
+(function bindRealBackendControl() {
+  if (!location.protocol.startsWith("http")) return;
+
+  const origControlPower = window.controlServerPower;
+  window.controlServerPower = async function(srvId, action) {
+    const srv = platform.servers.find(s => s.id === srvId);
+    if (!srv) return;
+    if (srv.status === "banned") {
+      toast("هذا الخادم محظور من الإدارة", "err");
+      return;
+    }
+
+    if (action === "stop" && typeof activeBootCountdowns !== "undefined" && activeBootCountdowns[srvId]) {
+      clearInterval(activeBootCountdowns[srvId]);
+      delete activeBootCountdowns[srvId];
+    }
+
+    try {
+      const payload = {
+        action,
+        runtime: srv.runtime,
+        mainFile: srv.mainFile,
+        files: srv.files || {}
+      };
+      const res = await apiRequest(`/api/servers/${encodeURIComponent(srvId)}/control`, "POST", payload);
+      if (action === "stop") {
+        srv.status = "stopped";
+        srv.ramUsed = 0;
+        srv.cpuUsed = "0%";
+        appendLiveLogLine(srvId, "[STOPPED] Server process stopped on host.");
+        toast("تم إيقاف الخادم على السيرفر ⏹", "warn");
+      } else {
+        srv.status = res.status || "running";
+        srv.ramUsed = Math.max(64, srv.ramUsed || 64);
+        appendLiveLogLine(srvId, `[HOST] ${res.message || "Process started on server"}`);
+        toast("تم إرسال أمر التشغيل للسيرفر الحقيقي ▶", "ok");
+      }
+      savePlatform();
+      if (platform.activeSection === "console") renderPortalSection("console");
+    } catch (err) {
+      appendLiveLogLine(srvId, `[ERR] Backend control failed: ${err.message}`);
+      if (typeof origControlPower === "function") origControlPower(srvId, action);
+    }
+  };
+
+  const uploaderEl = $("#srvFileUploader");
+  if (uploaderEl) {
+    uploaderEl.onchange = null;
+    uploaderEl.addEventListener("change", async e => {
+      const srv = getActiveServer();
+      if (!srv || !e.target.files.length) return;
+      for (const f of e.target.files) {
+        const txt = await f.text();
+        srv.files[f.name] = txt;
+        try {
+          await apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", {
+            path: f.name,
+            content: txt,
+            setAsMain: /\.(py|js|mjs|cjs)$/i.test(f.name)
+          });
+          appendLiveLogLine(srv.id, `[UPLOAD] Uploaded "${f.name}" to server disk.`);
+        } catch (err) {
+          appendLiveLogLine(srv.id, `[WARN] Local save only for "${f.name}": ${err.message}`);
+        }
+      }
+      e.target.value = "";
+      savePlatform();
+      if (platform.activeSection === "console") renderPortalSection("console");
+      toast("تم رفع الملفات إلى الخادم ✅", "ok");
+    });
+  }
+})();
 </script>
 </body>
 </html>
