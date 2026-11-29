@@ -1011,12 +1011,6 @@ const SYNC_CHANNEL_NAME = "EHAB_HOST_SYNC_CHANNEL_V1";
 const BOT_BRIDGE_KEY = "EHAB_BOT_SYNC_EVENT_V1";
 const syncChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
 
-function setAuthToken(tok) {
-  authToken = tok || "";
-  if (authToken) localStorage.setItem("ehab_auth_token", authToken);
-  else localStorage.removeItem("ehab_auth_token");
-}
-
 function buildGeneratedUrl(folder) {
   const safeFolder = String(folder || "server").replace(/[^a-zA-Z0-9_-]/g, "_");
   const origin = (location.origin && location.origin !== "null" && location.protocol.startsWith("http"))
@@ -1036,46 +1030,6 @@ async function apiRequest(path, method = "GET", body = null) {
     throw new Error(data.detail || data.message || data.error || "خطأ في الاتصال بالخادم");
   }
   return data;
-}
-
-async function syncServersFromBackend() {
-  if (!location.protocol.startsWith("http")) return;
-  try {
-    const data = await apiRequest("/api/servers", "GET");
-    if (Array.isArray(data.servers)) {
-      const mapped = data.servers.map(s => ({
-        id: s.id,
-        folder: s.folder || s.id,
-        name: s.name || s.folder || s.id,
-        owner: s.owner || platform.currentUser || "admin",
-        runtime: s.runtime || "python",
-        desc: s.desc || `${s.runtime || "python"} Server`,
-        status: s.status || "stopped",
-        bootSeconds: 4,
-        mainFile: s.mainFile || s.startup_file || "main.py",
-        node: s.node || location.host || "host",
-        sshUser: s.sshUser || s.folder || "user",
-        ramUsed: s.ramUsed ?? (s.status === "running" ? 64 : 0),
-        ramLimit: s.ramLimit ?? 512,
-        diskUsed: s.diskUsed ?? 1,
-        diskLimit: s.diskLimit ?? 1024000,
-        cpuUsed: s.status === "running" ? "3.5%" : "0%",
-        cpuLimit: "100%",
-        netIn: s.netIn || "1.2 MB",
-        netOut: s.netOut || "2.4 MB",
-        domain: s.domain || `${s.folder || s.id}.local`,
-        generatedUrl: buildGeneratedUrl(s.folder || s.id),
-        files: typeof s.files === "object" && s.files ? s.files : {},
-        logs: Array.isArray(s.logs) ? s.logs : [],
-        backups: Array.isArray(s.backups) ? s.backups : []
-      }));
-      platform.servers = mapped;
-      if (!platform.servers.some(x => x.id === platform.selectedServerId)) {
-        platform.selectedServerId = platform.servers[0] ? platform.servers[0].id : "";
-      }
-      savePlatform(true);
-    }
-  } catch (_) {}
 }
 
 function openModal({ title, html, actions }) {
@@ -1429,31 +1383,7 @@ $("#goLoginBtn").onclick = () => {
   showScreen("#viewLogin");
 };
 
-function _ensureLocalUserEntry(username, email = "", isAdmin = false, balance = 0) {
-  if (!platform.users[username]) {
-    platform.users[username] = {
-      username,
-      email: email || `${username}@ehabvps.io`,
-      passwordHash: "",
-      role: isAdmin ? "admin" : "user",
-      plan: isAdmin ? "pro" : "free",
-      banned: false,
-      balance: Number(balance || 0),
-      extraSlots: 0,
-      extraBackups: isAdmin ? 5 : 1,
-      claimsCount: 0,
-      proExpires: null,
-      createdAt: new Date().toISOString(),
-      aiProviders: { OpenAI: false, Gemini: true, Claude: false, DeepSeek: false },
-      githubConnected: false
-    };
-  } else {
-    if (isAdmin) platform.users[username].role = "admin";
-    if (typeof balance === "number") platform.users[username].balance = balance;
-  }
-}
-
-$("#loginForm").onsubmit = async e => {
+$("#loginForm").onsubmit = e => {
   e.preventDefault();
   const errEl = $("#loginErr");
   const okEl = $("#loginOk");
@@ -1467,36 +1397,6 @@ $("#loginForm").onsubmit = async e => {
     errEl.classList.add("show");
     return;
   }
-
-  if (location.protocol.startsWith("http")) {
-    try {
-      const apiRes = await apiRequest("/api/login", "POST", { username, password });
-      if (apiRes.token) setAuthToken(apiRes.token);
-      const uname = apiRes.username || username;
-      const isAdm = Boolean(apiRes.is_admin);
-      _ensureLocalUserEntry(uname, "", isAdm);
-      try {
-        const me = await apiRequest("/api/current_user", "GET");
-        _ensureLocalUserEntry(uname, me.email || "", Boolean(me.is_admin || isAdm), Number(me.balance ?? 0));
-      } catch (_) {}
-      platform.currentUser = uname;
-      await syncServersFromBackend();
-      savePlatform();
-      okEl.textContent = `مرحباً ${uname}! جاري فتح لوحة التحكم...`;
-      okEl.classList.add("show");
-      haptic("success");
-      setTimeout(() => navigatePortal(isAdm ? "admin" : "home"), 220);
-      return;
-    } catch (apiErr) {
-      if (!platform.users[username.toLowerCase()] && !platform.users[username]) {
-        errEl.textContent = apiErr.message || "اسم المستخدم أو كلمة المرور غير صحيحة.";
-        errEl.classList.add("show");
-        haptic("error");
-        return;
-      }
-    }
-  }
-
   const user = Object.values(platform.users).find(
     u => u.username.toLowerCase() === username.toLowerCase() && u.passwordHash === password
   );
@@ -1520,7 +1420,7 @@ $("#loginForm").onsubmit = async e => {
   setTimeout(() => navigatePortal(user.role === "admin" ? "admin" : "home"), 260);
 };
 
-$("#registerForm").onsubmit = async e => {
+$("#registerForm").onsubmit = e => {
   e.preventDefault();
   const errEl = $("#regErr");
   const okEl = $("#regOk");
@@ -1552,30 +1452,20 @@ $("#registerForm").onsubmit = async e => {
     errEl.classList.add("show");
     return;
   }
-
-  if (location.protocol.startsWith("http")) {
-    try {
-      await apiRequest("/api/register", "POST", { username: username.toLowerCase(), email, password: pass });
-    } catch (apiErr) {
-      errEl.textContent = apiErr.message || "تعذر إنشاء الحساب على السيرفر.";
-      errEl.classList.add("show");
-      return;
-    }
-  } else if (Object.keys(platform.users).some(k => k.toLowerCase() === username.toLowerCase())) {
+  if (Object.keys(platform.users).some(k => k.toLowerCase() === username.toLowerCase())) {
     errEl.textContent = "اسم المستخدم مسجل مسبقاً، اختر اسماً آخر.";
     errEl.classList.add("show");
     return;
   }
 
-  const finalKey = username.toLowerCase();
-  platform.users[finalKey] = {
-    username: finalKey,
+  platform.users[username] = {
+    username,
     email,
     passwordHash: pass,
     role: "user",
     plan: "free",
     banned: false,
-    balance: 2.00,
+    balance: 0.00,
     extraSlots: 0,
     extraBackups: 1,
     claimsCount: 0,
@@ -1589,17 +1479,13 @@ $("#registerForm").onsubmit = async e => {
   okEl.classList.add("show");
   haptic("success");
   setTimeout(() => {
-    $("#loginUser").value = finalKey;
+    $("#loginUser").value = username;
     $("#loginPass").value = pass;
     showScreen("#viewLogin");
   }, 550);
 };
 
-async function logoutUser() {
-  if (location.protocol.startsWith("http")) {
-    try { await apiRequest("/api/logout", "POST"); } catch (_) {}
-  }
-  setAuthToken("");
+function logoutUser() {
   platform.currentUser = null;
   savePlatform(true);
   closeAllDrawers();
@@ -1831,31 +1717,6 @@ function createServerRecord({ name, runtime, desc = "", mainFile = "", starterCo
   savePlatform();
   updatePortalHeaderState();
 
-  if (location.protocol.startsWith("http")) {
-    apiRequest("/api/servers", "POST", {
-      name: cleanName,
-      runtime: cat.id,
-      mainFile: finalMain,
-      code: finalCode,
-      desc: newSrv.desc,
-      autoStart: Boolean(autoStart)
-    }).then(res => {
-      if (res && res.server && res.server.id) {
-        const idx = platform.servers.findIndex(x => x.id === newSrv.id);
-        if (idx !== -1) {
-          const realId = res.server.id;
-          const realFolder = res.server.folder || newSrv.folder;
-          platform.servers[idx].id = realId;
-          platform.servers[idx].folder = realFolder;
-          platform.servers[idx].generatedUrl = buildGeneratedUrl(realFolder);
-          if (platform.selectedServerId === newSrv.id) platform.selectedServerId = realId;
-          savePlatform(true);
-          if (platform.activeSection === "console") renderPortalSection("console");
-        }
-      }
-    }).catch(() => {});
-  }
-
   if (autoStart) {
     startBotCountdown(newSrv.id, 4);
   }
@@ -1940,13 +1801,10 @@ function openDeleteServerByNameModal(preId = "") {
   });
 }
 
-async function deleteServerById(srvId) {
+function deleteServerById(srvId) {
   const idx = platform.servers.findIndex(s => s.id === srvId);
   if (idx === -1) return;
   const removed = platform.servers[idx];
-  if (location.protocol.startsWith("http")) {
-    try { await apiRequest(`/api/servers/${encodeURIComponent(srvId)}`, "DELETE"); } catch (_) {}
-  }
   if (activeBootCountdowns[srvId]) {
     clearInterval(activeBootCountdowns[srvId]);
     delete activeBootCountdowns[srvId];
@@ -2576,47 +2434,13 @@ function handleFullCreateServerSubmit() {
   }
 }
 
-async function controlServerPower(srvId, action) {
+function controlServerPower(srvId, action) {
   const srv = platform.servers.find(s => s.id === srvId);
   if (!srv) return;
   if (srv.status === "banned") {
     toast("هذا الخادم محظور من الإدارة", "err");
     return;
   }
-
-  if (location.protocol.startsWith("http")) {
-    try {
-      const res = await apiRequest(`/api/servers/${encodeURIComponent(srvId)}/control`, "POST", {
-        action,
-        runtime: srv.runtime,
-        mainFile: srv.mainFile,
-        files: srv.files || {}
-      });
-      if (action === "stop") {
-        if (activeBootCountdowns[srvId]) {
-          clearInterval(activeBootCountdowns[srvId]);
-          delete activeBootCountdowns[srvId];
-        }
-        srv.status = "stopped";
-        srv.ramUsed = 0;
-        srv.cpuUsed = "0%";
-        appendLiveLogLine(srvId, "[STOPPED] Server process stopped on host.");
-        savePlatform();
-        toast("تم إيقاف الخادم على السيرفر ⏹", "warn");
-      } else {
-        srv.status = res.status || "running";
-        srv.ramUsed = Math.max(64, srv.ramUsed || 64);
-        appendLiveLogLine(srvId, `[HOST] ${res.message || "Process started on server"}`);
-        savePlatform();
-        toast("تم إرسال أمر التشغيل للسيرفر الحقيقي ▶", "ok");
-      }
-      if (platform.activeSection === "console") renderPortalSection("console");
-      return;
-    } catch (err) {
-      appendLiveLogLine(srvId, `[WARN] Backend sync note: ${err.message}`);
-    }
-  }
-
   if (action === "stop") {
     if (activeBootCountdowns[srvId]) {
       clearInterval(activeBootCountdowns[srvId]);
@@ -2644,7 +2468,7 @@ function clearServerLogs(srvId) {
   renderPortalSection("console");
 }
 
-async function runConsoleCommand(e, srvId) {
+function runConsoleCommand(e, srvId) {
   e.preventDefault();
   const inp = $("#consoleCmdField");
   if (!inp) return;
@@ -2654,19 +2478,6 @@ async function runConsoleCommand(e, srvId) {
   const srv = platform.servers.find(s => s.id === srvId);
   if (!srv) return;
   appendLiveLogLine(srvId, `$ ${cmd}`);
-
-  if (location.protocol.startsWith("http")) {
-    try {
-      const res = await apiRequest(`/api/servers/${encodeURIComponent(srvId)}/command`, "POST", { command: cmd });
-      if (res && res.output) {
-        String(res.output).split("\n").forEach(ln => {
-          if (ln.trim()) appendLiveLogLine(srvId, ln);
-        });
-      }
-      return;
-    } catch (_) {}
-  }
-
   if (cmd === "clear") {
     clearServerLogs(srvId);
   } else if (cmd === "help") {
@@ -2707,12 +2518,6 @@ async function promptCreateServerFile(srvId) {
   if (!fn || !fn.trim()) return;
   const clean = fn.trim();
   if (!srv.files[clean]) srv.files[clean] = "";
-  if (location.protocol.startsWith("http")) {
-    apiRequest(`/api/servers/${encodeURIComponent(srvId)}/files`, "POST", {
-      path: clean,
-      content: srv.files[clean]
-    }).catch(() => {});
-  }
   savePlatform();
   renderPortalSection("console");
   openSingleServerFileModal(srvId, clean);
@@ -2730,14 +2535,7 @@ function openSingleServerFileModal(srvId, fileName) {
         text: "💾 حفظ التعديلات",
         cls: "ok",
         onClick: c => {
-          const updatedVal = $("#srvFileEditBox").value;
-          srv.files[fileName] = updatedVal;
-          if (location.protocol.startsWith("http")) {
-            apiRequest(`/api/servers/${encodeURIComponent(srvId)}/files`, "POST", {
-              path: fileName,
-              content: updatedVal
-            }).catch(() => {});
-          }
+          srv.files[fileName] = $("#srvFileEditBox").value;
           appendLiveLogLine(srvId, `[FILE] Saved ${fileName}`);
           savePlatform();
           c();
@@ -2759,11 +2557,6 @@ async function deleteSingleServerFile(srvId, fileName) {
   });
   if (!ok) return;
   delete srv.files[fileName];
-  if (location.protocol.startsWith("http")) {
-    apiRequest(`/api/servers/${encodeURIComponent(srvId)}/files/delete`, "POST", {
-      path: fileName
-    }).catch(() => {});
-  }
   savePlatform();
   renderPortalSection("console");
   toast("تم حذف الملف", "warn");
@@ -2773,15 +2566,7 @@ $("#srvFileUploader").onchange = async e => {
   const srv = getActiveServer();
   if (!srv || !e.target.files.length) return;
   for (const f of e.target.files) {
-    const txt = await f.text();
-    srv.files[f.name] = txt;
-    if (location.protocol.startsWith("http")) {
-      apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", {
-        path: f.name,
-        content: txt,
-        setAsMain: /\.(py|js|mjs|cjs)$/i.test(f.name)
-      }).catch(() => {});
-    }
+    srv.files[f.name] = await f.text();
   }
   e.target.value = "";
   savePlatform();
@@ -2847,27 +2632,12 @@ function topUpDemoBalance() {
   toast("تمت إضافة €5.00 إلى رصيدك ✅", "ok");
 }
 
-async function upgradeToProPlan() {
+function upgradeToProPlan() {
   const u = getCurrentUserObj();
   if (!u) return;
   if (u.plan === "pro") {
     toast("أنت مشترك بالفعل في باقة PRO 👑", "ok");
     return;
-  }
-  if (location.protocol.startsWith("http")) {
-    try {
-      const res = await apiRequest("/api/billing/upgrade", "POST");
-      u.plan = res.plan || "pro";
-      if (typeof res.balance === "number") u.balance = res.balance;
-      savePlatform();
-      updatePortalHeaderState();
-      renderPortalSection("billing");
-      toast("تمت ترقية حسابك إلى PRO 👑 بنجاح!", "ok");
-      return;
-    } catch (err) {
-      toast(err.message || "تعذر إتمام الترقية", "err");
-      return;
-    }
   }
   if ((u.balance || 0) < 2.99) {
     toast("اشحن رصيدك أولاً لتفعيل باقة PRO (€2.99)", "warn");
@@ -2881,23 +2651,9 @@ async function upgradeToProPlan() {
   toast("تمت ترقية حسابك إلى PRO 👑 بنجاح!", "ok");
 }
 
-async function claimFreeSlotReward() {
+function claimFreeSlotReward() {
   const u = getCurrentUserObj();
   if (!u) return;
-  if (location.protocol.startsWith("http")) {
-    try {
-      const res = await apiRequest("/api/claims/slot", "POST");
-      u.claimsCount = res.claimsCount ?? ((u.claimsCount || 0) + 1);
-      u.extraSlots = res.extraSlots ?? ((u.extraSlots || 0) + 1);
-      savePlatform();
-      renderPortalSection("free-claims");
-      toast("تمت إضافة +1 خانة خادم مجانية لحسابك 🎁", "ok");
-      return;
-    } catch (err) {
-      toast(err.message || "تعذر إتمام المطالبة", "warn");
-      return;
-    }
-  }
   u.claimsCount = (u.claimsCount || 0) + 1;
   u.extraSlots = (u.extraSlots || 0) + 1;
   savePlatform();
@@ -2924,25 +2680,15 @@ function toggleAiProvider(name) {
   toast(`تم تحديث حالة ${name} ✅`, "ok");
 }
 
-async function submitSupportTicket(e) {
+function submitSupportTicket(e) {
   e.preventDefault();
   const u = getCurrentUserObj();
   if (!u) return;
-  const subject = $("#supSubj").value.trim();
-  const message = $("#supMsg").value.trim();
-  if (!subject || !message) return;
-
-  if (location.protocol.startsWith("http")) {
-    try {
-      await apiRequest("/api/support/ticket", "POST", { subject, message });
-    } catch (_) {}
-  }
-
   platform.tickets.push({
     id: "TKT-" + Date.now().toString().slice(-5),
     user: u.username,
-    subject,
-    message,
+    subject: $("#supSubj").value.trim(),
+    message: $("#supMsg").value.trim(),
     createdAt: new Date().toISOString()
   });
   $("#supSubj").value = "";
@@ -3113,12 +2859,6 @@ function saveCurrentEditorFile() {
     const srv = platform.servers.find(s => s.id === linkedEditorServerId);
     if (srv) {
       srv.files = { ...editorFiles };
-      if (location.protocol.startsWith("http")) {
-        apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", {
-          path: activeTabFile,
-          content: editorFiles[activeTabFile]
-        }).catch(() => {});
-      }
       appendLiveLogLine(srv.id, `[EDITOR] Saved ${activeTabFile}`);
       savePlatform();
     }
@@ -3256,19 +2996,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ==================== التشغيل الأولي عند فتح الصفحة ==================== */
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   applyDayNightTheme();
-  if (location.protocol.startsWith("http")) {
-    try {
-      const me = await apiRequest("/api/current_user", "GET");
-      if (me && me.username) {
-        _ensureLocalUserEntry(me.username, me.email || "", Boolean(me.is_admin), Number(me.balance ?? 0));
-        platform.currentUser = me.username;
-        await syncServersFromBackend();
-        savePlatform(true);
-      }
-    } catch (_) {}
-  }
   const u = getCurrentUserObj();
   if (u) {
     navigatePortal(platform.activeSection || (u.role === "admin" ? "admin" : "home"));
@@ -3276,79 +3005,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     showScreen("#viewLogin");
   }
 });
-<script>
-(function bindRealBackendControl() {
-  if (!location.protocol.startsWith("http")) return;
-
-  const origControlPower = window.controlServerPower;
-  window.controlServerPower = async function(srvId, action) {
-    const srv = platform.servers.find(s => s.id === srvId);
-    if (!srv) return;
-    if (srv.status === "banned") {
-      toast("هذا الخادم محظور من الإدارة", "err");
-      return;
-    }
-
-    if (action === "stop" && typeof activeBootCountdowns !== "undefined" && activeBootCountdowns[srvId]) {
-      clearInterval(activeBootCountdowns[srvId]);
-      delete activeBootCountdowns[srvId];
-    }
-
-    try {
-      const payload = {
-        action,
-        runtime: srv.runtime,
-        mainFile: srv.mainFile,
-        files: srv.files || {}
-      };
-      const res = await apiRequest(`/api/servers/${encodeURIComponent(srvId)}/control`, "POST", payload);
-      if (action === "stop") {
-        srv.status = "stopped";
-        srv.ramUsed = 0;
-        srv.cpuUsed = "0%";
-        appendLiveLogLine(srvId, "[STOPPED] Server process stopped on host.");
-        toast("تم إيقاف الخادم على السيرفر ⏹", "warn");
-      } else {
-        srv.status = res.status || "running";
-        srv.ramUsed = Math.max(64, srv.ramUsed || 64);
-        appendLiveLogLine(srvId, `[HOST] ${res.message || "Process started on server"}`);
-        toast("تم إرسال أمر التشغيل للسيرفر الحقيقي ▶", "ok");
-      }
-      savePlatform();
-      if (platform.activeSection === "console") renderPortalSection("console");
-    } catch (err) {
-      appendLiveLogLine(srvId, `[ERR] Backend control failed: ${err.message}`);
-      if (typeof origControlPower === "function") origControlPower(srvId, action);
-    }
-  };
-
-  const uploaderEl = $("#srvFileUploader");
-  if (uploaderEl) {
-    uploaderEl.onchange = null;
-    uploaderEl.addEventListener("change", async e => {
-      const srv = getActiveServer();
-      if (!srv || !e.target.files.length) return;
-      for (const f of e.target.files) {
-        const txt = await f.text();
-        srv.files[f.name] = txt;
-        try {
-          await apiRequest(`/api/servers/${encodeURIComponent(srv.id)}/files`, "POST", {
-            path: f.name,
-            content: txt,
-            setAsMain: /\.(py|js|mjs|cjs)$/i.test(f.name)
-          });
-          appendLiveLogLine(srv.id, `[UPLOAD] Uploaded "${f.name}" to server disk.`);
-        } catch (err) {
-          appendLiveLogLine(srv.id, `[WARN] Local save only for "${f.name}": ${err.message}`);
-        }
-      }
-      e.target.value = "";
-      savePlatform();
-      if (platform.activeSection === "console") renderPortalSection("console");
-      toast("تم رفع الملفات إلى الخادم ✅", "ok");
-    });
-  }
-})();
 </script>
 </body>
 </html>
