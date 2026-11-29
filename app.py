@@ -276,7 +276,7 @@ with engine.begin() as conn:
 bot = telebot.TeleBot(TELEGRAM_TOKEN, parse_mode="HTML", threaded=True)
 
 # ==============================================================================
-# 3. دعم Docker وقواعد البيانات المنفصلة لكل خدمة
+# 3. دعم Docker
 # ==============================================================================
 DOCKER_AVAILABLE = False
 try:
@@ -286,79 +286,8 @@ except Exception:
     DOCKER_AVAILABLE = False
 
 
-def generate_dockerfile(language, server_path):
-    if language == "python":
-        return """FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt* ./
-RUN pip install --no-cache-dir -r requirements.txt 2>/dev/null || echo "no requirements"
-COPY . .
-ENV PORT=8080
-EXPOSE 8080
-CMD ["python", "-u", "main.py"]
-"""
-    if language in ("nodejs", "javascript"):
-        return """FROM node:18-slim
-WORKDIR /app
-COPY package*.json ./
-RUN npm install 2>/dev/null || echo "no package.json"
-COPY . .
-ENV PORT=8080
-EXPOSE 8080
-CMD ["node", "index.js"]
-"""
-    return None
-
-
 def get_container_name(folder):
     return ("elmodmen_" + folder).replace(" ", "_").lower()[:63]
-
-
-def create_docker_container(folder, language, path, ram_limit=256, cpu_limit=0.5, storage_limit=100):
-    if not DOCKER_AVAILABLE:
-        return False, "Docker غير متاح على هذا السيرفر"
-    container_name = get_container_name(folder)
-    dockerfile_path = os.path.join(path, "Dockerfile")
-    if not os.path.exists(dockerfile_path):
-        content = generate_dockerfile(language, path)
-        if content:
-            with open(dockerfile_path, "w", encoding="utf-8") as f:
-                f.write(content)
-    subprocess.run(["docker", "rm", "-f", container_name], capture_output=True)
-    image_name = ("elmodmen_" + folder + ":latest").lower()[:128]
-    build_result = subprocess.run(
-        ["docker", "build", "-t", image_name, "."],
-        cwd=path,
-        capture_output=True,
-        text=True,
-        timeout=300,
-    )
-    if build_result.returncode != 0:
-        return False, "فشل البناء:\n" + build_result.stderr[-500:]
-    run_cmd = [
-        "docker",
-        "run",
-        "-d",
-        "--name",
-        container_name,
-        "--memory",
-        f"{ram_limit}m",
-        "--cpus",
-        str(cpu_limit),
-        "--network",
-        "none",
-        "--security-opt",
-        "no-new-privileges",
-        "--tmpfs",
-        "/tmp:size=50m",
-        "-v",
-        f"{path}:/app",
-        image_name,
-    ]
-    run_result = subprocess.run(run_cmd, capture_output=True, text=True, timeout=30)
-    if run_result.returncode != 0:
-        return False, "فشل التشغيل:\n" + run_result.stderr[-500:]
-    return True, run_result.stdout.strip()
 
 
 def stop_docker_container(folder):
@@ -722,17 +651,6 @@ def load_settings() -> dict:
         return get_settings()
 
 
-def set_keyboard_hidden_state(hidden: bool) -> dict:
-    s = load_settings()
-    s["keyboard_hidden"] = bool(hidden)
-    save_settings(s)
-    return s
-
-
-def is_keyboard_hidden() -> bool:
-    return bool(load_settings().get("keyboard_hidden", False))
-
-
 def get_max_servers_limit() -> int:
     try:
         return max(1, int(get_settings().get("max_servers_per_user", MAX_SERVERS_PER_USER)))
@@ -840,35 +758,6 @@ def record_invoice(username: str, item: str, amount_str: str, status: str = "م�
         },
     )
     write_json(INVOICES_DB, {"invoices": invs})
-
-
-def settle_paid_delivery(
-    uid_str: str,
-    amount: float,
-    paid_confirmed: bool,
-    delivered_confirmed: bool,
-    service_name: str,
-) -> tuple[bool, str]:
-    cost = round(float(amount), 2)
-    if cost <= 0:
-        return True, "لا يوجد خصم مالي"
-    if not paid_confirmed:
-        record_transaction(uid_str, "charge_blocked", cost, "pending_payment", f"لم يتم الدفع: {service_name}")
-        return False, "لم يتم خصم أي رصيد لأن الدفع لم يتم تأكيده بعد."
-    if not delivered_confirmed:
-        record_transaction(uid_str, "charge_blocked", cost, "pending_delivery", f"لم يتم الاستلام: {service_name}")
-        return False, "لم يتم خصم أي رصيد لأن الاستلام لم يتم تأكيده بعد."
-
-    current_bal = get_user_balance(uid_str)
-    if current_bal < cost:
-        record_transaction(uid_str, "charge_failed", cost, "insufficient_balance", f"رصيد غير كافٍ: {service_name}")
-        return False, f"رصيدك الحالي ({current_bal}) غير كافٍ لإتمام خصم ({cost}) بعد الدفع والاستلام."
-
-    new_bal = round(current_bal - cost, 2)
-    set_user_balance(uid_str, new_bal)
-    record_transaction(uid_str, "debit_settled", cost, "paid_and_delivered", f"تم الدفع والاستلام: {service_name}")
-    record_invoice(uid_str, service_name, f"€{cost:.2f}", "مدفوعة")
-    return True, f"تم تأكيد الدفع والاستلام وخصم {cost} بنجاح. الرصيد المتبقي: {new_bal}"
 
 
 # ==============================================================================
@@ -1166,6 +1055,18 @@ def get_server_by_id(srv_id: str) -> dict | None:
     return None
 
 
+def get_server_by_folder(folder_name: str) -> dict | None:
+    target = (folder_name or "").strip().lower()
+    if not target:
+        return None
+    for sid, s in read_json(SERVERS_DB).items():
+        if isinstance(s, dict) and str(s.get("folder", "")).lower() == target:
+            item = dict(s)
+            item["id"] = sid
+            return item
+    return None
+
+
 def save_file_to_server(srv: dict, filename: str, raw_bytes: bytes) -> tuple[bool, str, str]:
     clean_name = safe_name(filename)
     if not clean_name:
@@ -1260,6 +1161,17 @@ def _detect_startup_file(sdir: str, rt: str, preferred: str | None) -> str:
     return preferred or "main.py"
 
 
+def _update_persisted_server_status(sid: str, status_str: str):
+    try:
+        with lock:
+            sdb = read_json(SERVERS_DB)
+            if sid in sdb and isinstance(sdb[sid], dict):
+                sdb[sid]["status"] = status_str
+                write_json(SERVERS_DB, sdb)
+    except Exception:
+        pass
+
+
 def run_server_process(srv: dict) -> tuple[bool, str]:
     sid = srv.get("id")
     if not sid:
@@ -1286,6 +1198,7 @@ def run_server_process(srv: dict) -> tuple[bool, str]:
 
     with _state_lock:
         server_states[sid] = "Running"
+    _update_persisted_server_status(sid, "running")
 
     def _launch_worker():
         logf = None
@@ -1296,6 +1209,7 @@ def run_server_process(srv: dict) -> tuple[bool, str]:
                     _append_server_log(log_path, "[ERROR] Node.js is not installed on this system.\n")
                     with _state_lock:
                         server_states[sid] = "Offline"
+                    _update_persisted_server_status(sid, "stopped")
                     return
                 pkg_file = os.path.join(sdir, "package.json")
                 if os.path.isfile(pkg_file):
@@ -1347,6 +1261,7 @@ def run_server_process(srv: dict) -> tuple[bool, str]:
             with _state_lock:
                 if sid not in running_procs:
                     server_states[sid] = "Offline"
+            _update_persisted_server_status(sid, "stopped")
             if logf:
                 try:
                     logf.close()
@@ -1361,6 +1276,7 @@ def stop_server_process(sid: str):
     with _state_lock:
         entry = running_procs.pop(sid, None)
         server_states[sid] = "Offline"
+    _update_persisted_server_status(sid, "stopped")
     if entry:
         proc, logf = entry
         try:
@@ -1698,17 +1614,17 @@ def build_home_text(uid: int, first_name_raw: str, chat_id: int) -> str:
     uptime_str = format_uptime(time.time() - BOOT_TIME)
     balance_val = get_user_balance(str(uid))
     return (
-        f"<b><blockquote>▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱</blockquote></b>\n"
+        "<b><blockquote>▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱</blockquote></b>\n"
         f"<b>   🌟 أهلاً بك عزيزي  ⦗ {esc(first_name_raw)} ⦘ 🌟   </b>\n"
-        f"<b><blockquote>▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱</blockquote></b>\n\n"
+        "<b><blockquote>▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱</blockquote></b>\n\n"
         f"<b>💌 ︙ ايدي المستخدم : <code>{chat_id}</code></b>\n"
         f"<b>💰 ︙ رصيدك المالي : <tg-spoiler>{balance_val}</tg-spoiler> ₽</b>\n"
         f"<b>🖥️ ︙ سيرفراتك : <code>{srv_count} / {max_srvs}</code></b>\n"
         f"<b>💾 ︙ المساحة : <code>{used_str} / {max_gb} GB</code></b>\n"
         f"<b>🏷 ︙ نوع الحساب : <code>{plan_label}</code></b>\n"
         f"<b>🚀 ︙ التشغيل المستمر : 24/7 (<code>{uptime_str}</code>)</b>\n"
-        f"<b>🛡️ ︙ الحماية والرصيد : <u>لا يُخصم الرصيد إلا بعد الدفع والاستلام</u></b>\n\n"
-        f"<b>💻 ︙ تحكم الآن بكافة الأقسام عبر الأزرار أدناه 👇</b>"
+        "<b>🛡️ ︙ الحماية والرصيد : <u>لا يُخصم الرصيد إلا بعد الدفع والاستلام</u></b>\n\n"
+        "<b>💻 ︙ تحكم الآن بكافة الأقسام عبر الأزرار أدناه 👇</b>"
     )
 
 
@@ -1729,9 +1645,9 @@ def render_step_view(uid: int, cid: int, first_name_raw: str, step_key: str, msg
         max_srvs = get_max_servers_limit()
         max_gb = int(get_max_storage_bytes() / (1024 ** 3))
         text_body = (
-            f"اختر نوع السيرفر الذي تريد إنشاءه والرفع إليه:\n"
+            "اختر نوع السيرفر الذي تريد إنشاءه والرفع إليه:\n"
             f"• <b>الحد المسموح:</b> <code>{max_srvs}</code> سيرفرات وسعة حتى <code>{max_gb} GB</code>.\n"
-            f"• <b>قاعدة الرصيد:</b> لا يُخصم الرصيد إلا بعد الدفع والاستلام.\n\n"
+            "• <b>قاعدة الرصيد:</b> لا يُخصم الرصيد إلا بعد الدفع والاستلام.\n\n"
             "• <b>🐍 بايثون (Python)</b>: ملفات <code>.py</code> و <code>requirements.txt</code>.\n"
             "• <b>🟨 جافا سكريبت (JS)</b>: ملفات <code>.js</code> و <code>package.json</code>."
         )
@@ -1898,7 +1814,7 @@ def handle_server_name_input(msg):
         }
 
     text_body = (
-        f"هل أنت متأكد من إنشاء السيرفر بالبيانات التالية؟\n\n"
+        "هل أنت متأكد من إنشاء السيرفر بالبيانات التالية؟\n\n"
         f"• <b>اسم السيرفر:</b> <code>{escape(raw_name)}</code>\n"
         f"• <b>اسم المجلد:</b> <code>{escape(folder)}</code>\n"
         f"• <b>النوع:</b> <b>{rt_label}</b>"
@@ -1941,7 +1857,7 @@ def confirm_create_server_callback(call, runtime: str):
     srv_id = srv["id"]
     exts_hint = "<code>.py</code> أو <code>requirements.txt</code>" if rt == "python" else "<code>.js</code> أو <code>package.json</code>"
     text_body = (
-        f"تم إنشاء السيرفر بنجاح! 🎉\n\n"
+        "تم إنشاء السيرفر بنجاح! 🎉\n\n"
         f"• <b>السيرفر:</b> <code>{escape(srv_name)}</code>\n"
         f"• <b>المسار:</b> <code>{escape(srv_dir)}</code>\n\n"
         f"📤 أرسل ملف {exts_hint} لرفعه وتشغيله تلقائياً:"
@@ -1992,14 +1908,15 @@ def handle_auto_server_file_upload(msg):
         send_msg(cid, deco("❌ فشل الرفع", info_msg, first_name_raw), back_kb("nav_back"))
         return
 
+    srv_updated = get_server_by_id(srv["id"]) or srv
     auto_started = False
     start_msg = ""
     if fname.endswith((".py", ".js", ".mjs", ".cjs")):
-        auto_started, start_msg = run_server_process(srv)
+        auto_started, start_msg = run_server_process(srv_updated)
 
     status_line = "🟢 تم بدء تثبيت المكاتب وتشغيل السيرفر!" if auto_started else f"ℹ️ {escape(start_msg)}"
-    srv_name = srv["name"]
-    srv_id = srv["id"]
+    srv_name = srv_updated["name"]
+    srv_id = srv_updated["id"]
     text_body = (
         f"تم رفع الملف <code>{escape(fname)}</code> إلى السيرفر <code>{escape(srv_name)}</code>!\n\n"
         f"• <b>المسار:</b> <code>{escape(dest_path)}</code>\n"
@@ -2049,7 +1966,7 @@ def handle_web_request_input(msg):
         deco(
             "✅ تم تسجيل طلب الموقع",
             f"رقم الطلب: <code>{order_id}</code>\n"
-            f"تم تخزين طلبك بنجاح. <b>لن يتم خصم أي رصيد إلا بعد تأكيد الدفع والاستلام.</b>",
+            "تم تخزين طلبك بنجاح. <b>لن يتم خصم أي رصيد إلا بعد تأكيد الدفع والاستلام.</b>",
             first_name_raw,
         ),
         back_kb("nav_back"),
@@ -2384,7 +2301,7 @@ def _enrich_server_payload(srv: dict) -> dict:
     )
     item["files"] = _read_server_files_map(sdir)
     item["logs"] = _read_server_logs_list(sdir)
-    item.setdefault("ramUsed", 64)
+    item.setdefault("ramUsed", 64 if item["status"] == "running" else 0)
     item.setdefault("ramLimit", 512)
     item.setdefault("diskUsed", max(1, int(get_dir_size_bytes(sdir) / (1024 ** 2))))
     item.setdefault("diskLimit", MAX_STORAGE_GB * 1024)
@@ -2411,6 +2328,25 @@ def health_check():
             "docker_available": DOCKER_AVAILABLE,
             "max_servers_per_user": get_max_servers_limit(),
             "max_storage_gb": int(get_max_storage_bytes() / (1024 ** 3)),
+        }
+    ), 200
+
+
+@app.route("/srv/<folder>")
+def serve_server_endpoint(folder):
+    srv = get_server_by_folder(folder)
+    if not srv:
+        return jsonify({"success": False, "message": "Server not found"}), 404
+    st = get_server_runtime_status(srv)
+    return jsonify(
+        {
+            "success": True,
+            "folder": srv.get("folder"),
+            "name": srv.get("name"),
+            "runtime": srv.get("runtime"),
+            "startup_file": srv.get("startup_file"),
+            "status": st,
+            "logs": _read_server_logs_list(srv.get("dir", ""))[-30:],
         }
     ), 200
 
@@ -2720,6 +2656,8 @@ def api_servers():
     ok, msg_txt, srv = create_user_server(target_owner, name, rt, main_file=main_file, code=code, description=desc)
     if not ok:
         return jsonify({"success": False, "detail": msg_txt, "message": msg_txt}), 400
+    if data.get("autoStart") is not False and srv:
+        run_server_process(srv)
     return jsonify({"success": True, "server": _enrich_server_payload(srv)})
 
 
